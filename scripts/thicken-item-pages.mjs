@@ -51,7 +51,7 @@ const HOST = {
   amp: {
     shop: "Amp Plugin Market",
     domain: "amp.aiaaii.com",
-    vendor: "Amp / Sourcegraph",
+    vendor: "Amp",
     keyword: "Amp plugin",
     navPlugins: "Plugins",
     guides: [
@@ -335,11 +335,10 @@ function contributesSummary(manifest) {
 
 function orcaOfficialCatalogUrl(publisher, pluginId, owner) {
   if (!publisher || !pluginId) return "";
-  // Official stablyai listings are served under the orca-plugins marketplace path.
-  if (publisher === "stablyai" || owner === "stablyai") {
-    return `https://www.onorca.dev/plugins/stablyai/orca-plugins/${encodeURIComponent(pluginId)}`;
-  }
-  return `https://www.onorca.dev/plugins/${encodeURIComponent(publisher)}/${encodeURIComponent(owner || publisher)}/${encodeURIComponent(pluginId)}`;
+  // Only official stablyai listings exist in the onorca.dev catalog; community
+  // plugins are not served there and must use a marketplace source instead.
+  if (publisher !== "stablyai" && owner !== "stablyai") return "";
+  return `https://www.onorca.dev/plugins/stablyai/orca-plugins/${encodeURIComponent(pluginId)}`;
 }
 
 function loadOrcaInstallsCache() {
@@ -452,7 +451,7 @@ function enrichOrca(item, manifestHit, repoMeta) {
 function orcaInstallBlocks(item, meta) {
   const source = item.sourceHref || `https://github.com/${item.owner}/${item.slug}`;
   const blocks = [];
-  if (meta.catalog === "Official" || meta.catalogUrl) {
+  if (meta.catalog === "Official" && meta.catalogUrl) {
     blocks.push({
       label: "In Orca (catalog search)",
       code: `Settings → Plugins → search “${meta.displayName}” → Install`,
@@ -466,7 +465,7 @@ function orcaInstallBlocks(item, meta) {
   if (meta.listingId) {
     blocks.push({ label: "Plugin id", code: meta.listingId });
   }
-  if (meta.catalogUrl) {
+  if (meta.catalog === "Official" && meta.catalogUrl) {
     blocks.push({ label: "Official catalog page", code: meta.catalogUrl });
   }
   if (meta.catalog === "Official") {
@@ -489,6 +488,16 @@ function esc(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/** Undo esc() when re-reading a generated page, so re-rendering does not double-escape. */
+function unesc(s) {
+  return String(s)
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
 }
 
 function pick(html, re, fallback = "") {
@@ -521,16 +530,16 @@ function parseItem(filePath, host) {
   const owner = parts[0];
   const slug = parts[1];
   const titleTag = pick(html, /<title>([^<]+)<\/title>/i);
-  const name = pick(html, /<h1>([^<]+)<\/h1>/i, slug);
-  const hero = pick(html, /<header class="page-hero">[\s\S]*?<p>([\s\S]*?)<\/p>/i).replace(/<[^>]+>/g, "").trim();
-  const metaDesc = pick(html, /<meta\s+name="description"\s+content="([^"]*)"/i);
+  const name = unesc(pick(html, /<h1>([^<]+)<\/h1>/i, slug));
+  const hero = unesc(pick(html, /<header class="page-hero">[\s\S]*?<p>([\s\S]*?)<\/p>/i).replace(/<[^>]+>/g, "").trim());
+  const metaDesc = unesc(pick(html, /<meta\s+name="description"\s+content="([^"]*)"/i));
   const category = pick(html, /href="\/categories\/([^/"]+)\/"/i, "plugins");
-  const status = pick(html, /<dt>Status<\/dt>\s*<dd>([\s\S]*?)<\/dd>/i, "listed").replace(/<[^>]+>/g, "").trim();
-  const sourceHref = pick(html, /<dt>Source<\/dt>[\s\S]*?<a href="([^"]+)"/i, `https://github.com/${owner}/${slug}`);
+  const status = unesc(pick(html, /<dt>Status<\/dt>\s*<dd>([\s\S]*?)<\/dd>/i, "listed").replace(/<[^>]+>/g, "").trim());
+  const sourceHref = unesc(pick(html, /<dt>Source<\/dt>[\s\S]*?<a href="([^"]+)"/i, `https://github.com/${owner}/${slug}`));
   const installs = pickAll(
     html,
     /<div class="install-block">\s*<span class="label">([\s\S]*?)<\/span>\s*<code>([\s\S]*?)<\/code>\s*<\/div>/gi
-  );
+  ).map((b) => ({ label: unesc(b.label), code: unesc(b.code) }));
   const already =
     /Updated 20\d{2}-\d{2}-\d{2}/.test(html) &&
     (html.includes("Core capabilities") || html.includes("What is ") || html.includes("是什么"));
@@ -586,7 +595,10 @@ function roleFromHero(hero, name) {
 }
 
 function articleFor(keyword) {
-  return /^[aeiou]/i.test(String(keyword || "").trim()) ? "an" : "a";
+  const k = String(keyword || "").trim();
+  // Prefer vowel *sound* for host names: Amp, Orca.
+  if (/^(amp|orca)\b/i.test(k)) return "an";
+  return /^[aeiou]/i.test(k) ? "an" : "a";
 }
 
 function metaDescription(name, hero, keyword, domain) {
@@ -594,7 +606,12 @@ function metaDescription(name, hero, keyword, domain) {
   if (!base.toLowerCase().includes(keyword.split(" ")[0].toLowerCase())) {
     base = `${name} is ${articleFor(keyword)} ${keyword}. ${hero}`;
   }
-  base = base.replace(/\bis a Orca\b/g, "is an Orca").replace(/\bA Orca\b/g, "An Orca");
+  base = base
+    .replace(/\bis a Orca\b/g, "is an Orca")
+    .replace(/\bA Orca\b/g, "An Orca")
+    .replace(/\bis a Amp\b/g, "is an Amp")
+    .replace(/\bA Amp\b/g, "An Amp")
+    .replace(/\ba Amp\b/g, "an Amp");
   if (!/\binstall\b/i.test(base)) {
     base = `${base.replace(/\.$/, "")}. Install via host plugin commands.`;
   }
@@ -1002,16 +1019,24 @@ ${steps}
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the path above, then confirm the plugin appears in Orca’s
-            Plugins / installed UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs${
+              item.host === "kimi"
+                ? " (Installed under <code>/plugins</code>)"
+                : item.host === "amp"
+                  ? " (<code>amp plugins list</code>)"
+                  : item.host === "droid"
+                    ? " (<code>droid plugin list</code> for your scope)"
+                    : " (Orca Installed / All)"
+            }.
           </li>
           <li>
-            Exercise one documented theme, editor, panel, or command from the README —
+            Exercise one documented theme, editor, panel, skill, or command from the README —
             do not assume undocumented slash commands.
           </li>
           <li>
             If nothing loads, re-check Access type, marketplace pin, trust prompts, or
-            Orca version requirements.
+            ${esc(cfg.keyword.replace(/ plugin$/i, ""))} version requirements.
           </li>
         </ol>
 

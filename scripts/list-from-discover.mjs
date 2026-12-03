@@ -219,18 +219,20 @@ function statusFor(host, row) {
 function toItem(row) {
   const host = row.host;
   const repo = row.repo;
-  const [owner, slug] = repo.split("/");
-  const name = row.pluginName || slug;
-  const hero = (row.desc || `${name} community plugin`).replace(/\s+/g, " ").trim();
+  const [repoOwner, repoSlug] = repo.split("/");
+  const owner = row.owner || repoOwner;
+  const slug = row.slug || repoSlug;
+  const name = row.name || row.pluginName || slug;
+  const hero = (row.hero || row.desc || `${name} community plugin`).replace(/\s+/g, " ").trim();
   return {
     host,
     owner,
     slug,
     name,
     hero: hero.slice(0, 160),
-    category: guessCategory(host, row),
+    category: row.category || guessCategory(host, row),
     status: statusFor(host, row),
-    source: `https://github.com/${repo}`,
+    source: row.source || `https://github.com/${repo}`,
     installs: defaultInstalls(host, repo, row),
     stars: Number(row.stars) || 0,
   };
@@ -409,11 +411,14 @@ const items = [];
 const skipped = [];
 for (const row of raw) {
   const host = row.host;
-  if (host === "amp") {
+  // Amp auto-picks are low confidence; explicit --from selections are trusted.
+  if (host === "amp" && !fromArg) {
     skipped.push({ repo: row.repo, reason: "amp-low-confidence" });
     continue;
   }
-  const [owner, slug] = row.repo.split("/");
+  const [repoOwner, repoSlug] = row.repo.split("/");
+  const owner = row.owner || repoOwner;
+  const slug = row.slug || repoSlug;
   if (alreadyListed(host, owner, slug)) {
     skipped.push({ repo: row.repo, reason: "already-listed" });
     continue;
@@ -478,6 +483,13 @@ for (const [host, list] of Object.entries(byHost)) {
       [`<strong>${from}</strong>`, `<strong>${to}</strong>`],
       [`All ${from} plugins`, `All ${to} plugins`],
     ]);
+  } else if (host === "amp") {
+    bumpExact(path.join(SITES, "amp/items/index.html"), [
+      [`${from} Amp Plugins`, `${to} Amp Plugins`],
+      [`Browse ${from} community Amp plugins`, `Browse ${to} community Amp plugins`],
+      [`${from} Amp plugins`, `${to} Amp plugins`],
+    ]);
+    bumpExact(path.join(SITES, "amp/index.html"), [[`<strong>${from}</strong>`, `<strong>${to}</strong>`]]);
   }
 }
 
@@ -488,6 +500,7 @@ for (const [host, list] of Object.entries(byHost)) {
     droid: [before.droid, before.droid + (byHost.droid?.length || 0)],
     orca: [before.orca, before.orca + (byHost.orca?.length || 0)],
     kimi: [before.kimi, before.kimi + (byHost.kimi?.length || 0)],
+    amp: [before.amp, before.amp + (byHost.amp?.length || 0)],
   };
   html = html
     .replace(
@@ -501,6 +514,10 @@ for (const [host, list] of Object.entries(byHost)) {
     .replace(
       `Plugin market · <strong>${map.kimi[0]}</strong> listings · <span class="acronym">/plugins install</span>`,
       `Plugin market · <strong>${map.kimi[1]}</strong> listings · <span class="acronym">/plugins install</span>`
+    )
+    .replace(
+      `Plugin market · <strong>${map.amp[0]}</strong> listings · <span class="acronym">amp plugins add</span>`,
+      `Plugin market · <strong>${map.amp[1]}</strong> listings · <span class="acronym">amp plugins add</span>`
     );
   fs.writeFileSync(www, html, "utf8");
 }
@@ -516,7 +533,7 @@ console.log(
         droid: before.droid + (byHost.droid?.length || 0),
         kimi: before.kimi + (byHost.kimi?.length || 0),
         orca: before.orca + (byHost.orca?.length || 0),
-        amp: before.amp,
+        amp: before.amp + (byHost.amp?.length || 0),
       },
     },
     null,
