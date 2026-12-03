@@ -6,8 +6,6 @@
     <title>scythe — Kimi plugin install | Kimi Plugin Market</title>
     <meta name="description" content="scythe is a Kimi plugin. SQL as a first-class language: formatting, linting, security auditing and pre-commit hooks for your .sql files, plus type-safe …" />
     <link rel="canonical" href="https://kimi.aiaaii.com/items/Goldziher/scythe/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -51,13 +49,14 @@
         <div class="wrap">
           <h1>scythe</h1>
           <p>SQL as a first-class language: formatting, linting, security auditing and pre-commit hooks for your .sql files, plus type-safe code generation for 10 languages</p>
+
         </div>
       </header>
     </div>
     <main class="section">
       <div class="wrap prose">
         <p>
-          <strong>scythe</strong> — SQL as a first-class language: formatting, linting, security auditing and pre-commit hooks for your .sql files, plus type-safe code generation for 10 languages across 10 databases.
+          <strong>scythe</strong> — SQL as a first-class language: formatting, linting, security auditing and pre-commit hooks for your .sql files, plus type-safe code generation for 10 languages
         </p>
 
         <div class="install-block">
@@ -68,25 +67,30 @@
           <span class="label">Fresh session</span>
           <code>/new</code>
         </div>
+        <div class="install-block">
+          <span class="label">Step 1</span>
+          <code>/plugins install https://github.com/Goldziher/scythe</code>
+        </div>
+        <div class="install-block">
+          <span class="label">Step 2</span>
+          <code>/new</code>
+        </div>
 
         <dl class="meta-table">
           <dt>Author</dt>
           <dd>Goldziher</dd>
           <dt>Category</dt>
-          <dd><a href="/categories/productivity/">productivity</a></dd>
+          <dd><a href="/categories/productivity/">Productivity</a></dd>
           <dt>Status</dt>
           <dd>listed · community</dd>
           <dt>Source</dt>
-          <dd>
-            <a href="https://github.com/Goldziher/scythe" rel="noopener noreferrer"
-              >github.com/Goldziher/scythe</a
-            >
-          </dd>
+          <dd><a href="https://github.com/Goldziher/scythe" rel="noopener noreferrer">github.com/Goldziher/scythe</a></dd>
         </dl>
 
         <h2>What is scythe?</h2>
         <p>
-          <strong>scythe is a Kimi plugin that SQL as a first-class language: formatting, linting, security auditing and pre-commit hooks for your .sql files, plus type-safe code generation for 10 languages across 10 databases.</strong>
+          <strong>scythe is a Kimi plugin.</strong>
+          SQL as a first-class language: formatting, linting, security auditing and pre-commit hooks for your .sql files, plus type-safe code generation for 10 languages
           Use this listing to copy a real install path and open the upstream source —
           not as a substitute for the repository README.
           (<a href="https://github.com/Goldziher/scythe" rel="noopener noreferrer">Source</a>)
@@ -113,6 +117,16 @@
             Expected: plugin changes apply in the new session.
           </li>
           <li>
+            Step 1.
+            <div class="install-block"><span class="label">Step 3</span><code>/plugins install https://github.com/Goldziher/scythe</code></div>
+            Expected: plugin appears under Installed (confirm trust prompts).
+          </li>
+          <li>
+            Step 2.
+            <div class="install-block"><span class="label">Step 4</span><code>/new</code></div>
+            Expected: plugin changes apply in the new session.
+          </li>
+          <li>
             Open the upstream README if the host asks for a marketplace pin, plugin id,
             or extra enable step beyond the commands above.
           </li>
@@ -127,16 +141,16 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the command block above, then confirm the plugin appears in the
-            host’s installed / marketplace UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Installed under <code>/plugins</code>).
           </li>
           <li>
-            Exercise one documented skill, theme, or tool from the README — do not assume
-            undocumented slash commands.
+            Exercise one documented theme, editor, panel, skill, or command from the README —
+            do not assume undocumented slash commands.
           </li>
           <li>
-            If nothing loads, re-check scope, marketplace pin, trust prompts, or start a
-            fresh host session as the vendor docs require.
+            If nothing loads, re-check Access type, marketplace pin, trust prompts, or
+            Kimi version requirements.
           </li>
         </ol>
 
@@ -176,11 +190,12 @@
         </div>
 
         <h2>Related plugins</h2>
-        <p>More in <a href="/categories/productivity/">productivity</a>:</p>
+        <p>More in <a href="/categories/productivity/">Productivity</a>:</p>
         <ul>
-          <li><a href="/items/khasky/awesome-agents-md/">awesome-agents-md</a> — One self-contained AGENTS.md with shared rules for AI coding agents: Claude Code, OpenAI C</li>
-          <li><a href="/items/kenryu42/cc-safety-net/">cc-safety-net</a> — Pre-execution guard — block destructive git/fs commands and secret-file access.</li>
-          <li><a href="/items/nowledge-co/community/">nowledge-mem</a> — Community Repo for Nowledge Labs Products</li>
+          <li><a href="/items/Goldziher/spikard/">spikard</a> — Codegen-first polyglot web toolkit: one Rust core, 14 language bindings, spec-driven codeg</li>
+          <li><a href="/items/polylint/uncomment/">uncomment</a> — Fast, AST-accurate comment removal and tag-comment linting for 300+ languages, built on tr</li>
+          <li><a href="/items/Goldziher/polylint/">poly</a> — Universal zero-dependency linter and formatter. One pure-Rust binary (poly) that lints and</li>
+          <li><a href="/items/Goldziher/uncomment/">uncomment</a> — Blazingly fast CLI to remove comments from code using tree-sitter grammers</li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -188,15 +203,14 @@
           <li><a href="/guides/how-to-add-kimi-marketplace/">How to add a custom Kimi marketplace</a></li>
           <li><a href="/guides/how-to-reload-after-plugin-install/">Reload after install</a></li>
         </ul>
-
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-07 · Not affiliated with Moonshot AI / Kimi ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Moonshot AI / Kimi ·
           <a href="https://github.com/Goldziher/scythe" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>
           <a href="/items/">← All plugins</a>
           ·
-          <a href="/categories/productivity/">productivity</a>
+          <a href="/categories/productivity/">Productivity</a>
         </p>
       </div>
     </main>

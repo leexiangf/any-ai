@@ -4,11 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How to update Orca plugins and marketplace sources | Orca Plugin Market</title>
-    <meta name="description" content="Update Orca marketplace sources and installed plugins: refresh the source pin, then reinstall or update packs from All." />
+    <meta
+      name="description"
+      content="Update Orca marketplace sources and installed plugins: refresh the source pin, Check for update on a pack, or retarget a #tag on Install plugin."
+    />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/how-to-update-orca-plugins/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/how-to-update-orca-plugins/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +34,18 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Orca Plugin Market</span>
-            <span class="brand-domain">orca.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/how-to-update-orca-plugins/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,39 +55,132 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Update Orca plugins</h1>
-          <p>Refresh marketplace pins and installed packs after upstream releases.</p>
+          <p>Refresh marketplace pins and installed packs — not an Amp-style CLI update command.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<ol class="steps">
-<li>Open Settings → Plugins → Marketplace sources.</li>
-<li>Refresh / update the source so Orca re-fetches the index pin.</li>
-<li>Browse <strong>All</strong> / Discover and reinstall or update the pack you need.</li>
-<li>For a single plugin Git URL, pin a newer <code>#tag</code> or commit when Install plugin requires an explicit ref.</li>
-<li>If the catalog looks stale after refresh → <a href="/guides/how-to-troubleshoot-orca-plugins/">troubleshoot</a>.</li>
-</ol>
-        <p class="source-line">Independent rewrite · Updated 2026-11-07 · Not affiliated with Orca / Stably</p>
-        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a></p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Orca updates in two layers: the <strong>marketplace source snapshot</strong> (index pin)
+          and the <strong>installed pack</strong> (often “Check for update” on the card, or a newer
+          <code>#tag</code> for direct installs). Confusing the two looks like “update did nothing.”
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Update surfaces</span>
+          <code>Marketplace sources → refresh · Pack card → Check for update · Install plugin → new #ref</code>
+        </div>
+
+        <h2>Shortest success path</h2>
+        <ol class="steps">
+          <li>Open Settings → Plugins → Marketplace sources.</li>
+          <li>
+            Click the refresh icon on the source so Orca re-fetches the index and re-pins the commit
+            (authors bump <code>ref</code> in <code>orca-marketplace.json</code> when they ship).
+          </li>
+          <li>
+            Open the pack under All (or Discover) / Installed and use <strong>Check for update</strong> when the
+            UI offers it — that pulls the new marketplace ref.
+          </li>
+          <li>
+            For a direct Install plugin install, paste a newer pin:
+            <div class="install-block">
+              <span class="label">Pattern</span>
+              <code>https://github.com/owner/repo.git#vX.Y.Z</code>
+            </div>
+          </li>
+          <li>
+            If the catalog stays stale after refresh, remove and re-add the source, or see
+            <a href="/guides/how-to-troubleshoot-orca-plugins/">troubleshoot</a>.
+          </li>
+        </ol>
+
+        <h2>Update vs install vs enable</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Refresh source</strong>
+            <p>Updates which packs and refs the index advertises. Does not by itself change every installed byte.</p>
+          </li>
+          <li>
+            <strong>Check for update / reinstall pack</strong>
+            <p>Moves an installed plugin to the ref the index now points at.</p>
+          </li>
+          <li>
+            <strong>Enable</strong>
+            <p>Review dialog step after install — required for the plugin to become active.</p>
+          </li>
+        </ul>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Refresh errors</strong>
+            <p>
+              <a href="/guides/fix-marketplace-source-error/">Source error</a> — auth, JSON, or
+              reserved ids on the new snapshot.
+            </p>
+          </li>
+          <li>
+            <strong>New version invisible in All</strong>
+            <p>
+              Category filter —
+              <a href="/guides/fix-orca-categories-hidden/">hidden categories</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Pinned #ref install never moves</strong>
+            <p>
+              Direct installs stay on the tag you typed until you install a newer #ref. Marketplace
+              “Check for update” does not rewrite a hand-pinned URL unless you go through the index.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Source pin commit/time moved forward after refresh.</li>
+          <li>Installed pack version or behavior matches the author’s new release notes.</li>
+          <li>Enable still completed after the update if Orca re-prompts.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>
+            <span>When you need a clean re-add</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-orca-plugin/">How to install</a>
+            <span>First-time path</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-publish-orca-marketplace/">Publish a marketplace</a>
+            <span>Authors bumping refs</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Confirm the listing’s expected version on this directory, then refresh the matching source in Orca.</p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-08 · Not affiliated with Orca / Stably ·
+          <a href="/zh/guides/how-to-update-orca-plugins/">中文</a>
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+        </p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
-        <div class="brand">
-          <span class="brand-name">Orca Plugin Market</span>
-          <span class="brand-domain">orca.aiaaii.com · Any AI (AI-AAII)</span>
-        </div>
-        <div class="footer-row">
-          <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
-          </div>
-          <p>Not affiliated with Orca / Stably</p>
-        </div>
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
       </div>
     </footer>
     <script src="/theme.js" defer></script>

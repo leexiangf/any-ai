@@ -6,11 +6,12 @@
     <title>Add an explicit #ref — Orca plugin fix | Orca Plugin Market</title>
     <meta
       name="description"
-      content="Fix Orca error “Add an explicit #ref”: you pasted a marketplace index into Install plugin. Use Marketplace sources instead."
+      content="Fix Orca error “Add an explicit #ref”: you pasted a marketplace index into Install plugin. Use Marketplace sources instead, or pin a plugin URL with #tag."
     />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/fix-add-an-explicit-ref/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
+    <link rel="alternate" hreflang="en" href="https://orca.aiaaii.com/guides/fix-add-an-explicit-ref/" />
     <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/fix-add-an-explicit-ref/" />
     <script type="application/ld+json">
       {
@@ -37,7 +38,7 @@
         ]
       }
     </script>
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -59,13 +60,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Orca Plugin Market</span><span class="brand-domain">orca.aiaaii.com</span></a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-              <a href="https://aiaaii.com/">Home</a>
               <a href="/items/">Plugins</a>
               <a href="/guides/">Guides</a>
               <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/fix-add-an-explicit-ref/">中文</a>
             </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
@@ -81,55 +86,173 @@
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap prose guide-doc">
         <p>
-          You usually see this after pasting a marketplace repo into
-          <strong>Install plugin</strong>. That field expects a
-          <em>plugin</em> Git URL with an explicit commit/tag
-          (<code>#ref</code>). Marketplace catalogs belong under
-          <strong>Marketplace sources</strong> instead.
+          You land here when Install plugin shows
+          <strong>Add an explicit #ref</strong> (or similar). Almost always you pasted a
+          <em>marketplace index</em> into the field that expects a
+          <em>single plugin</em> repository pinned to a tag or commit. This is a dialog mismatch —
+          not a broken Git host and not “Orca cannot find plugins.”
         </p>
+
+        <div class="guide-symptom">
+          <span class="label">Typical message</span>
+          <code>Add an explicit #ref …</code>
+          <code>Install plugin · pasted …/orca-plugins.git · rejected</code>
+          <p>
+            Appears after pasting a catalog Git URL (often ending in
+            <code>orca-plugins.git</code> or containing <code>orca-marketplace.json</code>) into
+            <strong>Install plugin</strong>. The same URL usually works under Marketplace sources.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
         <ol class="steps">
           <li>
-            <a href="/guides/how-to-enable-orca-plugins/">Enable Plugins</a> if
-            the experimental feature is off.
+            <a href="/guides/how-to-enable-orca-plugins/">Enable Plugins</a> if the experimental
+            feature is off (Settings → Plugins → Plugin system).
           </li>
           <li>
-            Open <strong>Settings → Plugins → Marketplace sources</strong> (Manage
-            sources).
+            Open <strong>Settings → Plugins → Marketplace sources</strong> (Manage sources) — not
+            Install plugin. Full walkthrough:
+            <a href="/guides/how-to-add-marketplace-source/">add marketplace source</a>.
           </li>
           <li>
-            Paste the index URL there (branch is fine; Orca pins a snapshot):
+            Paste the index URL there (branch such as <code>main</code> is fine; Orca pins a
+            snapshot):
             <div class="install-block">
-              <span class="label">Marketplace source</span>
+              <span class="label">Community index example</span>
               <code>https://github.com/smwbev/orca-plugins.git</code>
             </div>
+            <div class="install-block">
+              <span class="label">Any AI marketplace</span>
+              <code>https://github.com/leexiangf/aiaaii-orca-marketplace.git</code>
+            </div>
           </li>
-          <li>Wait until the source shows a pin / no error, then browse <strong>All</strong> and install a pack.</li>
           <li>
-            Only use <strong>Install plugin</strong> when you have a
-            <em>single plugin</em> repo and can append a real ref, e.g.
-            <code>…/orca-cobalt2-theme.git#v1.0.0</code>.
+            Wait until the source shows a pin / no error, then open <strong>All</strong> and install
+            a pack (review → Enable when prompted). Prefer a languages/tools pack first so category
+            filters do not confuse the bisect.
+          </li>
+          <li>
+            Only use <strong>Install plugin</strong> when you have a single-plugin repo and can
+            append a real ref, for example:
+            <div class="install-block">
+              <span class="label">Plugin pin pattern</span>
+              <code>https://github.com/owner/plugin.git#v1.0.0</code>
+            </div>
+            Tag or full commit SHA — not a bare branch name used as a fake “ref” on an index.
           </li>
         </ol>
-        <h2>How to tell index vs plugin</h2>
+
+        <h2>Index vs plugin (keep this straight)</h2>
         <ul>
-          <li>Index / marketplace → <code>orca-marketplace.json</code> (or catalog) at repo root → <strong>Marketplace sources</strong>.</li>
-          <li>Single plugin → <code>orca-plugin.json</code> → Install plugin <em>with</em> <code>#tag</code> or <code>#commit</code>.</li>
+          <li>
+            Index / marketplace → <code>orca-marketplace.json</code> (or catalog) at repo root →
+            <strong>Marketplace sources</strong>.
+          </li>
+          <li>
+            Single plugin → <code>orca-plugin.json</code> → Install plugin
+            <em>with</em> <code>#tag</code> or <code>#commit</code>.
+          </li>
+          <li>
+            Directory listings on this site that say “add the marketplace source” mean the first
+            path — never paste those index URLs into Install plugin.
+          </li>
         </ul>
-        <h2>Still stuck</h2>
-        <p>
-          See <a href="/guides/how-to-add-marketplace-source/">add a marketplace source</a>,
-          <a href="/guides/fix-reserved-plugin-id/">reserved plugin id</a>, or the
-          <a href="/guides/how-to-troubleshoot-orca-plugins/">troubleshoot hub</a>.
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Still pasting the index into Install plugin</strong>
+            <p>
+              The dialog will keep asking for a #ref. Move the same URL to Marketplace sources —
+              do not invent a fake <code>#main</code> on an index unless you truly mean a
+              single-plugin repo.
+            </p>
+          </li>
+          <li>
+            <strong>Appended #ref to an index and it still fails</strong>
+            <p>
+              Indexes are not single-plugin pins. Even
+              <code>…/orca-plugins.git#main</code> is the wrong dialog. Use Marketplace sources for
+              catalogs; reserve <code>#tag</code> for repos that ship one
+              <code>orca-plugin.json</code>.
+            </p>
+          </li>
+          <li>
+            <strong>Source row errors after a correct paste</strong>
+            <p>
+              Bad Git URL, private repo without credentials, or invalid index shape — follow
+              <a href="/guides/fix-marketplace-source-error/">marketplace source error</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Source OK, packs refuse to install</strong>
+            <p>
+              Reserved <code>stablyai</code> / <code>orca-</code> identities can reject an entire
+              community index — see
+              <a href="/guides/fix-reserved-plugin-id/">reserved plugin id</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Installed but missing from All</strong>
+            <p>
+              Category filters (themes / skills) or UI refresh —
+              <a href="/guides/fix-orca-plugin-not-showing/">plugin not showing</a> and
+              <a href="/guides/fix-orca-categories-hidden/">hidden categories</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Index URLs live under Marketplace sources with a healthy pin.</li>
+          <li>Install plugin is only used with <code>…git#tag-or-commit</code> plugin URLs.</li>
+          <li>You can open All and install at least one listing from the source.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">How to add a marketplace source</a>
+            <span>Full Marketplace sources walkthrough</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-orca-plugin/">How to install an Orca plugin</a>
+            <span>All tab vs direct #ref install</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+            <span>Map every common error</span>
+          </li>
+          <li>
+            <a href="/items/smwbev/orca-plugins/">Example index listing</a>
+            <span>smwbev / s3dev community index listing</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            After the source pins cleanly, pick a language or tools pack from the directory and
+            install from All — not from the Install plugin dialog.
+          </p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-11 · Not affiliated with Orca / Stably ·
+          <a href="/zh/guides/fix-add-an-explicit-ref/">中文版</a>
         </p>
-        <p class="source-line">Independent rewrite · Updated 2026-11-02 · Not affiliated with Orca / Stably</p>
         <p><a href="/guides/">← Guides</a> · <a href="/items/">Browse plugins</a></p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
-        <p>orca.aiaaii.com · Not affiliated with Orca / Stably · <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></p>
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
       </div>
     </footer>
     <script src="/theme.js" defer></script>

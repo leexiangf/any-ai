@@ -4,10 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>craftar · installable — Orca plugin install | Orca Plugin Market</title>
-    <meta name="description" content="craftar is an Orca plugin. See which Forge a workspace follows, its linked projects and the files coming and going — with the craftar you installed. Ins…" />
+    <meta name="description" content="craftar is an Orca plugin. See which Forge a workspace follows, the surfaces craftar writes and the files coming and going, with the craftar you install…" />
     <link rel="canonical" href="https://orca.aiaaii.com/items/llima/craftar-orca/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -50,13 +48,13 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>craftar · installable</h1>
-          <p>See which Forge a workspace follows, its linked projects and the files coming and going — with the craftar you installed.</p>
+          <p>See which Forge a workspace follows, the surfaces craftar writes and the files coming and going, with the craftar you installed.</p>
         <p class="plugin-badges" aria-label="Plugin badges">
           <span class="plugin-badge plugin-badge-verified" title="Checks: GitHub repo exists (not archived) and a parseable orca-plugin.json is reachable. Does not guarantee in-app listing, runtime behavior, or security review.">Installable</span>
           <span class="plugin-badge">Community</span>
           <span class="plugin-badge">Adds VM recipes</span>
           <span class="plugin-badge">Remote/VMs</span>
-          <span class="plugin-badge">v0.1.0</span>
+          <span class="plugin-badge">v0.3.3</span>
         </p>
         </div>
       </header>
@@ -64,7 +62,7 @@
     <main class="section">
       <div class="wrap prose">
         <p>
-          <strong>craftar</strong> — See which Forge a workspace follows, its linked projects and the files coming and going — with the craftar you installed.
+          <strong>craftar</strong> — See which Forge a workspace follows, the surfaces craftar writes and the files coming and going, with the craftar you installed.
         </p>
 
         <aside class="verify-note" data-verify="installable">
@@ -72,16 +70,8 @@
         </aside>
 
         <div class="install-block">
-          <span class="label">In Orca (catalog search)</span>
-          <code>Settings → Plugins → search “craftar” → Install</code>
-        </div>
-        <div class="install-block">
           <span class="label">Plugin id</span>
           <code>llima.craftar</code>
-        </div>
-        <div class="install-block">
-          <span class="label">Official catalog page</span>
-          <code>https://www.onorca.dev/plugins/llima/llima/craftar</code>
         </div>
         <div class="install-block">
           <span class="label">Marketplace source</span>
@@ -96,7 +86,7 @@
           <dt>Plugin id</dt>
           <dd><code>llima.craftar</code></dd>
           <dt>Version</dt>
-          <dd>0.1.0</dd>
+          <dd>0.3.3</dd>
           <dt>Requires</dt>
           <dd>Orca &gt;=1.4.248</dd>
           <dt>Access</dt>
@@ -105,8 +95,6 @@
           <dd>MIT</dd>
           <dt>Catalog</dt>
           <dd>Community</dd>
-          <dt>Official page</dt>
-          <dd><a href="https://www.onorca.dev/plugins/llima/llima/craftar" rel="noopener noreferrer">onorca.dev listing</a></dd>
           
           <dt>Installable</dt>
           <dd>verified (repo + orca-plugin.json; not runtime/security)</dd>
@@ -116,6 +104,25 @@
           <dd><a href="https://github.com/llima/craftar-orca" rel="noopener noreferrer">github.com/llima/craftar-orca</a></dd>
         </dl>
 
+        <h2>Screenshots</h2>
+        <div class="plugin-gallery">
+          <figure class="plugin-shot plugin-shot-cover">
+            <img src="https://raw.githubusercontent.com/llima/craftar-orca/main/assets/cover.png" alt="craftar, its features and two of its panels (the Forge diagram and the Send all plan) on a synthetic acme workspace" loading="lazy" decoding="async" />
+            <figcaption>Cover</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/llima/craftar-orca/main/assets/screenshots/1-forge.png" alt="The craftar panel: the Forge a workspace follows, a newer tag on it, the files coming down and going up" loading="lazy" decoding="async" />
+            <figcaption>See where the harness comes from</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/llima/craftar-orca/main/assets/screenshots/2-send-all.png" alt="Send all: one plan from craftar's dry run of every file edited by hand" loading="lazy" decoding="async" />
+            <figcaption>Send every hand edit back in one plan</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/llima/craftar-orca/main/assets/screenshots/3-pr.png" alt="The PR in the Forge: identity, branch, title, the paths craftar wrote and the body" loading="lazy" decoding="async" />
+            <figcaption>Open the PR in the Forge, step by step</figcaption>
+          </figure>
+        </div>
         <h2>Access</h2>
         <p><strong>Adds VM recipes</strong> — Contributes remote/VM recipes. Review the repository before enabling.</p>
         <h2>What it adds</h2>
@@ -123,13 +130,14 @@
           <li><strong>Panels</strong> — craftar</li>
           <li><strong>Commands</strong> — craftar: show or hide the craftar panel, craftar: run the probe (measures what the plugin needs from Orca)</li>
           <li><strong>Events</strong> — 1 item(s)</li>
+          <li><strong>Hooks</strong> — 1 item(s)</li>
           <li><strong>Status Bar Items</strong> — craftar</li>
           <li><strong>Settings</strong> — craftar binary, CRAFTAR_HOME, Check the Forge every (minutes), Fetch a remote Forge on the periodic check</li>
         </ul>
         <h2>What is craftar?</h2>
         <p>
           <strong>craftar is an Orca plugin.</strong>
-          See which Forge a workspace follows, its linked projects and the files coming and going — with the craftar you installed.
+          See which Forge a workspace follows, the surfaces craftar writes and the files coming and going, with the craftar you installed.
           Use this listing to copy a real install path and open the upstream source —
           not as a substitute for the repository README.
           (<a href="https://github.com/llima/craftar-orca" rel="noopener noreferrer">Source</a>)
@@ -142,30 +150,20 @@
           <li><strong>Panels</strong> — craftar</li>
           <li><strong>Commands</strong> — craftar: show or hide the craftar panel, craftar: run the probe (measures what the plugin needs from Orca)</li>
           <li><strong>Events</strong> — 1 item(s)</li>
-          <li><strong>Status Bar Items</strong> — craftar</li>
+          <li><strong>Hooks</strong> — 1 item(s)</li>
           <li><strong>Plugin id</strong> — <code>llima.craftar</code></li>
         </ul>
 
         <h2>How to install and enable craftar</h2>
         <ol>
           <li>
-            In Orca (catalog search).
-            <div class="install-block"><span class="label">Step 1</span><code>Settings → Plugins → search “craftar” → Install</code></div>
-            Expected: the plugin appears under Installed after one-click install.
-          </li>
-          <li>
             Plugin id.
-            <div class="install-block"><span class="label">Step 2</span><code>llima.craftar</code></div>
+            <div class="install-block"><span class="label">Step 1</span><code>llima.craftar</code></div>
             Expected: use this id when the host or docs ask for publisher.plugin-id.
           </li>
           <li>
-            Official catalog page.
-            <div class="install-block"><span class="label">Step 3</span><code>https://www.onorca.dev/plugins/llima/llima/craftar</code></div>
-            Expected: command succeeds without inventing alternate flags.
-          </li>
-          <li>
             Marketplace source.
-            <div class="install-block"><span class="label">Step 4</span><code>Settings → Plugins → Marketplace sources → add https://github.com/llima/craftar-orca</code></div>
+            <div class="install-block"><span class="label">Step 2</span><code>Settings → Plugins → Marketplace sources → add https://github.com/llima/craftar-orca</code></div>
             Expected: source is added; pin a tag/commit if Orca asks for an explicit ref.
           </li>
           <li>
@@ -183,11 +181,11 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the path above, then confirm the plugin appears in Orca’s
-            Plugins / installed UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Orca Installed / All).
           </li>
           <li>
-            Exercise one documented theme, editor, panel, or command from the README —
+            Exercise one documented theme, editor, panel, skill, or command from the README —
             do not assume undocumented slash commands.
           </li>
           <li>
@@ -234,10 +232,10 @@
         <h2>Related plugins</h2>
         <p>More in <a href="/categories/remote-vms/">Remote/VMs</a>:</p>
         <ul>
-          <li><a href="/items/JargeZ/orca-recipes/">Docker VM</a> — Isolated development environments: each Orca workspace runs in its own Docker container on</li>
           <li><a href="/items/codeious/orca-boat-sandbox/">Boat.dev Sandbox</a> — Runs an Orca workspace in a fresh boat.dev sandbox. Works with any Boat.dev account and an</li>
-          <li><a href="/items/opencolin/orca-tenki-plugin/">Tenki Sandboxes</a> — Run each orca workspace in an isolated tenki.cloud sandbox — per-second-billed cloud Linux</li>
-          <li><a href="/items/stablyai/orca-multipass-recipes/">Multipass VM Recipes</a> — A reviewed starter lifecycle for disposable Multipass workspaces.</li>
+          <li><a href="/items/JargeZ/orca-recipes/">Docker VM</a> — Isolated development environments: each Orca workspace runs in its own Docker container on</li>
+          <li><a href="/items/opencolin/orca-tenki-plugin/">Tenki Sandboxes · installable</a> — Run each orca workspace in an isolated tenki.cloud sandbox — per-second-billed cloud Linux</li>
+          <li><a href="/items/stablyai/orca-multipass-recipes/">Multipass VM Recipes · installable</a> — A reviewed starter lifecycle for disposable Multipass workspaces.</li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -246,7 +244,7 @@
           <li><a href="/guides/fix-add-an-explicit-ref/">Fix: add an explicit #ref</a></li>
         </ul>
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-08 · Not affiliated with Orca / Stably ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
           <a href="https://github.com/llima/craftar-orca" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>

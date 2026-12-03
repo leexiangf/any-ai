@@ -105,6 +105,31 @@ try {
   run("git", ["-C", tmp, "commit", "-m", msg]);
 
   const branch = run("git", ["-C", tmp, "rev-parse", "--abbrev-ref", "HEAD"]) || "main";
+  // Remote may have moved since shallow clone; rebase, prefer our built index on conflict.
+  const pull = spawnSync("git", ["-C", tmp, "pull", "--rebase", "--autostash", "origin", branch], {
+    encoding: "utf8",
+  });
+  if (pull.status !== 0) {
+    const err = (pull.stderr || pull.stdout || "").trim();
+    if (/Could not apply|CONFLICT|needs merge/i.test(err)) {
+      for (const name of ["README.md", "orca-marketplace.json", "pins-cache.json"]) {
+        const from = path.join(SRC, name);
+        if (fs.existsSync(from)) {
+          fs.copyFileSync(from, path.join(tmp, name));
+          spawnSync("git", ["-C", tmp, "add", name], { encoding: "utf8" });
+        }
+      }
+      const cont = spawnSync("git", ["-C", tmp, "rebase", "--continue"], {
+        encoding: "utf8",
+        env: { ...process.env, GIT_EDITOR: "true" },
+      });
+      if (cont.status !== 0) {
+        throw new Error(`git rebase --continue failed: ${(cont.stderr || cont.stdout || "").trim()}`);
+      }
+    } else if (!/no tracking|couldn't find remote ref|refusing to merge unrelated/i.test(err)) {
+      throw new Error(`git pull --rebase failed: ${err}`);
+    }
+  }
   run("git", ["-C", tmp, "push", "-u", "origin", branch]);
 
   console.log(

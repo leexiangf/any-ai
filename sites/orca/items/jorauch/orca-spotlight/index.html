@@ -6,8 +6,6 @@
     <title>Spotlight · installable — Orca plugin install | Orca Plugin Market</title>
     <meta name="description" content="Spotlight is an Orca plugin. Mirror one worktree's changes onto the repo root checkout, so a single running dev environment serves any worktree. Install…" />
     <link rel="canonical" href="https://orca.aiaaii.com/items/jorauch/orca-spotlight/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -72,16 +70,8 @@
         </aside>
 
         <div class="install-block">
-          <span class="label">In Orca (catalog search)</span>
-          <code>Settings → Plugins → search “Spotlight” → Install</code>
-        </div>
-        <div class="install-block">
           <span class="label">Plugin id</span>
           <code>jorauch.spotlight</code>
-        </div>
-        <div class="install-block">
-          <span class="label">Official catalog page</span>
-          <code>https://www.onorca.dev/plugins/jorauch/jorauch/spotlight</code>
         </div>
         <div class="install-block">
           <span class="label">Marketplace source</span>
@@ -105,8 +95,6 @@
           <dd>MIT</dd>
           <dt>Catalog</dt>
           <dd>Community</dd>
-          <dt>Official page</dt>
-          <dd><a href="https://www.onorca.dev/plugins/jorauch/jorauch/spotlight" rel="noopener noreferrer">onorca.dev listing</a></dd>
           
           <dt>Installable</dt>
           <dd>verified (repo + orca-plugin.json; not runtime/security)</dd>
@@ -146,23 +134,13 @@
         <h2>How to install and enable Spotlight</h2>
         <ol>
           <li>
-            In Orca (catalog search).
-            <div class="install-block"><span class="label">Step 1</span><code>Settings → Plugins → search “Spotlight” → Install</code></div>
-            Expected: the plugin appears under Installed after one-click install.
-          </li>
-          <li>
             Plugin id.
-            <div class="install-block"><span class="label">Step 2</span><code>jorauch.spotlight</code></div>
+            <div class="install-block"><span class="label">Step 1</span><code>jorauch.spotlight</code></div>
             Expected: use this id when the host or docs ask for publisher.plugin-id.
           </li>
           <li>
-            Official catalog page.
-            <div class="install-block"><span class="label">Step 3</span><code>https://www.onorca.dev/plugins/jorauch/jorauch/spotlight</code></div>
-            Expected: command succeeds without inventing alternate flags.
-          </li>
-          <li>
             Marketplace source.
-            <div class="install-block"><span class="label">Step 4</span><code>Settings → Plugins → Marketplace sources → add https://github.com/jorauch/orca-spotlight</code></div>
+            <div class="install-block"><span class="label">Step 2</span><code>Settings → Plugins → Marketplace sources → add https://github.com/jorauch/orca-spotlight</code></div>
             Expected: source is added; pin a tag/commit if Orca asks for an explicit ref.
           </li>
           <li>
@@ -180,11 +158,11 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the path above, then confirm the plugin appears in Orca’s
-            Plugins / installed UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Orca Installed / All).
           </li>
           <li>
-            Exercise one documented theme, editor, panel, or command from the README —
+            Exercise one documented theme, editor, panel, skill, or command from the README —
             do not assume undocumented slash commands.
           </li>
           <li>
@@ -233,7 +211,7 @@
         <ul>
           <li><a href="/items/coseto6125/ecp-orca-plugin/">ECP Code Graph</a> — Keeps the ecp symbol graph warm for every worktree, and puts index / impact / summary one </li>
           <li><a href="/items/JoDaC/orca-git-controls/">Git Controls</a> — IDE-style Git controls for Orca: a branches panel and Git menu to switch, create, merge, r</li>
-          <li><a href="/items/Tautcius/orca-omp-agent-panel/">omp Agent</a> — Live todo list and subagent status of the omp session running in the focused worktree.</li>
+          <li><a href="/items/Tautcius/orca-omp-agent-panel/">omp Agent · installable</a> — Live todo list and subagent status of the omp session running in the focused worktree.</li>
           <li><a href="/items/dbydd/onlyne/">Onlyne Sessions</a> — 只读 supervisor 看板：把平铺的 Orca tab 列表与每个 server root 的 onlyne sessions/roles 合成一块看板，在 dev 安装下实</li>
         </ul>
         <h2>Related guides</h2>
@@ -243,7 +221,7 @@
           <li><a href="/guides/fix-add-an-explicit-ref/">Fix: add an explicit #ref</a></li>
         </ul>
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-08 · Not affiliated with Orca / Stably ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
           <a href="https://github.com/jorauch/orca-spotlight" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>

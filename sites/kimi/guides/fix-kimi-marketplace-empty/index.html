@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fix: empty Official or Curated Kimi marketplace | Kimi Plugin Market</title>
-    <meta name="description" content="Fix empty Kimi Official/Curated marketplace tabs: check network, reset marketplace view, and verify custom catalog JSON." />
+    <meta
+      name="description"
+      content="Fix empty Kimi Official/Curated marketplace tabs: check network, /plugins marketplace, custom JSON URL, or env override."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/fix-kimi-marketplace-empty/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,37 +53,170 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Empty Official / Curated marketplace</h1>
-          <p>Official or Curated tabs show no plugins.</p>
+          <p>Official or Curated tabs show no plugins — usually network or catalog config.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<p>Empty catalogs are usually network, catalog URL, or custom marketplace JSON — not a missing install command.</p>
-<ol class="steps">
-<li>Open the manager:<div class="install-block"><span class="label">TUI</span><code>/plugins</code></div></li>
-<li>Inspect marketplace config:<div class="install-block"><span class="label">Marketplace</span><code>/plugins marketplace</code></div></li>
-<li>If you added a custom catalog, verify the JSON URL returns a valid marketplace index (HTTPS, reachable).</li>
-<li>Remove a bad custom source, then re-add with <a href="/guides/how-to-add-kimi-marketplace/">how to add a marketplace</a>.</li>
-<li>Still blank → see <a href="/guides/how-to-troubleshoot-kimi-plugins/">troubleshoot</a>.</li>
-</ol>
-        <p class="source-line">Independent rewrite · Updated 2026-11-07 · Not affiliated with Moonshot AI / Kimi</p>
-        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a></p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this when <code>/plugins</code> opens, but the <strong>Official</strong> or
+          <strong>Curated</strong> tabs stay blank. Empty catalogs are almost never “you forgot
+          install.” They are network to the default marketplace host, a bad custom JSON URL, or
+          <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL</code> pointing somewhere empty or malformed. If a
+          GitHub pack install fails separately, use
+          <a href="/guides/fix-plugins-install-github-failed/">GitHub install failed</a>.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Where it shows up</span>
+          <code>/plugins → Official or Curated · blank list</code>
+          <code>Custom marketplace tab empty · env override set</code>
+          <p>
+            Installed can still show packs you added earlier. Blank Official/Curated alone is this
+            page; blank skills after a successful GitHub install is
+            <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a>.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            Open the manager and note which tab is empty:
+            <div class="install-block"><span class="label">TUI</span><code>/plugins</code></div>
+          </li>
+          <li>
+            Inspect marketplace config:
+            <div class="install-block">
+              <span class="label">Marketplace</span>
+              <code>/plugins marketplace</code>
+            </div>
+            Confirm whether a custom source or env override is active.
+          </li>
+          <li>
+            If you added a custom catalog, open the JSON URL in a browser. It must return a valid
+            marketplace index over HTTPS (typically <code>version</code> + <code>plugins[]</code>).
+            A HTML error page or empty array will look like a “broken Official” tab.
+          </li>
+          <li>
+            Remove a bad custom source, then re-add with
+            <a href="/guides/how-to-add-kimi-marketplace/">how to add a marketplace</a>. If
+            <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL</code> is set in the shell that launches Kimi,
+            unset or fix it and restart the TUI.
+          </li>
+          <li>
+            Workaround while catalogs are blank: install a known GitHub pack from
+            <a href="/items/">the directory</a> via
+            <code>/plugins install https://github.com/…</code>, then enable +
+            <code>/reload</code> / <code>/new</code> —
+            <a href="/guides/how-to-install-kimi-plugin/">how to install</a>.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Network / firewall</strong>
+            <p>
+              Default Official/Curated hosts blocked on corporate networks → blank tabs. GitHub
+              HTTPS install may still work (or the reverse). Test both paths before assuming the
+              plugin format is wrong.
+            </p>
+          </li>
+          <li>
+            <strong>Env override</strong>
+            <p>
+              <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL</code> set to a dead host, 404, or empty JSON
+              replaces the default catalog. Unset or point it at a valid index, then reopen
+              <code>/plugins</code>.
+            </p>
+          </li>
+          <li>
+            <strong>Invalid custom JSON</strong>
+            <p>
+              Malformed index (missing <code>plugins</code>, wrong content-type, auth wall) empties
+              the custom view and can confuse which tab you are looking at. Fix the shape or remove
+              the source.
+            </p>
+          </li>
+          <li>
+            <strong>GitHub install also fails</strong>
+            <p>
+              Separate path — clone/auth/manifest issues —
+              <a href="/guides/fix-plugins-install-github-failed/">GitHub install failed</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Tabs recover, skills still missing</strong>
+            <p>
+              Catalogs are fine; the session did not apply the pack —
+              <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing after install</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Official or Curated shows entries again, <em>or</em></li>
+          <li>
+            You can install from a custom marketplace / GitHub URL and see Installed update, then
+            skills after enable + reload.
+          </li>
+          <li>
+            No stale <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL</code> pointing at an empty index in the
+            process environment.
+          </li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-kimi-marketplace/">Add a custom marketplace</a>
+            <span>JSON URL + env</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-kimi-plugin/">How to install</a>
+            <span>GitHub bypass when tabs are empty</span>
+          </li>
+          <li>
+            <a href="/guides/fix-plugins-install-github-failed/">GitHub install failed</a>
+            <span>Clone / pin / manifest</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+            <span>Full map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Keep one directory GitHub install as a canary when Official/Curated go blank.</p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins" rel="noopener noreferrer"
+            >Kimi plugins docs</a
+          >
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Moonshot AI / Kimi
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+        </p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

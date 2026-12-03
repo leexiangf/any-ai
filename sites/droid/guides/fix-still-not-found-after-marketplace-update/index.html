@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Still not found after marketplace update — Droid fix | Droid Plugin Market</title>
-<meta name="description" content="Fix droid plugin install when marketplace update succeeded but plugin@marketplace is still not found. Stale id, wrong name field, or plugin removed upstream." />
-<link rel="canonical" href="https://droid.aiaaii.com/guides/fix-still-not-found-after-marketplace-update/" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Still not found after marketplace update — Droid fix | Droid Plugin Market</title>
+    <meta
+      name="description"
+      content="Fix droid plugin install when marketplace update succeeded but plugin@marketplace is still not found. Id pair mismatch, JSON name vs list id, or plugin removed upstream."
+    />
+    <link
+      rel="canonical"
+      href="https://droid.aiaaii.com/guides/fix-still-not-found-after-marketplace-update/"
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -22,45 +30,223 @@
         } catch (e) {}
       })();
     </script>
-<link rel="stylesheet" href="/styles.css" /></head>
-<body>
-<div class="page-shell"><div class="wrap-wide">        <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI</span></a>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="wrap-wide">
+        <div class="site-header">
+          <a class="brand" href="/"
+            ><span class="brand-name">Droid Plugin Market</span
+            ><span class="brand-domain">droid.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+            <button
+              type="button"
+              class="theme-toggle"
+              data-theme-toggle
+              aria-label="Switch color theme"
+              title="Theme"
+            >
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
           </div>
-        </div></div>
-<header class="page-hero"><div class="wrap"><h1>Still not found after marketplace update</h1><p>You ran marketplace update, but install still cannot resolve plugin@marketplace.</p></div></header></div>
-<main class="section"><div class="wrap prose">
-<p>If <span class="acronym">droid plugin marketplace update</span> finishes without error and <code>droid plugin install name@marketplace</code> still says not found, the catalog refresh worked — the <strong>id pair</strong> or upstream listing is wrong. This is narrower than the general <a href="/guides/fix-droid-plugin-not-found/">plugin not found</a> page.</p>
-<ol class="steps">
-<li>List registered marketplaces and copy the exact marketplace id Droid knows (often the JSON <code>name</code>, sometimes derived from the repo slug):
-<div class="install-block"><span class="label">List</span><code>droid plugin marketplace list</code></div></li>
-<li>Open the live marketplace JSON on the default branch:
-  <ul>
-    <li>Native: <code>.factory-plugin/marketplace.json</code></li>
-    <li>Claude-compat: <code>.claude-plugin/marketplace.json</code> — see <a href="/guides/how-to-use-claude-compatible-marketplace/">compat guide</a></li>
-  </ul>
-  Confirm the plugin’s <code>name</code> field matches what you type <em>before</em> the <code>@</code>.
-</li>
-<li>Force another refresh with the id from step 1, then install with that same marketplace id:
-<div class="install-block"><span class="label">Update</span><code>droid plugin marketplace update MARKETPLACE_ID</code></div>
-<div class="install-block"><span class="label">Install</span><code>droid plugin install PLUGIN@MARKETPLACE_ID --scope user</code></div></li>
-<li>If the plugin was renamed or removed upstream, update will succeed but the old id never returns — switch to the new name or pick another listing from <a href="/items/">the directory</a>.</li>
-<li>Still failing with auth/clone errors during update → <a href="/guides/fix-private-or-auth-marketplace/">private / permission denied</a>. Looking in the wrong scope after a successful install → <a href="/guides/fix-plugin-missing-wrong-scope/">wrong scope</a>.</li>
-</ol>
-<h2>Quick checklist</h2>
-<ul>
-<li><code>plugin</code> spelling matches JSON <code>name</code> (case-sensitive).</li>
-<li><code>@marketplace</code> matches <code>marketplace list</code>, not a guess from the GitHub org.</li>
-<li>Default branch actually contains the marketplace file you think you updated.</li>
-</ul>
-<p class="source-line">Independent rewrite · Updated 2026-11-02 · Not affiliated with Factory</p>
-<p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-list-and-update-plugins/">List / update</a> · <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a></p>
-</div></main>
-    <footer class="site-footer"><div class="wrap-wide"><div class="brand"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span></div><div class="footer-row"><div><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></div><p>Not affiliated with Factory / Droid</p></div></div></footer>
+        </div>
+      </div>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>Still not found after marketplace update</h1>
+          <p>Update finished clean, but install still cannot resolve plugin@marketplace.</p>
+        </div>
+      </header>
+    </div>
+    <main class="section">
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this page when <span class="acronym">droid plugin marketplace update</span> exits
+          without error and <code>droid plugin install name@marketplace</code> still says not found.
+          The catalog refresh worked — the <strong>id pair</strong> or upstream listing is wrong.
+          Broader first-pass install failures belong on
+          <a href="/guides/fix-droid-plugin-not-found/">plugin not found</a>.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Typical messages</span>
+          <code>droid plugin marketplace update … → OK</code>
+          <code>plugin not found · cannot resolve PLUGIN@MARKETPLACE</code>
+          <p>
+            Update refreshed the Git clone; install still cannot match the left and right sides of
+            <code>plugin@marketplace</code>.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            List registered marketplaces and copy the exact marketplace id Droid knows (often the
+            JSON <code>name</code>, sometimes derived from the repo slug):
+            <div class="install-block">
+              <span class="label">List</span><code>droid plugin marketplace list</code>
+            </div>
+          </li>
+          <li>
+            Open the live marketplace JSON on the default branch:
+            <ul>
+              <li>Native: <code>.factory-plugin/marketplace.json</code></li>
+              <li>
+                Claude-compat: <code>.claude-plugin/marketplace.json</code> — see
+                <a href="/guides/how-to-use-claude-compatible-marketplace/">compat guide</a>
+              </li>
+            </ul>
+            Confirm the plugin’s <code>name</code> field matches what you type <em>before</em> the
+            <code>@</code> (case-sensitive). Prefer the install string from a
+            <a href="/items/">directory listing</a> when one exists.
+          </li>
+          <li>
+            Force another refresh with the id from step 1, then install with that same marketplace
+            id:
+            <div class="install-block">
+              <span class="label">Update</span
+              ><code>droid plugin marketplace update MARKETPLACE_ID</code>
+            </div>
+            <div class="install-block">
+              <span class="label">Install</span
+              ><code>droid plugin install PLUGIN@MARKETPLACE_ID --scope user</code>
+            </div>
+          </li>
+          <li>
+            If the plugin was renamed or removed upstream, update will succeed but the old id never
+            returns — switch to the new name or pick another listing from the directory.
+          </li>
+          <li>
+            Verify in the scope you passed:
+            <div class="install-block">
+              <span class="label">Verify</span><code>droid plugin list --scope user</code>
+            </div>
+            Empty list with a successful install →
+            <a href="/guides/fix-plugin-missing-wrong-scope/">wrong scope</a>.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Id pair mismatch</strong>
+            <p>
+              <code>@marketplace</code> must match <code>marketplace list</code>, not a guess from
+              the GitHub org or folder name. The left side must match the plugin
+              <code>name</code> in the JSON, not the display title or repo slug.
+            </p>
+          </li>
+          <li>
+            <strong>JSON name vs list id drift</strong>
+            <p>
+              Some sources register under a slug derived from the remote while the manifest
+              <code>name</code> differs. Always install against the id shown by
+              <span class="acronym">droid plugin marketplace list</span>.
+            </p>
+          </li>
+          <li>
+            <strong>Renamed or removed upstream</strong>
+            <p>
+              A successful update only syncs the current catalog. If the author deleted or renamed
+              the entry, the old <code>plugin@…</code> never comes back — use the new id or another
+              pack.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong default branch / wrong tree</strong>
+            <p>
+              You may be reading a docs branch or fork while Droid clones the remote’s default
+              branch. Confirm the marketplace file you open is the one on that default tip.
+            </p>
+          </li>
+          <li>
+            <strong>Auth / clone noise during update</strong>
+            <p>
+              If update itself fails with permission or “repository not found,” leave this page →
+              <a href="/guides/fix-private-or-auth-marketplace/">private / auth marketplace</a>.
+              Install OK but list empty →
+              <a href="/guides/fix-plugin-missing-wrong-scope/">wrong scope</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>
+            <code>marketplace list</code> id and JSON <code>name</code> match the install string.
+          </li>
+          <li><code>droid plugin install PLUGIN@MARKETPLACE_ID --scope …</code> exits without not-found.</li>
+          <li>
+            <code>droid plugin list --scope user</code> or <code>--scope project</code> shows the
+            plugin in the scope you chose.
+          </li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/fix-droid-plugin-not-found/">Plugin not found</a>
+            <span>First-pass resolve failures</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-list-and-update-plugins/">List and update</a>
+            <span>marketplace update vs plugin update</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-use-claude-compatible-marketplace/">Claude-compatible marketplaces</a>
+            <span>.factory-plugin then .claude-plugin fallback</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+            <span>Symptom → guide map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            Copy a known <code>plugin@marketplace</code> pair from a directory listing, then retry
+            install with the id from <code>marketplace list</code>.
+          </p>
+          <a href="/items/">Browse Droid plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >docs.factory.ai/harness/plugins</a
+          >
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Factory / Droid
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div class="brand">
+          <span class="brand-name">Droid Plugin Market</span
+          ><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span>
+        </div>
+        <div class="footer-row">
+          <div>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a
+            ><a href="/submit/">Submit</a><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+          </div>
+          <p>Not affiliated with Factory / Droid</p>
+        </div>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
-</body></html>
+  </body>
+</html>

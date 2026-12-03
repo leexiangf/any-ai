@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Reload after install, enable, or remove | Kimi Plugin Market</title>
-    <meta name="description" content="Plugin changes apply after /reload or a new session." />
+    <meta
+      name="description"
+      content="Apply Kimi plugin changes with /reload or /new after install, enable, disable, or remove — so skills and MCP bind in the session."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/how-to-reload-after-plugin-install/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,35 +53,152 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Reload after install, enable, or remove</h1>
-          <p>Plugin changes apply after /reload or a new session.</p>
+          <p>Plugin changes apply after /reload or a new session — Kimi’s session model.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<ol class="steps">
-<li>Install, enable, disable, or remove a plugin from <code>/plugins</code>.</li>
-<li><div class="install-block"><span class="label">Apply</span><code>/reload</code></div></li>
-<li>Or run <code>/new</code> / start a fresh session if reload is unavailable.</li>
-</ol>
-<p>Without reload, skills and MCP from the plugin may stay invisible in the current session.</p>
-        <p class="source-line">Updated 2026-11-02</p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this page when a Kimi plugin install, enable, disable, or remove already finished in
+          <code>/plugins</code>, but the <em>current</em> chat still shows the old skill set. Unlike
+          Amp’s <code>amp plugins reload</code> or Droid’s CLI restart habit, Kimi applies pack
+          changes with in-session slash commands: <code>/reload</code> and <code>/new</code>.
+          Skipping them is the top reason “install worked but skills are missing.”
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">When to run</span>
+          <code>After install · enable · disable · remove · marketplace catalog change</code>
+          <p>
+            Treat “Installed tab updated, session unchanged” as this page. Treat a failed
+            <code>/plugins install</code> as
+            <a href="/guides/fix-plugins-install-github-failed/">GitHub install failed</a>.
+          </p>
+        </div>
+
+        <h2>/reload vs /new</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong><code>/reload</code></strong>
+            <p>
+              Re-reads enabled plugins into the <em>current</em> session. Fast first step after every
+              install or toggle. Some skill/agent bindings still stay sticky until a clean thread.
+            </p>
+          </li>
+          <li>
+            <strong><code>/new</code></strong>
+            <p>
+              Opens a fresh session so skills, agents, and MCP from enabled packs bind to a clean
+              context. Prefer this when reload alone leaves the session empty or stale — same pattern
+              as the
+              <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a> fix.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Shortest success path</h2>
+        <ol class="steps">
+          <li>
+            Finish the pack change in the manager (install, enable, disable, or remove):
+            <div class="install-block"><span class="label">TUI</span><code>/plugins</code></div>
+            Confirm the Installed tab matches what you intended.
+          </li>
+          <li>
+            Apply in the current session:
+            <div class="install-block"><span class="label">Apply</span><code>/reload</code></div>
+          </li>
+          <li>
+            If skills, agents, or MCP still look stale, start a fresh session:
+            <div class="install-block"><span class="label">New session</span><code>/new</code></div>
+          </li>
+          <li>
+            Verify registration, then exercise one contribution the pack documents:
+            <div class="install-block"><span class="label">List</span><code>/plugins list</code></div>
+            Example known pack:
+            <a href="/items/obra/superpowers/">obra/superpowers</a>.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Reload alone not enough</strong>
+            <p>
+              Some contributions only bind on <code>/new</code>. Run both steps before assuming the
+              pack is broken —
+              <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Still disabled</strong>
+            <p>
+              Reload does not enable a toggled-off pack. Open Installed and enable first —
+              <a href="/guides/how-to-enable-disable-kimi-plugin/">enable guide</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Install never completed</strong>
+            <p>
+              Fix install first —
+              <a href="/guides/fix-plugins-install-github-failed/">GitHub failed</a>. Reload cannot
+              invent a missing manifest.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong host habit</strong>
+            <p>
+              There is no <code>amp plugins reload</code> or
+              <code>droid plugin</code> equivalent here. Stay on Kimi slash commands.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Session reflects the new plugin set after <code>/reload</code> or <code>/new</code>.</li>
+          <li>Skills/agents match the enabled Installed list (and disappear after disable/remove).</li>
+          <li><code>/plugins list</code> agrees with what the session exposes.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-install-kimi-plugin/">How to install</a>
+            <span>Full install path</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-enable-disable-kimi-plugin/">Enable or disable</a>
+            <span>Installed tab toggle</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+            <span>Error map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Treat <code>/reload</code> + <code>/new</code> as part of every install checklist, not an optional step.</p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Moonshot AI / Kimi
+        </p>
         <p><a href="/guides/">← Guides</a></p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

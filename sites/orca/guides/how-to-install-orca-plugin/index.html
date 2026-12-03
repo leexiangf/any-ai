@@ -4,10 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How to install an Orca plugin | Orca Plugin Market</title>
+    <meta
+      name="description"
+      content="Install an Orca plugin from Marketplace All, or pin a single plugin Git URL with #ref. Enable Plugins first; fix #ref and empty All when stuck."
+    />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/how-to-install-orca-plugin/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/how-to-install-orca-plugin/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -29,35 +34,184 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Orca Plugin Market</span><span class="brand-domain">orca.aiaaii.com</span></a>
-                    <div class="header-end">
-            <nav class="nav"><a href="https://aiaaii.com/">Home</a><a href="/guides/">Guides</a></nav>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
+          <div class="header-end">
+            <nav class="nav" aria-label="Primary">
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/how-to-install-orca-plugin/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
           </div>
         </div>
       </div>
-      <header class="page-hero"><div class="wrap"><h1>How to install an Orca plugin</h1><p>From a marketplace listing or a pinned plugin repo.</p></div></header>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>How to install an Orca plugin</h1>
+          <p>From a marketplace listing in All, or a pinned single-plugin Git URL.</p>
+        </div>
+      </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap prose guide-doc">
+        <p>
+          Install hub for Orca plugins on this market. Prefer a marketplace source + All install.
+          Use direct <code>#ref</code> only for a single plugin repository you trust. This is not
+          Amp’s <code>amp plugins add</code> and not Droid’s <code>plugin@marketplace</code> —
+          Orca’s path is Settings → Plugins after the feature is enabled.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Prerequisites</span>
+          <code>Plugins enabled · marketplace source healthy OR plugin.git#ref</code>
+          <p>
+            Enable guide:
+            <a href="/guides/how-to-enable-orca-plugins/">how to enable Orca plugins</a>. Source
+            guide:
+            <a href="/guides/how-to-add-marketplace-source/">add marketplace source</a>. Prefer the
+            install blocks on each <a href="/items/">listing</a>.
+          </p>
+        </div>
+
+        <h2>Path A — install from All (recommended)</h2>
         <ol class="steps">
-          <li>Prefer a marketplace: find the pack under All → Install → confirm consent/preview.</li>
           <li>
-            Or install a plugin repository with an explicit pin:
-            <div class="install-block"><span class="label">Pattern</span><code>https://github.com/owner/repo.git#v1.2.3</code></div>
+            Add a marketplace source (community or official). Example community index:
+            <div class="install-block">
+              <span class="label">Source</span>
+              <code>https://github.com/smwbev/orca-plugins.git</code>
+            </div>
+            Wait until the source shows healthy — not a persistent source error.
           </li>
-          <li>Verify Installed tab shows the pack; test the feature (locale, shortcuts, etc.).</li>
+          <li>
+            Open <strong>All</strong> (or Discover), find the pack — directory mirror:
+            <a href="/items/">orca.aiaaii.com/items</a>. If the category is filtered out of All,
+            use Path B with the listing’s documented pin.
+          </li>
+          <li>
+            Click Install → confirm consent / preview → <strong>Enable plugin</strong> when asked.
+            Leaving Enable off looks like a failed install.
+          </li>
+          <li>Check the Installed tab; exercise the feature the author documents.</li>
         </ol>
-        <h2>Success</h2>
-        <p>Plugin listed as installed; behavior matches the author’s README.</p>
-        <h2>If it fails</h2>
-        <p>Card missing → category filtered in UI. Install fails → id/manifest mismatch or unsupported contribution kind.</p>
-        <p class="source-line">Updated 2026-10-22</p>
+
+        <h2>Path B — direct plugin pin (#ref)</h2>
+        <ol class="steps">
+          <li>
+            Only for a repository that contains <code>orca-plugin.json</code> (not an index with
+            <code>orca-marketplace.json</code>).
+          </li>
+          <li>
+            Open Install plugin and paste a pinned URL:
+            <div class="install-block">
+              <span class="label">Pattern</span>
+              <code>https://github.com/owner/repo.git#v1.2.3</code>
+            </div>
+            Example listing with install context:
+            <a href="/items/cemalkilic/lima-orca-vm-recipes/">Lima VM Recipes</a> — always prefer the
+            listing’s documented ref when present.
+          </li>
+          <li>
+            Complete review → Enable. Never paste a marketplace index repo here — that triggers
+            <a href="/guides/fix-add-an-explicit-ref/">Add an explicit #ref</a>.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Add an explicit #ref</strong>
+            <p>
+              Index URL in Install plugin —
+              <a href="/guides/fix-add-an-explicit-ref/">fix guide</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Marketplace source error</strong>
+            <p>
+              <a href="/guides/fix-marketplace-source-error/">Source error</a> before All can fill.
+            </p>
+          </li>
+          <li>
+            <strong>Card missing after install</strong>
+            <p>
+              <a href="/guides/fix-orca-plugin-not-showing/">Not showing</a> or
+              <a href="/guides/fix-orca-categories-hidden/">hidden categories</a> (themes/skills).
+            </p>
+          </li>
+          <li>
+            <strong>Reserved plugin id</strong>
+            <p>
+              Community index blocked —
+              <a href="/guides/fix-reserved-plugin-id/">reserved id</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Plugins UI missing</strong>
+            <p>
+              Feature still off —
+              <a href="/guides/how-to-enable-orca-plugins/">enable Plugins</a> first.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Pack appears under Installed (and All when filters allow).</li>
+          <li>Enable completed; feature matches the author’s README.</li>
+          <li>You did not leave a marketplace index sitting in the Install plugin field.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>
+            <span>Index Git URLs</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-update-orca-plugins/">How to update</a>
+            <span>Refresh source / check for update</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+            <span>Full fix tree</span>
+          </li>
+          <li>
+            <a href="/items/smwbev/orca-russian/">Example listing</a>
+            <span>Language pack often visible in All</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            Start from a directory listing so the marketplace source and pack id match something
+            already rewritten for install.
+          </p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
+          <a href="/zh/guides/how-to-install-orca-plugin/">中文</a>
+        </p>
+        <p><a href="/guides/">← Guides</a> · <a href="/items/">Plugins</a></p>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap-wide"><p>experimental</p></div></footer>
-      <script src="/theme.js" defer></script>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
+      </div>
+    </footer>
+    <script src="/theme.js" defer></script>
   </body>
 </html>

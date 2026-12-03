@@ -6,12 +6,12 @@
     <title>Troubleshoot Orca plugins — fix tree | Orca Plugin Market</title>
     <meta
       name="description"
-      content="Map Orca plugin errors to a fix: #ref → marketplace source → reserved id → hidden category → not showing. Stable guide URLs for humans and agents."
+      content="Orca plugin troubleshoot hub: map #ref, marketplace source errors, reserved ids, hidden categories, not showing, enable, and update to the right guide."
     />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/how-to-troubleshoot-orca-plugins/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/how-to-troubleshoot-orca-plugins/" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -19,6 +19,12 @@
         "name": "Troubleshoot Orca plugins",
         "description": "Follow the fix tree when an Orca plugin will not install or does not appear under All.",
         "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Enable Plugins",
+            "url": "https://orca.aiaaii.com/guides/how-to-enable-orca-plugins/",
+            "text": "Turn on the experimental Plugin system before diagnosing installs."
+          },
           {
             "@type": "HowToStep",
             "name": "Fix Add an explicit #ref",
@@ -46,7 +52,7 @@
         ]
       }
     </script>
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -68,9 +74,18 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Orca Plugin Market</span><span class="brand-domain">orca.aiaaii.com</span></a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
           <div class="header-end">
-            <nav class="nav"><a href="https://aiaaii.com/">Home</a><a href="/guides/">Guides</a><a href="/zh/guides/">中文</a></nav>
+            <nav class="nav" aria-label="Primary">
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/how-to-troubleshoot-orca-plugins/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -80,46 +95,153 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>How to troubleshoot Orca plugins</h1>
-          <p>Stable fix tree: #ref → source → reserved id → hidden category → not showing.</p>
+          <p>Hub for Orca’s marketplace model — match the symptom, open the fix page.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap prose guide-doc">
+        <p>
+          Orca failures cluster around <strong>dialogs</strong> (Marketplace sources vs Install
+          plugin), <strong>identity rules</strong> (reserved ids), and <strong>All filters</strong>
+          (themes/skills) — not Amp-style CLI PATH issues. Use the map; keep detail on the linked
+          pages.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">First checks</span>
+          <code>Plugins enabled? · Source row healthy? · Index vs plugin URL?</code>
+          <code>#ref dialog? · stablyai / orca- reserved? · themes filter in All?</code>
+          <p>
+            Enable guide:
+            <a href="/guides/how-to-enable-orca-plugins/">how to enable</a>. Paste indexes only under
+            Marketplace sources — never into Install plugin
+            (<a href="/guides/fix-add-an-explicit-ref/">#ref fix</a>).
+          </p>
+        </div>
+
+        <h2 id="error-map">Symptom → guide map</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-enable-orca-plugins/">No Plugins UI / feature off</a>
+            <span>Turn on Plugin system first</span>
+          </li>
+          <li>
+            <a href="/guides/fix-add-an-explicit-ref/">Add an explicit #ref</a>
+            <span>Index pasted into Install plugin</span>
+          </li>
+          <li>
+            <a href="/guides/fix-marketplace-source-error/">Marketplace source error</a>
+            <span>Configured sources row failed</span>
+          </li>
+          <li>
+            <a href="/guides/fix-reserved-plugin-id/">Reserved plugin id</a>
+            <span>stablyai / orca- on community indexes</span>
+          </li>
+          <li>
+            <a href="/guides/fix-orca-categories-hidden/">Themes / skills missing from All</a>
+            <span>Category filter — check appearance settings</span>
+          </li>
+          <li>
+            <a href="/guides/fix-orca-plugin-not-showing/">Plugin not showing</a>
+            <span>Empty All after a “successful” install</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>
+            <span>Happy-path index Git URL</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-orca-plugin/">How to install</a>
+            <span>All vs direct #ref</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-update-orca-plugins/">How to update</a>
+            <span>Refresh pin / Check for update</span>
+          </li>
+        </ul>
+
+        <h2>Suggested order when stuck</h2>
         <ol class="steps">
           <li>
-            Error mentions <strong>explicit #ref</strong>?
-            → <a href="/guides/fix-add-an-explicit-ref/">fix-add-an-explicit-ref</a>
+            Enable Plugins —
+            <a href="/guides/how-to-enable-orca-plugins/">how to enable</a>.
           </li>
           <li>
-            Marketplace source row shows an error?
-            → <a href="/guides/fix-marketplace-source-error/">fix-marketplace-source-error</a>
+            If the message asks for an explicit #ref →
+            <a href="/guides/fix-add-an-explicit-ref/">fix dialog</a> (sources vs Install plugin).
           </li>
           <li>
-            Index rejected for <strong>stablyai</strong> / <strong>orca-</strong>?
-            → <a href="/guides/fix-reserved-plugin-id/">fix-reserved-plugin-id</a>
+            If the source row errors →
+            <a href="/guides/fix-marketplace-source-error/">fix URL / JSON / auth</a>.
           </li>
           <li>
-            Installed but themes/skills missing from All?
-            → <a href="/guides/fix-orca-categories-hidden/">fix-orca-categories-hidden</a>
+            If the log mentions stablyai / orca- →
+            <a href="/guides/fix-reserved-plugin-id/">rename community identities</a>.
           </li>
           <li>
-            Still empty after a clean source?
-            → <a href="/guides/fix-orca-plugin-not-showing/">fix-orca-plugin-not-showing</a>
+            If only themes/skills vanish →
+            <a href="/guides/fix-orca-categories-hidden/">category filter guide</a>.
+          </li>
+          <li>
+            Otherwise →
+            <a href="/guides/fix-orca-plugin-not-showing/">not showing</a>, then
+            <a href="/guides/how-to-update-orca-plugins/">update/refresh</a>.
           </li>
         </ol>
-        <h2 id="error-map">Error → guide URL</h2>
-        <ul>
-          <li><code>Add an explicit #ref</code> → <a href="/guides/fix-add-an-explicit-ref/">/guides/fix-add-an-explicit-ref/</a></li>
-          <li>Marketplace source failed → <a href="/guides/fix-marketplace-source-error/">/guides/fix-marketplace-source-error/</a></li>
-          <li>Reserved publisher / id → <a href="/guides/fix-reserved-plugin-id/">/guides/fix-reserved-plugin-id/</a></li>
-          <li>Category hidden in All → <a href="/guides/fix-orca-categories-hidden/">/guides/fix-orca-categories-hidden/</a></li>
-          <li>Plugin not showing → <a href="/guides/fix-orca-plugin-not-showing/">/guides/fix-orca-plugin-not-showing/</a></li>
+
+        <h2>Generic isolation (after the map)</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Bisect with a known listing</strong>
+            <p>
+              Use a languages or tools pack from
+              <a href="/items/">the directory</a> (for example
+              <a href="/items/faisalmuhammad/orca-n8n/">orca-n8n</a>) before debugging a custom
+              index.
+            </p>
+          </li>
+          <li>
+            <strong>Index vs plugin URL</strong>
+            <p>
+              Marketplace sources take an index repo. Install plugin expects a plugin repo with a
+              pin. Mixing those dialogs is the most common #ref false alarm.
+            </p>
+          </li>
+          <li>
+            <strong>Trust</strong>
+            <p>
+              Plugins run code in Orca. Prefer reviewed sources; this market is not a security
+              audit.
+            </p>
+          </li>
         </ul>
-        <p class="source-line">Updated 2026-11-08 · <a href="/guides/">All guides</a> · <a href="/zh/guides/">中文</a></p>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>You opened the symptom-specific guide, not only this hub.</li>
+          <li>Source is healthy or the #ref install completed.</li>
+          <li>Installed/Enable shows the pack where your build exposes it.</li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Keep one known directory pack as a canary after each Orca upgrade.</p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Updated 2026-11-11 · <a href="/guides/">All guides</a> ·
+          <a href="/zh/guides/how-to-troubleshoot-orca-plugins/">中文</a>
+        </p>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap-wide"><p>experimental · Not affiliated with Orca / Stably</p></div></footer>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
   </body>
 </html>

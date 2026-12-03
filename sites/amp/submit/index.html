@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Submit an Amp plugin | Amp Plugin Market</title>
-    <meta name="description" content="Submit a community Amp plugin to amp.aiaaii.com. Public source, install path, no official impersonation." />
+    <meta
+      name="description"
+      content="Submit a community Amp plugin to amp.aiaaii.com. Public source, real install path, no official impersonation."
+    />
     <link rel="canonical" href="https://amp.aiaaii.com/submit/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,9 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Amp Plugin Market</span><span class="brand-domain">amp.aiaaii.com</span></a>
-                    <div class="header-end">
-            <nav class="nav"><a href="https://aiaaii.com/">Home</a><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a></nav>
+          <a class="brand" href="/"
+            ><span class="brand-name">Amp Plugin Market</span
+            ><span class="brand-domain">amp.aiaaii.com</span></a
+          >
+          <div class="header-end">
+            <nav class="nav" aria-label="Primary">
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -47,35 +58,44 @@
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap">
         <h2>Checklist</h2>
-        <p>
-          1. Public GitHub (or Amp Share URL) · 2. Works with
-          <span class="acronym">amp plugins add</span> or documented copy path ·
-          3. One-liner + category · 4. Not named like official Amp.
-        </p>
+        <ol class="steps">
+          <li>Public GitHub repository or Amp Share URL</li>
+          <li>
+            Works with <span class="acronym">amp plugins add</span> or another
+            documented Amp install path
+          </li>
+          <li>Clear one-liner and category</li>
+          <li>Name does not impersonate official Amp packages</li>
+        </ol>
+
         <h2>How to send</h2>
-        <p>
+        <p class="section-copy">
           File a <strong>Listing request</strong> on GitHub. Choose host
           <span class="acronym">Amp</span>, paste the public source, install
           command or copy path, and a one-liner.
         </p>
         <p>
-          <a class="btn btn-primary" href="https://github.com/leexiangf/any-ai/issues/new?template=listing-request.yml"
+          <a
+            class="btn btn-primary"
+            href="https://github.com/leexiangf/any-ai/issues/new?template=listing-request.yml"
             >Open listing request</a
           >
         </p>
-        <p>
+        <p class="section-copy">
           Issues:
           <a href="https://github.com/leexiangf/any-ai/issues" rel="noopener noreferrer"
             >github.com/leexiangf/any-ai/issues</a
           >
-          · Mall:
+          · Mall submit:
           <a href="https://aiaaii.com/submit/">aiaaii.com/submit</a>
         </p>
+
         <h2>Badge</h2>
+        <p class="section-copy">After listing, you can link back with this badge:</p>
         <p>
-          <a href="/items/lox/amp-autoresearch/">
+          <a href="/items/">
             <img src="/badges/listed.svg" alt="Listed on amp.aiaaii.com" width="178" height="20" />
           </a>
         </p>
@@ -85,16 +105,25 @@
             >[![Listed on amp.aiaaii.com](https://amp.aiaaii.com/badges/listed.svg)](https://amp.aiaaii.com/items/{owner}/{slug})</code
           >
         </div>
+
         <div class="faq">
           <details>
-            <summary>Collections allowed?</summary>
+            <summary>Are collections allowed?</summary>
             <p>Yes — mark as bundles and explain how to install individual files.</p>
           </details>
         </div>
-        <p><a href="/">← Market</a></p>
+
+        <p><a href="/">← Market</a> · <a href="/items/">Browse plugins</a></p>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap-wide"><p>Not affiliated with Amp</p></div></footer>
-      <script src="/theme.js" defer></script>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <p>
+          amp.aiaaii.com · Not affiliated with Amp ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
+      </div>
+    </footer>
+    <script src="/theme.js" defer></script>
   </body>
 </html>

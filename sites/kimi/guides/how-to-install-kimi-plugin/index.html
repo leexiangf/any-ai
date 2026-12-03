@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How to install a Kimi plugin | Kimi Plugin Market</title>
-    <meta name="description" content="Install from Official, Curated, or a GitHub URL." />
+    <meta
+      name="description"
+      content="Install a Kimi plugin from Official, Curated, or /plugins install with a GitHub HTTPS URL — then enable, /reload, and /new."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/how-to-install-kimi-plugin/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,36 +53,160 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>How to install a Kimi plugin</h1>
-          <p>Install from Official, Curated, or a GitHub URL.</p>
+          <p>Official / Curated pick, or GitHub HTTPS — then reload so skills bind.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<ol class="steps">
-<li>Open the manager: <div class="install-block"><span class="label">TUI</span><code>/plugins</code></div></li>
-<li>Official / Curated: select an entry and press Enter.</li>
-<li>Or install a GitHub source directly:<div class="install-block"><span class="label">Install</span><code>/plugins install https://github.com/obra/superpowers</code></div></li>
-<li>Run <code>/reload</code> or start a new session so skills and agents load.</li>
-</ol>
-<p>Verify with <code>/plugins list</code>. Source: <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins" rel="noopener noreferrer">Kimi plugins docs</a>.</p>
-        <p class="source-line">Updated 2026-11-02</p>
+      <div class="wrap prose guide-doc">
+        <p>
+          This is the install hub for Kimi plugins on this market. Kimi installs through the
+          <code>/plugins</code> TUI — not Amp’s <code>amp plugins add</code> and not Droid’s
+          <code>plugin@marketplace</code>. Community packs listed here almost always install from a
+          GitHub HTTPS URL. Plugins run code in your environment — only install sources you trust.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Install surfaces</span>
+          <code>/plugins · Official / Curated · /plugins install https://github.com/…</code>
+          <p>
+            Prefer the install block on each
+            <a href="/items/">directory listing</a> over inventing a URL from a multi-host README.
+          </p>
+        </div>
+
+        <h2>Path A — Official / Curated</h2>
+        <ol class="steps">
+          <li>
+            Open the manager:
+            <div class="install-block"><span class="label">TUI</span><code>/plugins</code></div>
+          </li>
+          <li>Browse <strong>Official</strong> or <strong>Curated</strong>, select an entry, press Enter to install.</li>
+          <li>
+            Confirm under <strong>Installed</strong>, enable if needed, then apply:
+            <div class="install-block"><span class="label">Reload</span><code>/reload</code></div>
+            Prefer <code>/new</code> when skills stay missing —
+            <a href="/guides/how-to-reload-after-plugin-install/">reload guide</a>.
+          </li>
+        </ol>
+        <p>
+          If Official / Curated are blank, do not wait on empty tabs — use Path B or fix
+          <a href="/guides/fix-kimi-marketplace-empty/">empty marketplace</a>.
+        </p>
+
+        <h2>Path B — GitHub HTTPS (community default)</h2>
+        <ol class="steps">
+          <li>
+            Copy the listing’s install URL. Pin with <code>/tree/&lt;ref&gt;</code> when the page
+            documents a tag. Example
+            <a href="/items/obra/superpowers/">obra/superpowers</a>:
+            <div class="install-block">
+              <span class="label">Install</span>
+              <code>/plugins install https://github.com/obra/superpowers</code>
+            </div>
+          </li>
+          <li>Wait for the install to finish without a non-zero error or hang.</li>
+          <li>
+            Enable under Installed if the toggle is off —
+            <a href="/guides/how-to-enable-disable-kimi-plugin/">enable guide</a>.
+          </li>
+          <li>
+            Apply and verify:
+            <div class="install-block"><span class="label">Reload</span><code>/reload</code></div>
+            <div class="install-block"><span class="label">List</span><code>/plugins list</code></div>
+            Then exercise one skill/agent the pack documents.
+          </li>
+        </ol>
+
+        <h2>Path C — custom marketplace catalog</h2>
+        <p>
+          When you need a whole JSON catalog (not one repo), register it first —
+          <a href="/guides/how-to-add-kimi-marketplace/">add marketplace</a> — then install from the
+          browsable list. Do not paste a marketplace JSON URL into
+          <code>/plugins install</code>.
+        </p>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>GitHub install errors</strong>
+            <p>
+              HTTPS, pin, or missing Kimi manifest —
+              <a href="/guides/fix-plugins-install-github-failed/">GitHub failed</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Installed, no skills</strong>
+            <p>
+              Enable → <code>/reload</code> → <code>/new</code> —
+              <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Official / Curated blank</strong>
+            <p>
+              <a href="/guides/fix-kimi-marketplace-empty/">empty marketplace</a> — use GitHub
+              install meanwhile.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong host command</strong>
+            <p>
+              <code>amp plugins add</code> and <code>droid plugin install</code> do not install Kimi
+              packs. Stay on <code>/plugins</code>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Pack appears under Installed and is enabled.</li>
+          <li>After <code>/reload</code> or <code>/new</code>, skills/agents from the pack work.</li>
+          <li><code>/plugins list</code> shows the install.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-reload-after-plugin-install/">Reload after install</a>
+            <span>Apply session changes</span>
+          </li>
+          <li>
+            <a href="/guides/what-is-a-kimi-plugin/">What is a Kimi plugin</a>
+            <span>Manifest paths</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+            <span>Error map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Copy an install URL from a listing, run it in Kimi Code, then reload.</p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins" rel="noopener noreferrer"
+            >Kimi plugins docs</a
+          >
+          · Independent rewrite · Updated 2026-11-20 · Not affiliated with Moonshot AI / Kimi
+        </p>
         <p><a href="/guides/">← Guides</a></p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

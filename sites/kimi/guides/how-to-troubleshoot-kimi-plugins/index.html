@@ -3,12 +3,55 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Troubleshoot Kimi plugin installs | Kimi Plugin Market</title>
-    <meta name="description" content="Missing skills, failed Git installs, and marketplace blanks." />
+    <title>Troubleshoot Kimi plugins — fix tree | Kimi Plugin Market</title>
+    <meta
+      name="description"
+      content="Kimi plugin troubleshoot hub: map missing skills, /plugins install GitHub failures, empty Official/Curated, enable/disable, and reload to the right guide."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/how-to-troubleshoot-kimi-plugins/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "Troubleshoot Kimi plugins",
+        "description": "Follow the fix tree when a Kimi plugin will not install or skills do not appear.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Skills missing after install",
+            "url": "https://kimi.aiaaii.com/guides/fix-kimi-skills-missing-after-install/",
+            "text": "Enable the plugin, run /reload, then /new so skills bind."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "GitHub install failed",
+            "url": "https://kimi.aiaaii.com/guides/fix-plugins-install-github-failed/",
+            "text": "Use HTTPS, pin /tree/ref, confirm kimi.plugin.json."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Empty Official or Curated",
+            "url": "https://kimi.aiaaii.com/guides/fix-kimi-marketplace-empty/",
+            "text": "Check network, marketplace JSON, and env override."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Enable or disable",
+            "url": "https://kimi.aiaaii.com/guides/how-to-enable-disable-kimi-plugin/",
+            "text": "Toggle Installed, then reload the session."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Reload after changes",
+            "url": "https://kimi.aiaaii.com/guides/how-to-reload-after-plugin-install/",
+            "text": "Apply with /reload or /new after install or toggle."
+          }
+        ]
+      }
+    </script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +73,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -49,44 +92,154 @@
       </div>
       <header class="page-hero">
         <div class="wrap">
-          <h1>Troubleshoot Kimi plugin installs</h1>
-          <p>Missing skills, failed Git installs, and marketplace blanks.</p>
+          <h1>How to troubleshoot Kimi plugins</h1>
+          <p>Hub for Kimi Code TUI — match the symptom, open the fix page.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<ul>
-<li><strong>Installed but no skills</strong> — run <code>/reload</code>; confirm the plugin is enabled in the Installed tab.</li>
-<li><strong>GitHub install fails</strong> — use an HTTPS repo URL; pin with <code>/tree/&lt;ref&gt;</code> or a release tag when HEAD is broken.</li>
-<li><strong>Empty Official/Curated</strong> — check network access to the default marketplace host; try <code>/plugins marketplace</code> without args.</li>
-<li><strong>Wrong manifest</strong> — Kimi looks for <code>kimi.plugin.json</code> or <code>.kimi-plugin/plugin.json</code>; Claude-only trees need a Kimi manifest.</li>
-</ul>
-<h2>Error pages</h2>
-<ul>
-<li><a href="/guides/fix-kimi-skills-missing-after-install/">Skills missing after install</a></li>
-<li><a href="/guides/fix-plugins-install-github-failed/">/plugins install GitHub failed</a></li>
-<li><a href="/guides/fix-kimi-marketplace-empty/">Empty Official / Curated</a></li>
-<li><a href="/guides/how-to-enable-disable-kimi-plugin/">Enable or disable a plugin</a></li>
-</ul>
-<p>Prefer upstream docs for API changes. This page is an independent community rewrite.</p>
-        <p class="source-line">Updated 2026-11-02</p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Kimi failures cluster around <strong>session apply</strong> (<code>/reload</code> /
+          <code>/new</code>), <strong>GitHub HTTPS installs</strong>, and
+          <strong>Official/Curated catalog fetch</strong> — not Amp CLI PATH or Droid
+          <code>--scope</code>. Open the symptom page that matches your error; this hub only
+          routes. Happy path remains
+          <a href="/guides/how-to-install-kimi-plugin/">how to install</a>.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">First checks</span>
+          <code>Installed + enabled? · /reload or /new? · HTTPS install URL?</code>
+          <code>/plugins list · Official/Curated blank? · kimi.plugin.json present?</code>
+          <p>
+            If install never completed, skip reload guides and open
+            <a href="/guides/fix-plugins-install-github-failed/">GitHub install failed</a> first.
+          </p>
+        </div>
+
+        <h2 id="error-map">Symptom → guide map</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/fix-kimi-skills-missing-after-install/">Skills missing after install</a>
+            <span>Installed but session empty</span>
+          </li>
+          <li>
+            <a href="/guides/fix-plugins-install-github-failed/">/plugins install GitHub failed</a>
+            <span>HTTPS / pin / manifest</span>
+          </li>
+          <li>
+            <a href="/guides/fix-kimi-marketplace-empty/">Empty Official / Curated</a>
+            <span>Network or catalog JSON</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-enable-disable-kimi-plugin/">Enable or disable</a>
+            <span>Installed tab toggle</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-reload-after-plugin-install/">Reload after install</a>
+            <span>/reload vs /new</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-add-kimi-marketplace/">Add a custom marketplace</a>
+            <span>JSON catalog URL</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-kimi-plugin/">How to install</a>
+            <span>Official / Curated / GitHub</span>
+          </li>
+          <li>
+            <a href="/guides/what-is-a-kimi-plugin/">What is a Kimi plugin</a>
+            <span>Manifest paths</span>
+          </li>
+        </ul>
+
+        <h2>Suggested order when stuck</h2>
+        <ol class="steps">
+          <li>
+            Did <code>/plugins install</code> complete without error? If no →
+            <a href="/guides/fix-plugins-install-github-failed/">GitHub failed</a>.
+          </li>
+          <li>
+            Is the pack enabled under Installed (not only listed)? If no →
+            <a href="/guides/how-to-enable-disable-kimi-plugin/">enable guide</a>.
+          </li>
+          <li>
+            Did you <code>/reload</code> or <code>/new</code>? If skills stay empty →
+            <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a> /
+            <a href="/guides/how-to-reload-after-plugin-install/">reload guide</a>.
+          </li>
+          <li>
+            Are Official/Curated blank while GitHub install still works? →
+            <a href="/guides/fix-kimi-marketplace-empty/">empty marketplace</a>.
+          </li>
+          <li>
+            Confirm <code>kimi.plugin.json</code> or <code>.kimi-plugin/plugin.json</code> —
+            <a href="/guides/what-is-a-kimi-plugin/">what is a Kimi plugin</a>.
+          </li>
+        </ol>
+
+        <h2>Generic isolation</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Bisect with a known listing</strong>
+            <p>
+              Install a pack from
+              <a href="/items/">the directory</a> (for example
+              <a href="/items/obra/superpowers/">obra/superpowers</a>) before debugging a custom
+              marketplace JSON or private fork.
+            </p>
+          </li>
+          <li>
+            <strong>Env override</strong>
+            <p>
+              Check whether <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL</code> is set in the shell that
+              launches Kimi. A dead override empties Official/Curated without breaking GitHub
+              install.
+            </p>
+          </li>
+          <li>
+            <strong>Trust</strong>
+            <p>
+              Plugins contribute skills, agents, hooks, and MCP. Prefer reviewed sources; this market
+              is not a security audit.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>You opened the symptom-specific guide, not only this hub.</li>
+          <li>Pack is enabled and the session shows its skills after reload/new.</li>
+          <li><code>/plugins list</code> still shows the pack after the session switch.</li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Keep one known directory pack as a canary after each Kimi Code upgrade.</p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins" rel="noopener noreferrer"
+            >Kimi plugins docs</a
+          >
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Moonshot AI / Kimi
+        </p>
         <p><a href="/guides/">← Guides</a></p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>droid plugin marketplace add — register a source | Droid Plugin Market</title>
-<meta name="description" content="How to run droid plugin marketplace add with a GitHub URL or owner/repo shorthand." />
-<link rel="canonical" href="https://droid.aiaaii.com/guides/droid-plugin-marketplace-add/" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>droid plugin marketplace add — register a source | Droid Plugin Market</title>
+    <meta
+      name="description"
+      content="How to run droid plugin marketplace add with a GitHub URL, owner/repo shorthand, or optional #tag / @sha pin before installing plugins."
+    />
+    <link rel="canonical" href="https://droid.aiaaii.com/guides/droid-plugin-marketplace-add/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -22,32 +27,200 @@
         } catch (e) {}
       })();
     </script>
-<link rel="stylesheet" href="/styles.css" /></head>
-<body>
-<div class="page-shell"><div class="wrap-wide">        <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI</span></a>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="wrap-wide">
+        <div class="site-header">
+          <a class="brand" href="/"
+            ><span class="brand-name">Droid Plugin Market</span
+            ><span class="brand-domain">droid.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
           </div>
-        </div></div>
-<header class="page-hero"><div class="wrap"><h1>droid plugin marketplace add</h1><p>Register a Git marketplace before installing plugins.</p></div></header></div>
-<main class="section"><div class="wrap prose">
-<p>Installs need a registered marketplace id. Add the source first.</p>
-<div class="install-block"><span class="label">CLI</span><code>droid plugin marketplace add https://github.com/Factory-AI/factory-plugins</code></div>
-<div class="install-block"><span class="label">Shorthand</span><code>droid plugin marketplace add Factory-AI/factory-plugins</code></div>
-<ol class="steps">
-<li>Copy a marketplace Git URL from a <a href="/items/">listing</a>.</li>
-<li>Run <span class="acronym">droid plugin marketplace add</span>.</li>
-<li>Confirm with <span class="acronym">droid plugin marketplace list</span>.</li>
-<li>Install with <a href="/guides/droid-plugin-install/">droid plugin install</a>.</li>
-</ol>
-<p>Pin optional: append <code>#tag</code> or <code>@&lt;40-char-sha&gt;</code>. Claude-only manifests: <a href="/guides/how-to-use-claude-compatible-marketplace/">compat guide</a>.</p>
-<p class="source-line">Independent rewrite · Updated 2026-11-01 · Not affiliated with Factory</p>
-<p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a></p>
-</div></main>
-    <footer class="site-footer"><div class="wrap-wide"><div class="brand"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span></div><div class="footer-row"><div><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></div><p>Not affiliated with Factory / Droid</p></div></div></footer>
+        </div>
+      </div>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>droid plugin marketplace add</h1>
+          <p>Register a Git marketplace before installing plugins with plugin@marketplace.</p>
+        </div>
+      </header>
+    </div>
+    <main class="section">
+      <div class="wrap prose guide-doc">
+        <p>
+          Command-word page for <span class="acronym">droid plugin marketplace add</span>. Every
+          <span class="acronym">droid plugin install</span> needs a registered marketplace id —
+          add the source first, then install. This is Factory CLI / Droid harness, not Amp or Orca
+          UI settings.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">When you need this</span>
+          <code>droid plugin marketplace add &lt;git-url-or-owner/repo&gt;</code>
+          <p>
+            First-time setup, new marketplace from a listing, or after
+            <a href="/guides/fix-unknown-marketplace/">Unknown marketplace</a> on install.
+          </p>
+        </div>
+
+        <h2>Shortest success path</h2>
+        <ol class="steps">
+          <li>
+            Copy a marketplace Git URL from a <a href="/items/">listing</a> (catalog root, not a
+            single plugin folder).
+          </li>
+          <li>
+            Full URL form:
+            <div class="install-block">
+              <span class="label">URL</span>
+              <code>droid plugin marketplace add https://github.com/Factory-AI/factory-plugins</code>
+            </div>
+          </li>
+          <li>
+            Or owner/repo shorthand:
+            <div class="install-block">
+              <span class="label">Shorthand</span>
+              <code>droid plugin marketplace add Factory-AI/factory-plugins</code>
+            </div>
+          </li>
+          <li>
+            Optional pin — append <code>#tag</code> or <code>@&lt;40-char-sha&gt;</code> when the
+            author documents a fixed ref:
+            <div class="install-block">
+              <span class="label">Pin example</span>
+              <code>droid plugin marketplace add Factory-AI/factory-plugins#v1.0.0</code>
+            </div>
+          </li>
+          <li>
+            Confirm the registered id (manifest <code>name</code>):
+            <div class="install-block">
+              <span class="label">List</span>
+              <code>droid plugin marketplace list</code>
+            </div>
+          </li>
+          <li>
+            Install next —
+            <a href="/guides/droid-plugin-install/">droid plugin install</a>:
+            <div class="install-block">
+              <span class="label">Next</span>
+              <code>droid plugin install droid-control@factory-plugins --scope user</code>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Not a valid marketplace</strong>
+            <p>
+              Pointed at a plugin pack instead of a catalog —
+              <a href="/guides/fix-invalid-marketplace/">invalid marketplace</a>. Need
+              <code>.factory-plugin/marketplace.json</code> or
+              <code>.claude-plugin/marketplace.json</code>.
+            </p>
+          </li>
+          <li>
+            <strong>Private / auth failure</strong>
+            <p>
+              Permission denied or repository not found —
+              <a href="/guides/fix-private-or-auth-marketplace/">private or auth</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Claude-only manifest</strong>
+            <p>
+              No <code>.factory-plugin/</code> but Claude marketplace present —
+              <a href="/guides/how-to-use-claude-compatible-marketplace/">compat guide</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Add worked, install fails</strong>
+            <p>
+              Wrong plugin id or stale catalog —
+              <a href="/guides/fix-droid-plugin-not-found/">plugin not found</a>; refresh with
+              <code>droid plugin marketplace update</code>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Add exits without error.</li>
+          <li><span class="acronym">droid plugin marketplace list</span> shows the new marketplace id.</li>
+          <li>You can run <code>droid plugin install plugin@marketplace --scope user|project</code> against that id.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">How to add a marketplace source</a>
+            <span>Narrative twin of this command</span>
+          </li>
+          <li>
+            <a href="/guides/droid-plugin-install/">droid plugin install</a>
+            <span>plugin@marketplace + scope</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-droid-plugin/">How to install a Droid plugin</a>
+            <span>Full happy path</span>
+          </li>
+          <li>
+            <a href="/items/Factory-AI/droid-control/">droid-control listing</a>
+            <span>factory-plugins example pack</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            Prefer listings that publish both the marketplace add URL and the
+            <code>plugin@marketplace</code> install line together.
+          </p>
+          <a href="/items/">Browse Droid plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >Factory Docs — Plugins</a
+          >
+          · Independent rewrite · Updated 2026-11-08 · Not affiliated with Factory / Droid
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div class="brand">
+          <span class="brand-name">Droid Plugin Market</span
+          ><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span>
+        </div>
+        <div class="footer-row">
+          <div>
+            <a href="/items/">Plugins</a>
+            <a href="/guides/">Guides</a>
+            <a href="/submit/">Submit</a>
+            <a href="/about/">About</a>
+            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+          </div>
+          <p>Not affiliated with Factory / Droid</p>
+        </div>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
-</body></html>
+  </body>
+</html>

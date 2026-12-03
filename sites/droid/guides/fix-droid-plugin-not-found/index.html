@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Droid plugin not found at marketplace | Droid Plugin Market</title>
-<meta name="description" content="Fix plugin@marketplace install when the plugin id is missing from the marketplace catalog." />
-<link rel="canonical" href="https://droid.aiaaii.com/guides/fix-droid-plugin-not-found/" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Droid plugin not found at marketplace | Droid Plugin Market</title>
+    <meta
+      name="description"
+      content="Fix plugin@marketplace when the marketplace is registered but the plugin id is missing. Update the marketplace, verify ids, then retry install."
+    />
+    <link rel="canonical" href="https://droid.aiaaii.com/guides/fix-droid-plugin-not-found/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -22,29 +27,213 @@
         } catch (e) {}
       })();
     </script>
-<link rel="stylesheet" href="/styles.css" /></head>
-<body>
-<div class="page-shell"><div class="wrap-wide">        <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI</span></a>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="wrap-wide">
+        <div class="site-header">
+          <a class="brand" href="/"
+            ><span class="brand-name">Droid Plugin Market</span
+            ><span class="brand-domain">droid.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
           </div>
-        </div></div>
-<header class="page-hero"><div class="wrap"><h1>Plugin not found @ marketplace</h1><p>Marketplace is registered, but the plugin id does not resolve.</p></div></header></div>
-<main class="section"><div class="wrap prose">
-<ol class="steps">
-<li>Open the marketplace listing and copy the exact plugin id.</li>
-<li>Run <code>droid plugin marketplace update &lt;marketplace&gt;</code> then retry install.</li>
-<li>Confirm the plugin still exists on the marketplace’s default branch.</li>
-<li>If you used Claude-compat sources, verify fallback: <a href="/guides/how-to-use-claude-compatible-marketplace/">compat guide</a>.</li>
-<li>Update succeeded but install still fails → <a href="/guides/fix-still-not-found-after-marketplace-update/">still not found after marketplace update</a>.</li>
-</ol>
-<p class="source-line">Independent rewrite · Updated 2026-11-02 · Not affiliated with Factory</p>
-<p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a></p>
-</div></main>
-    <footer class="site-footer"><div class="wrap-wide"><div class="brand"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span></div><div class="footer-row"><div><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></div><p>Not affiliated with Factory / Droid</p></div></div></footer>
+        </div>
+      </div>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>Plugin not found @ marketplace</h1>
+          <p>Marketplace is registered, but the plugin id does not resolve.</p>
+        </div>
+      </header>
+    </div>
+    <main class="section">
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this when <span class="acronym">droid plugin marketplace list</span> already shows
+          the marketplace, yet
+          <span class="acronym">droid plugin install plugin@marketplace</span> cannot find the
+          plugin half. That is different from
+          <a href="/guides/fix-unknown-marketplace/">Unknown marketplace</a> (source never
+          registered). Refresh the catalog before renaming ids by guesswork.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Typical messages</span>
+          <code>plugin not found</code>
+          <code>unknown plugin · missing id in marketplace catalog</code>
+          <p>
+            Marketplace id after <code>@</code> is known; the plugin id before <code>@</code> is
+            absent, renamed, or stale in the cached catalog.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            Copy the exact plugin id from a
+            <a href="/items/">directory listing</a> or the marketplace’s
+            <code>marketplace.json</code> (not a guessed folder name). Example:
+            <code>droid-control@factory-plugins</code> —
+            <a href="/items/Factory-AI/droid-control/">droid-control listing</a>.
+          </li>
+          <li>
+            Confirm the marketplace is present (if it is missing, this is
+            <a href="/guides/fix-unknown-marketplace/">Unknown marketplace</a> instead):
+            <div class="install-block">
+              <span class="label">List</span>
+              <code>droid plugin marketplace list</code>
+            </div>
+          </li>
+          <li>
+            Refresh the catalog cache before retrying install:
+            <div class="install-block">
+              <span class="label">Update</span>
+              <code>droid plugin marketplace update factory-plugins</code>
+            </div>
+            Update OK but still not found →
+            <a href="/guides/fix-still-not-found-after-marketplace-update/">still not found after update</a>.
+          </li>
+          <li>
+            Retry install with the same scope you intend to use later:
+            <div class="install-block">
+              <span class="label">Install</span>
+              <code>droid plugin install droid-control@factory-plugins --scope user</code>
+            </div>
+          </li>
+          <li>
+            Verify in that scope:
+            <div class="install-block"><span class="label">Verify</span><code>droid plugin list</code></div>
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Stale id after a successful update</strong>
+            <p>
+              Update completed but install still fails —
+              <a href="/guides/fix-still-not-found-after-marketplace-update/">still not found after marketplace update</a>
+              (removed upstream, wrong <code>name</code> field, or typo in the plugin half).
+            </p>
+          </li>
+          <li>
+            <strong>Claude-compat catalog quirks</strong>
+            <p>
+              Source uses <code>.claude-plugin/marketplace.json</code> only — verify fallback
+              shape and plugin <code>name</code> fields:
+              <a href="/guides/how-to-use-claude-compatible-marketplace/">Claude-compatible marketplaces</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong marketplace for that plugin</strong>
+            <p>
+              Plugin lives in another catalog. Check the listing’s marketplace URL, re-add if
+              needed via
+              <a href="/guides/droid-plugin-marketplace-add/">marketplace add</a>, then install
+              with the matching <code>@id</code>.
+            </p>
+          </li>
+          <li>
+            <strong>Scope confusion after a successful install</strong>
+            <p>
+              Install worked in one scope; you listed the other —
+              <a href="/guides/fix-plugin-missing-wrong-scope/">missing / wrong scope</a> and
+              <a href="/guides/droid-plugin-scope-user-vs-project/">user vs project</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Marketplace id itself unknown</strong>
+            <p>
+              You never registered the catalog — that is
+              <a href="/guides/fix-unknown-marketplace/">Unknown marketplace</a>, not this page.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>
+            <span class="acronym">marketplace update</span> finishes without error for that id.
+          </li>
+          <li>
+            <span class="acronym">droid plugin install plugin@marketplace</span> succeeds.
+          </li>
+          <li>
+            <span class="acronym">droid plugin list</span> shows the plugin in the scope you passed.
+          </li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/fix-still-not-found-after-marketplace-update/">Still not found after update</a>
+            <span>Update succeeded, install still fails</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-use-claude-compatible-marketplace/">Claude-compatible marketplaces</a>
+            <span>.claude-plugin fallback</span>
+          </li>
+          <li>
+            <a href="/guides/droid-plugin-install/">droid plugin install</a>
+            <span>Syntax and --scope</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+            <span>Symptom → guide map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            Use a known pair from the directory (for example
+            <a href="/items/Factory-AI/droid-control/">droid-control@factory-plugins</a>) to prove
+            update + install before debugging a custom id.
+          </p>
+          <a href="/items/">Browse Droid plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >Factory Docs — Plugins</a
+          >
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Factory / Droid
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div class="brand">
+          <span class="brand-name">Droid Plugin Market</span
+          ><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span>
+        </div>
+        <div class="footer-row">
+          <div>
+            <a href="/items/">Plugins</a>
+            <a href="/guides/">Guides</a>
+            <a href="/submit/">Submit</a>
+            <a href="/about/">About</a>
+            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+          </div>
+          <p>Not affiliated with Factory / Droid</p>
+        </div>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
-</body></html>
+  </body>
+</html>

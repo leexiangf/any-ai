@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>How to publish a Droid marketplace | Droid Plugin Market</title>
-<meta name="description" content="Shape .factory-plugin/marketplace.json for others to add." />
-<link rel="canonical" href="https://droid.aiaaii.com/guides/how-to-publish-droid-marketplace/" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to publish a Droid marketplace | Droid Plugin Market</title>
+    <meta
+      name="description"
+      content="Publish a public Git marketplace with .factory-plugin/marketplace.json (name + plugins sources). Users run droid plugin marketplace add, then install plugin@marketplace."
+    />
+    <link rel="canonical" href="https://droid.aiaaii.com/guides/how-to-publish-droid-marketplace/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -22,19 +27,244 @@
         } catch (e) {}
       })();
     </script>
-<link rel="stylesheet" href="/styles.css" /></head>
-<body>
-<div class="page-shell"><div class="wrap-wide">        <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI</span></a>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="wrap-wide">
+        <div class="site-header">
+          <a class="brand" href="/"
+            ><span class="brand-name">Droid Plugin Market</span
+            ><span class="brand-domain">droid.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
           </div>
-        </div></div>
-<header class="page-hero"><div class="wrap"><h1>How to publish a Droid marketplace</h1><p>Shape .factory-plugin/marketplace.json for others to add.</p></div></header></div>
-<main class="section"><div class="wrap prose"><p>Create a Git repo with <code>.factory-plugin/marketplace.json</code> listing plugins and sources. Ask others to run <code>droid plugin marketplace add</code> on your URL. See Factory building-plugins docs. Then <a href="/submit/">Submit</a> here.</p><p class="source-line">Updated 2026-11-01</p><p><a href="/guides/">← Guides</a></p></div></main>
-    <footer class="site-footer"><div class="wrap-wide"><div class="brand"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span></div><div class="footer-row"><div><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></div><p>Not affiliated with Factory / Droid</p></div></div></footer>
+        </div>
+      </div>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>How to publish a Droid marketplace</h1>
+          <p>Ship a public Git catalog with <code>.factory-plugin/marketplace.json</code> so others can <code>marketplace add</code>.</p>
+        </div>
+      </header>
+    </div>
+    <main class="section">
+      <div class="wrap prose guide-doc">
+        <p>
+          Publishing for Droid means shipping a <strong>marketplace catalog repository</strong>, not
+          a single plugin folder pasted into install. Users register your Git URL with
+          <span class="acronym">droid plugin marketplace add</span>, then install
+          <code>plugin@your-marketplace</code>. This page covers the minimal public catalog shape,
+          an optional Claude dual-path layout, a smoke-test install, and listing on this directory via
+          <a href="/submit/">Submit</a>.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Deliverable</span>
+          <code>public Git repo + .factory-plugin/marketplace.json (name + plugins[].name/source)</code>
+          <p>
+            Pointing add at a lone plugin tree yields
+            <em>This doesn't appear to be a valid marketplace</em> —
+            <a href="/guides/fix-invalid-marketplace/">fix guide</a>.
+          </p>
+        </div>
+
+        <h2>Shortest success path</h2>
+        <ol class="steps">
+          <li>
+            Create a <strong>public</strong> Git repo for the catalog (index alone, or index +
+            in-repo plugin folders).
+          </li>
+          <li>
+            Add <code>.factory-plugin/marketplace.json</code> with required
+            <code>name</code> and <code>plugins[]</code>. Each plugin entry needs
+            <code>name</code> (the id users put before <code>@</code>) and
+            <code>source</code> (relative path inside the repo, or a documented source object such as
+            remote Git / git-subdir / npm — see Factory plugins docs).
+          </li>
+          <li>
+            For every listed plugin, ensure a real pack exists at that source with
+            <code>.factory-plugin/plugin.json</code> (and contributions at the plugin root).
+          </li>
+          <li>
+            Optional dual path for Claude-only consumers: also ship
+            <code>.claude-plugin/marketplace.json</code> with equivalent entries. Droid prefers
+            Factory native first, then Claude fallback —
+            <a href="/guides/how-to-use-claude-compatible-marketplace/">Claude-compatible guide</a>.
+          </li>
+          <li>
+            Push. Smoke-test locally:
+            <div class="install-block">
+              <span class="label">Add your catalog</span>
+              <code>droid plugin marketplace add https://github.com/YOUR_ORG/YOUR_MARKETPLACE</code>
+            </div>
+            <div class="install-block">
+              <span class="label">Confirm id</span>
+              <code>droid plugin marketplace list</code>
+            </div>
+            <div class="install-block">
+              <span class="label">Install one plugin</span>
+              <code>droid plugin install EXAMPLE_PLUGIN@YOUR_MARKETPLACE_ID --scope user</code>
+            </div>
+          </li>
+          <li>
+            When the install path works, <a href="/submit/">Submit</a> the marketplace (or individual
+            packs) so droid.aiaaii.com can index discovery pages.
+          </li>
+        </ol>
+
+        <h2>Minimal shape (illustrative)</h2>
+        <div class="install-block">
+          <span class="label">.factory-plugin/marketplace.json</span>
+          <pre><code>{
+  "name": "your-marketplace",
+  "description": "A collection of team plugins",
+  "owner": {
+    "name": "Your Team"
+  },
+  "plugins": [
+    {
+      "name": "example-plugin",
+      "description": "One-line summary",
+      "source": "./example-plugin"
+    }
+  ]
+}</code></pre>
+        </div>
+        <p>
+          Relative <code>source</code> paths must stay inside the marketplace directory. For a
+          plugin in its own Git repo, use the documented URL (or git-subdir) source object and pin a
+          <code>ref</code> / <code>sha</code> when you can. This block is illustrative — field
+          details follow
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >Factory Plugins docs</a
+          >.
+        </p>
+
+        <h2>What your users run</h2>
+        <p>
+          Document the add URL and the exact <code>plugin@marketplace</code> pair. Users should not
+          paste the catalog into install as if it were a plugin. Happy-path twin:
+          <a href="/guides/how-to-add-marketplace-source/">how to add a marketplace source</a>.
+        </p>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Invalid marketplace</strong>
+            <p>
+              Missing or malformed <code>marketplace.json</code>, or users pointed add at a plugin
+              folder —
+              <a href="/guides/fix-invalid-marketplace/">valid marketplace</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Private / auth failures</strong>
+            <p>
+              Private catalog or private plugin remotes without credentials → permission denied /
+              repository not found —
+              <a href="/guides/fix-private-or-auth-marketplace/">private or auth marketplace</a>.
+              Prefer public remotes for community distribution.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong plugin ids</strong>
+            <p>
+              Install uses <code>plugins[].name</code> as registered for that marketplace. A typo,
+              rename, or id that never appears in the JSON fails as plugin not found —
+              <a href="/guides/fix-droid-plugin-not-found/">plugin not found</a>. Keep README
+              install blocks in sync with the JSON.
+            </p>
+          </li>
+          <li>
+            <strong>Catalog adds but sources do not resolve</strong>
+            <p>
+              Bad relative path, escaped directory, or remote ref that does not exist. Fix the
+              source, bump the marketplace, then
+              <span class="acronym">droid plugin marketplace update</span> before retrying install.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>A clean machine can <span class="acronym">marketplace add</span> your public Git URL.</li>
+          <li>
+            <span class="acronym">droid plugin install name@your-marketplace --scope user</span>
+            succeeds for at least one listed plugin.
+          </li>
+          <li>README (or listing) shows the same ids as <code>marketplace.json</code>.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/what-is-a-droid-plugin/">What is a Droid plugin</a>
+            <span>Pack vs catalog</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>
+            <span>What your users will do</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-droid-plugin/">How to install a Droid plugin</a>
+            <span>Full enable path</span>
+          </li>
+          <li>
+            <a href="/guides/fix-invalid-marketplace/">Invalid marketplace</a>
+            <span>Catalog vs plugin folder</span>
+          </li>
+          <li>
+            <a href="/submit/">Submit</a>
+            <span>Index this market on droid.aiaaii.com</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>After a clean add + install from your catalog, submit the marketplace or packs here.</p>
+          <a href="/submit/">Open listing request →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >Factory Docs — Plugins</a
+          >
+          · Independent rewrite · Updated 2026-11-08 · Not affiliated with Factory / Droid
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/submit/">Submit →</a>
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div class="brand">
+          <span class="brand-name">Droid Plugin Market</span
+          ><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span>
+        </div>
+        <div class="footer-row">
+          <div>
+            <a href="/items/">Plugins</a>
+            <a href="/guides/">Guides</a>
+            <a href="/submit/">Submit</a>
+            <a href="/about/">About</a>
+            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+          </div>
+          <p>Not affiliated with Factory / Droid</p>
+        </div>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
-</body></html>
+  </body>
+</html>

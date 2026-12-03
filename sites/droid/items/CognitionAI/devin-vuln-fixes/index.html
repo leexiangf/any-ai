@@ -6,8 +6,6 @@
     <title>vuln-fixes — Droid plugin install | Droid Plugin Market</title>
     <meta name="description" content="vuln-fixes is a Droid plugin. Skills to help detect and remediate known CVEs and vulnerabilities. Install via host plugin commands." />
     <link rel="canonical" href="https://droid.aiaaii.com/items/CognitionAI/devin-vuln-fixes/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -51,6 +49,7 @@
         <div class="wrap">
           <h1>vuln-fixes</h1>
           <p>Skills to help detect and remediate known CVEs and vulnerabilities.</p>
+
         </div>
       </header>
     </div>
@@ -72,25 +71,34 @@
           <span class="label">Then install</span>
           <code>droid plugin install vuln-fixes@cognition-skills --scope user</code>
         </div>
+        <div class="install-block">
+          <span class="label">Step 1</span>
+          <code>droid plugin marketplace add https://github.com/CognitionAI/devin-vuln-fixes</code>
+        </div>
+        <div class="install-block">
+          <span class="label">Step 2</span>
+          <code>droid plugin marketplace add CognitionAI/devin-vuln-fixes</code>
+        </div>
+        <div class="install-block">
+          <span class="label">Step 3</span>
+          <code>droid plugin install vuln-fixes@cognition-skills --scope user</code>
+        </div>
 
         <dl class="meta-table">
           <dt>Author</dt>
           <dd>CognitionAI</dd>
           <dt>Category</dt>
-          <dd><a href="/categories/marketplaces/">marketplaces</a></dd>
+          <dd><a href="/categories/marketplaces/">Marketplaces</a></dd>
           <dt>Status</dt>
           <dd>listed · native Factory marketplace</dd>
           <dt>Source</dt>
-          <dd>
-            <a href="https://github.com/CognitionAI/devin-vuln-fixes" rel="noopener noreferrer"
-              >github.com/CognitionAI/devin-vuln-fixes</a
-            >
-          </dd>
+          <dd><a href="https://github.com/CognitionAI/devin-vuln-fixes" rel="noopener noreferrer">github.com/CognitionAI/devin-vuln-fixes</a></dd>
         </dl>
 
         <h2>What is vuln-fixes?</h2>
         <p>
-          <strong>vuln-fixes is a Droid plugin that Skills to help detect and remediate known CVEs and vulnerabilities.</strong>
+          <strong>vuln-fixes is a Droid plugin.</strong>
+          Skills to help detect and remediate known CVEs and vulnerabilities.
           Use this listing to copy a real install path and open the upstream source —
           not as a substitute for the repository README.
           (<a href="https://github.com/CognitionAI/devin-vuln-fixes" rel="noopener noreferrer">Source</a>)
@@ -122,6 +130,21 @@
             Expected: command succeeds without inventing alternate flags.
           </li>
           <li>
+            Step 1.
+            <div class="install-block"><span class="label">Step 4</span><code>droid plugin marketplace add https://github.com/CognitionAI/devin-vuln-fixes</code></div>
+            Expected: command succeeds without inventing alternate flags.
+          </li>
+          <li>
+            Step 2.
+            <div class="install-block"><span class="label">Step 5</span><code>droid plugin marketplace add CognitionAI/devin-vuln-fixes</code></div>
+            Expected: command succeeds without inventing alternate flags.
+          </li>
+          <li>
+            Step 3.
+            <div class="install-block"><span class="label">Step 6</span><code>droid plugin install vuln-fixes@cognition-skills --scope user</code></div>
+            Expected: command succeeds without inventing alternate flags.
+          </li>
+          <li>
             Open the upstream README if the host asks for a marketplace pin, plugin id,
             or extra enable step beyond the commands above.
           </li>
@@ -136,16 +159,16 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the command block above, then confirm the plugin appears in the
-            host’s installed / marketplace UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (<code>droid plugin list</code> for your scope).
           </li>
           <li>
-            Exercise one documented skill, theme, or tool from the README — do not assume
-            undocumented slash commands.
+            Exercise one documented theme, editor, panel, skill, or command from the README —
+            do not assume undocumented slash commands.
           </li>
           <li>
-            If nothing loads, re-check scope, marketplace pin, trust prompts, or start a
-            fresh host session as the vendor docs require.
+            If nothing loads, re-check Access type, marketplace pin, trust prompts, or
+            Droid version requirements.
           </li>
         </ol>
 
@@ -185,11 +208,12 @@
         </div>
 
         <h2>Related plugins</h2>
-        <p>More in <a href="/categories/marketplaces/">marketplaces</a>:</p>
+        <p>More in <a href="/categories/marketplaces/">Marketplaces</a>:</p>
         <ul>
-          <li><a href="/items/flutter/agent-plugins/">dart-flutter</a> — dart-flutter community plugin</li>
-          <li><a href="/items/rohitg00/agentmemory/">agentmemory</a> — AgentMemory marketplace — persistent memory for coding agents.</li>
-          <li><a href="/items/apify/apify-factory-plugin/">apify-factory-plugin</a> — Apify Actors marketplace for Droid — scrape, extract, and automate.</li>
+          <li><a href="/items/secondsky/claude-skills/">aceternity-ui</a> — Production-ready skills for Claude Code CLI - Cloudflare, React, Tailwind v4, and AI integ</li>
+          <li><a href="/items/zero-lab-ai/skills/">agent-security</a> — Portable, evidence-bound security skills for authorized defensive assessment, red teaming,</li>
+          <li><a href="/items/anthropics/skills/">anthropic-agent-skills</a> — Anthropic example skills marketplace — documents, Claude API, and agent skill demos (Claud</li>
+          <li><a href="/items/daveebbelaar/bama/">bama</a> — BAMA: Build Any Mac App. Agent skills to research, clone, design, build, optimize, and tes</li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -198,13 +222,13 @@
           <li><a href="/guides/fix-droid-plugin-not-found/">Fix: plugin not found</a></li>
         </ul>
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-07 · Not affiliated with Factory / Droid ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Factory / Droid ·
           <a href="https://github.com/CognitionAI/devin-vuln-fixes" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>
           <a href="/items/">← All plugins</a>
           ·
-          <a href="/categories/marketplaces/">marketplaces</a>
+          <a href="/categories/marketplaces/">Marketplaces</a>
         </p>
       </div>
     </main>

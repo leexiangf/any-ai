@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fix: Kimi skills missing after /plugins install | Kimi Plugin Market</title>
-    <meta name="description" content="Fix Kimi plugins that install but leave skills missing: /reload, enable in /plugins, then /new for a fresh session." />
+    <meta
+      name="description"
+      content="Fix Kimi plugins that install but leave skills missing: enable in /plugins, run /reload, then /new so skills and agents bind."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/fix-kimi-skills-missing-after-install/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,37 +53,168 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Skills missing after install</h1>
-          <p>Plugin shows Installed, but skills or agents do not appear.</p>
+          <p>Plugin shows Installed, but skills or agents do not appear in this session.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<p>Kimi often registers a plugin before the current session loads its skills. Treat this as a session-apply issue first.</p>
-<ol class="steps">
-<li>Open <code>/plugins</code> and confirm the plugin is <strong>enabled</strong> (not only listed).</li>
-<li>Run reload:<div class="install-block"><span class="label">Reload</span><code>/reload</code></div></li>
-<li>Start a fresh session so skills bind:<div class="install-block"><span class="label">New session</span><code>/new</code></div></li>
-<li>If still empty, re-check the repo for <code>kimi.plugin.json</code> or <code>.kimi-plugin/plugin.json</code> — Claude-only trees need a Kimi manifest.</li>
-<li>Still stuck → <a href="/guides/how-to-troubleshoot-kimi-plugins/">troubleshoot hub</a>.</li>
-</ol>
-        <p class="source-line">Independent rewrite · Updated 2026-11-07 · Not affiliated with Moonshot AI / Kimi</p>
-        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a></p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this page when <code>/plugins install</code> already succeeded and the pack appears
+          under <strong>Installed</strong>, yet skills, agents, or MCP surfaces stay empty in the
+          <em>current</em> session. Kimi often registers the pack before the session loads its
+          contributions — that is enable + apply, not a failed Git fetch. If the install command
+          itself errored or never finished, start with
+          <a href="/guides/fix-plugins-install-github-failed/">GitHub install failed</a> instead.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Typical signals</span>
+          <code>Installed in /plugins · skills / agents / MCP still missing</code>
+          <code>Pack listed but disabled · /reload with no change · same empty chat after install</code>
+          <p>
+            Treat “folder present, session empty” as this page. Treat non-zero install / hang / “not a
+            plugin” as the GitHub failure guide.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            Open the manager and confirm the pack is <strong>enabled</strong> (not only listed):
+            <div class="install-block"><span class="label">TUI</span><code>/plugins</code></div>
+            Switch to <strong>Installed</strong> and toggle enable if needed —
+            <a href="/guides/how-to-enable-disable-kimi-plugin/">enable / disable guide</a>.
+          </li>
+          <li>
+            Apply plugin changes in the running TUI:
+            <div class="install-block"><span class="label">Reload</span><code>/reload</code></div>
+          </li>
+          <li>
+            Start a fresh session so skills bind to a clean context:
+            <div class="install-block"><span class="label">New session</span><code>/new</code></div>
+            Prefer this when reload alone leaves skills invisible —
+            <a href="/guides/how-to-reload-after-plugin-install/">reload vs /new</a>.
+          </li>
+          <li>
+            Verify registration and that contributions appear in the new session:
+            <div class="install-block"><span class="label">List</span><code>/plugins list</code></div>
+            Then try a skill or agent the pack documents (for example from
+            <a href="/items/obra/superpowers/">obra/superpowers</a>).
+          </li>
+          <li>
+            If the session is still empty, open the upstream tree and confirm a Kimi manifest exists:
+            <code>kimi.plugin.json</code> or <code>.kimi-plugin/plugin.json</code>. Claude-only trees
+            without a Kimi manifest install as folders but contribute nothing —
+            <a href="/guides/what-is-a-kimi-plugin/">what is a Kimi plugin</a>.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Installed but disabled</strong>
+            <p>
+              The Installed tab can list a pack while the enable toggle is off. Enable first, then
+              <code>/reload</code>. Listing alone never loads skills.
+            </p>
+          </li>
+          <li>
+            <strong>Reload without /new</strong>
+            <p>
+              Some packs only bind skills on a fresh session. If <code>/reload</code> returns
+              quietly and the chat still lacks tools, run <code>/new</code> and re-check in that
+              session.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong or missing Kimi manifest</strong>
+            <p>
+              The GitHub clone succeeded, but the tree has no Kimi plugin entrypoint. Confirm
+              <code>kimi.plugin.json</code> / <code>.kimi-plugin/plugin.json</code> at a path Kimi
+              loads. A README that says “Claude Code plugin” is not enough.
+            </p>
+          </li>
+          <li>
+            <strong>Install never succeeded</strong>
+            <p>
+              You never reached Installed. HTTPS / pin / private-repo failures →
+              <a href="/guides/fix-plugins-install-github-failed/">install GitHub failed</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Official / Curated empty, GitHub pack also blank</strong>
+            <p>
+              If catalogs are blank <em>and</em> a known GitHub pack still has no skills after
+              enable + <code>/new</code>, separate catalog fetch issues from session apply —
+              <a href="/guides/fix-kimi-marketplace-empty/">empty Official / Curated</a> for the
+              tabs, this page for the session.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Plugin is enabled under Installed (not only present).</li>
+          <li>
+            After <code>/reload</code> and/or <code>/new</code>, skills or agents from the pack are
+            usable in the new session.
+          </li>
+          <li><code>/plugins list</code> still shows the pack after the session switch.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-reload-after-plugin-install/">Reload after install</a>
+            <span>/reload vs /new</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-enable-disable-kimi-plugin/">Enable or disable</a>
+            <span>Installed tab toggle</span>
+          </li>
+          <li>
+            <a href="/guides/fix-plugins-install-github-failed/">GitHub install failed</a>
+            <span>Install never completed</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+            <span>Full symptom map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            Pick a known listing, install, enable, then <code>/new</code> — confirm skills before
+            debugging custom packs.
+          </p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins" rel="noopener noreferrer"
+            >Kimi plugins docs</a
+          >
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Moonshot AI / Kimi
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+        </p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

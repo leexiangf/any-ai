@@ -4,10 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>What is an Orca plugin | Orca Plugin Market</title>
+    <meta
+      name="description"
+      content="What an Orca plugin is: Git-backed packs with orca-plugin.json, how marketplaces differ, categories, reserved ids, and experimental Plugins UI."
+    />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/what-is-an-orca-plugin/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/what-is-an-orca-plugin/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -29,29 +34,153 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Orca Plugin Market</span><span class="brand-domain">orca.aiaaii.com</span></a>
-                    <div class="header-end">
-            <nav class="nav"><a href="https://aiaaii.com/">Home</a><a href="/guides/">Guides</a></nav>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
+          <div class="header-end">
+            <nav class="nav" aria-label="Primary">
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/what-is-an-orca-plugin/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
           </div>
         </div>
       </div>
-      <header class="page-hero"><div class="wrap"><h1>What is an Orca plugin</h1><p>Content packs and more — experimental extension units.</p></div></header>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>What is an Orca plugin</h1>
+          <p>Git-backed packs with manifests — plus separate marketplace indexes.</p>
+        </div>
+      </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap prose guide-doc">
+        <p>
+          You land here when a listing or search result says “Orca plugin” and you need a precise
+          definition before touching Settings. An Orca plugin is <strong>not</strong> an Amp
+          TypeScript module you <code>amp plugins add</code>, and not a Droid
+          <code>plugin@marketplace</code> id. It is a Git package identified by
+          <code>orca-plugin.json</code> (publisher + id, contributions, license). Users usually
+          discover packs through a <strong>marketplace index</strong>, not by pasting random repos
+          into Install plugin.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Two artifacts</span>
+          <code>orca-plugin.json · orca-marketplace.json (or catalog)</code>
+          <p>
+            Confusing them is the #1 cause of “Add an explicit #ref.” Indexes go under Marketplace
+            sources; single packs use All or Install plugin with <code>#ref</code>.
+          </p>
+        </div>
+
+        <h2>What a pack can contribute</h2>
+        <ul>
+          <li>Themes, icon themes, and UI skins</li>
+          <li>Languages / grammars / syntax packs</li>
+          <li>Recipes, shortcuts, commands, and panels</li>
+          <li>Other contributions declared in <code>orca-plugin.json</code></li>
+        </ul>
+        <p>
+          Prefer each <a href="/items/">directory listing</a>’s install blocks over inventing a
+          Git URL from a multi-host README.
+        </p>
+
+        <h2>Plugin vs marketplace</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Plugin</strong>
+            <p>
+              One pack. Manifest lives in the plugin repo. Install via All (from an index) or
+              Install plugin with <code>…git#tag</code>. Example pattern:
+              <code>https://github.com/owner/repo.git#v1.2.3</code>.
+            </p>
+          </li>
+          <li>
+            <strong>Marketplace / index</strong>
+            <p>
+              A catalog repo listing many plugins with pinned refs. Added under
+              <strong>Marketplace sources</strong>. Never treat the index URL as a single-plugin
+              install — that triggers
+              <a href="/guides/fix-add-an-explicit-ref/">add an explicit #ref</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Categories and UI reality</h2>
+        <p>
+          Indexes declare <code>categories</code> (languages, themes, skills, …). Some Orca builds
+          hide theme/icon/skill cards in All even when the JSON lists them — see
+          <a href="/guides/fix-orca-categories-hidden/">hidden categories</a>. This directory still
+          indexes those packs for search and install guidance so you can pin or source them when
+          the in-app grid filters them out.
+        </p>
+
+        <h2>Identity rules</h2>
+        <p>
+          Community publishers must not use <code>stablyai</code> or reserved
+          <code>orca-</code> ids. Official catalogs are different. Details:
+          <a href="/guides/fix-reserved-plugin-id/">reserved plugin id</a>. Bad ids fail at source
+          load time, which looks like an empty All tab.
+        </p>
+
+        <h2>Experimental</h2>
+        <p>
+          Plugins are an experimental Orca surface. Schemas (marketplace vs catalog formats),
+          filters, and UI labels change across builds. Prefer current in-app Settings paths over
+          screenshots from older posts, and re-check after Orca updates.
+        </p>
+
+        <h2>Shortest path after the definition</h2>
         <ol class="steps">
-          <li>A plugin is a Git-backed package with <span class="acronym">orca-plugin.json</span> identity.</li>
-          <li>Marketplaces are separate: <span class="acronym">orca-marketplace.json</span> lists plugins + pinned refs.</li>
-          <li>Types include content packs (languages, recipes, keybindings); panels/workers appear as the API matures.</li>
-          <li>Treat the system as experimental — UI filters and schemas can change.</li>
+          <li><a href="/guides/how-to-enable-orca-plugins/">Enable Plugins</a>.</li>
+          <li><a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>.</li>
+          <li><a href="/guides/how-to-install-orca-plugin/">Install a pack</a> from All (or pin a documented #ref).</li>
+          <li>Confirm Installed + the feature the author documents.</li>
         </ol>
-        <p class="source-line">Updated 2026-10-22 · <a href="/guides/how-to-enable-orca-plugins/">Next: Enable →</a></p>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-publish-orca-marketplace/">Publish a marketplace</a>
+            <span>Ship your own index</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+            <span>When install fails</span>
+          </li>
+          <li>
+            <a href="/items/">Orca plugin directory</a>
+            <span>Concrete listings</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Definition locked — enable Plugins and install one known pack from the directory.</p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
+          <a href="/zh/guides/what-is-an-orca-plugin/">中文</a>
+        </p>
+        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-enable-orca-plugins/">Enable →</a></p>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap-wide"><p>Not affiliated · experimental</p></div></footer>
-      <script src="/theme.js" defer></script>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
+      </div>
+    </footer>
+    <script src="/theme.js" defer></script>
   </body>
 </html>

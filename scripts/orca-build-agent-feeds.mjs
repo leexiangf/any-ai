@@ -152,6 +152,34 @@ const catalog = {
   })),
 };
 
+// Preserve prior installVerified* so rebuilds don't force a full re-verify.
+{
+  const prevPath = path.join(ORCA, "catalog.json");
+  if (fs.existsSync(prevPath)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(prevPath, "utf8"));
+      const byKey = new Map(
+        (prev.items || []).map((it) => [`${it.owner}/${it.slug}`.toLowerCase(), it])
+      );
+      for (const it of catalog.items) {
+        const old = byKey.get(`${it.owner}/${it.slug}`.toLowerCase());
+        if (!old) continue;
+        for (const k of [
+          "installVerified",
+          "installVerifiedAt",
+          "installVerifiedReason",
+          "installVerifiedRef",
+          "manifestPath",
+        ]) {
+          if (old[k] !== undefined && it[k] === undefined) it[k] = old[k];
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
 fs.writeFileSync(path.join(ORCA, "catalog.json"), JSON.stringify(catalog, null, 2));
 
 const llms = `# Orca Plugin Market (orca.aiaaii.com)

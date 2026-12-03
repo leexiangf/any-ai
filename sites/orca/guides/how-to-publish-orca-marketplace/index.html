@@ -4,10 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How to publish an Orca marketplace | Orca Plugin Market</title>
+    <meta
+      name="description"
+      content="Publish a community Orca marketplace: orca-marketplace.json with owner, pinned plugin refs, no stablyai/orca- reserved ids. Users add your Git URL as a source."
+    />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/how-to-publish-orca-marketplace/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/how-to-publish-orca-marketplace/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -29,30 +34,168 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Orca Plugin Market</span><span class="brand-domain">orca.aiaaii.com</span></a>
-                    <div class="header-end">
-            <nav class="nav"><a href="https://aiaaii.com/">Home</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a></nav>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
+          <div class="header-end">
+            <nav class="nav" aria-label="Primary">
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/how-to-publish-orca-marketplace/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
           </div>
         </div>
       </div>
-      <header class="page-hero"><div class="wrap"><h1>How to publish an Orca marketplace</h1><p>Ship orca-marketplace.json without reserved ids.</p></div></header>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>How to publish an Orca marketplace</h1>
+          <p>Ship orca-marketplace.json people can add as a Marketplace source — without reserved ids.</p>
+        </div>
+      </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap prose guide-doc">
+        <p>
+          Publishing for Orca means shipping an <strong>index repository</strong>, not an Amp Plugin
+          API module. Users paste your Git URL under Marketplace sources. Keep this guide short:
+          valid JSON shape, pinned refs, and identity rules.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Deliverable</span>
+          <code>public Git repo + orca-marketplace.json at repo root</code>
+        </div>
+
+        <h2>Shortest success path</h2>
         <ol class="steps">
-          <li>Create a public Git repo with <span class="acronym">orca-marketplace.json</span>.</li>
-          <li>Set <span class="acronym">name</span>, <span class="acronym">owner</span> (must match hosting account), and <span class="acronym">plugins[]</span> with id/source/ref.</li>
-          <li>Pin each plugin to a tag or commit — avoid floating main for installs.</li>
-          <li>Never use reserved publisher <span class="acronym">stablyai</span> or ids starting with <span class="acronym">orca-</span> unless you are official.</li>
-          <li>Users add your repo URL as a Marketplace source; then <a href="/submit/">Submit</a> this market for indexing on orca.aiaaii.com.</li>
+          <li>Create a public Git repo that will host only the index (or index + docs).</li>
+          <li>
+            Add <code>orca-marketplace.json</code> with <code>name</code>,
+            <code>owner</code> (must match the hosting account), and
+            <code>plugins[]</code> entries (<code>id</code>, <code>source.url</code>,
+            <code>source.ref</code>, <code>description</code>, <code>categories</code>).
+          </li>
+          <li>
+            Pin each plugin to a <strong>tag or commit</strong> — avoid floating
+            <code>main</code> for installable refs when you can.
+          </li>
+          <li>
+            Ensure every <code>id</code> matches that plugin’s
+            <code>orca-plugin.json</code> publisher.id. Never use publisher
+            <code>stablyai</code> or reserved <code>orca-</code> ids on community indexes —
+            <a href="/guides/fix-reserved-plugin-id/">reserved id guide</a>.
+          </li>
+          <li>
+            Push. Test in Orca: add your repo URL as a Marketplace source, refresh, install one
+            pack. Then <a href="/submit/">Submit</a> this market if you want
+            orca.aiaaii.com discovery.
+          </li>
         </ol>
-        <p class="source-line">Updated 2026-10-22 · Example: <a href="/items/smwbev/orca-plugins/">s3dev index</a></p>
+
+        <h2>Minimal shape (illustrative)</h2>
+        <div class="install-block">
+          <span class="label">orca-marketplace.json</span>
+          <pre><code>{
+  "name": "Your Marketplace Name",
+  "owner": "your-github-owner",
+  "plugins": [
+    {
+      "id": "your-github-owner.example-pack",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/your-github-owner/example-pack.git",
+        "ref": "v1.0.0"
+      },
+      "description": "One-line summary",
+      "categories": ["languages"]
+    }
+  ]
+}</code></pre>
+        </div>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Source adds but installs fail</strong>
+            <p>id/manifest mismatch, bad ref, or private plugin repos without credentials.</p>
+          </li>
+          <li>
+            <strong>Whole index refused</strong>
+            <p>
+              Reserved identity somewhere in <code>plugins[]</code> —
+              <a href="/guides/fix-reserved-plugin-id/">fix guide</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Users paste your index into Install plugin</strong>
+            <p>
+              Document Marketplace sources clearly; link them to
+              <a href="/guides/fix-add-an-explicit-ref/">#ref fix</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Themes listed but invisible in All</strong>
+            <p>
+              Expected on some builds —
+              <a href="/guides/fix-orca-categories-hidden/">hidden categories</a>. Still pin valid
+              refs for Install plugin / detail install paths.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Your Git URL pins cleanly under Marketplace sources.</li>
+          <li>At least one non-filtered category pack installs → Enable.</li>
+          <li>No reserved publisher/id on any community entry.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>
+            <span>What your users will do</span>
+          </li>
+          <li>
+            <a href="/guides/what-is-an-orca-plugin/">What is an Orca plugin</a>
+            <span>Plugin vs index</span>
+          </li>
+          <li>
+            <a href="/items/smwbev/orca-plugins/">Example: s3dev index</a>
+            <span>Community marketplace listing</span>
+          </li>
+          <li>
+            <a href="/submit/">Submit</a>
+            <span>Index this market</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>After a clean in-app install from your index, submit the marketplace or individual packs here.</p>
+          <a href="/submit/">Open listing request →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-08 · Not affiliated with Orca / Stably · Example:
+          <a href="/items/smwbev/orca-plugins/">s3dev index</a>
+        </p>
+        <p><a href="/guides/">← Guides</a> · <a href="/zh/guides/how-to-publish-orca-marketplace/">中文</a></p>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap-wide"><p>Not affiliated</p></div></footer>
-      <script src="/theme.js" defer></script>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
+      </div>
+    </footer>
+    <script src="/theme.js" defer></script>
   </body>
 </html>

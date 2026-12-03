@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Plugin missing — wrong scope (user vs project) | Droid Plugin Market</title>
-<meta name="description" content="Fix Droid plugins that look missing after install: you listed --scope user but installed --scope project (or the reverse)." />
-<link rel="canonical" href="https://droid.aiaaii.com/guides/fix-plugin-missing-wrong-scope/" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plugin missing — wrong scope (user vs project) | Droid Plugin Market</title>
+    <meta
+      name="description"
+      content="Fix Droid plugins that look missing after install: you listed --scope user but installed --scope project (or the reverse). List both scopes."
+    />
+    <link rel="canonical" href="https://droid.aiaaii.com/guides/fix-plugin-missing-wrong-scope/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -22,36 +27,208 @@
         } catch (e) {}
       })();
     </script>
-<link rel="stylesheet" href="/styles.css" /></head>
-<body>
-<div class="page-shell"><div class="wrap-wide">        <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI</span></a>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="wrap-wide">
+        <div class="site-header">
+          <a class="brand" href="/"
+            ><span class="brand-name">Droid Plugin Market</span
+            ><span class="brand-domain">droid.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+            <button
+              type="button"
+              class="theme-toggle"
+              data-theme-toggle
+              aria-label="Switch color theme"
+              title="Theme"
+            >
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
           </div>
-        </div></div>
-<header class="page-hero"><div class="wrap"><h1>Plugin missing (wrong scope)</h1><p>Install succeeded, but list / the session does not show the plugin — user vs project scope mismatch.</p></div></header></div>
-<main class="section"><div class="wrap prose">
-<p>This is not “not found @ marketplace.” The marketplace resolved and install returned OK; you are checking the <strong>other</strong> scope. Full background: <a href="/guides/droid-plugin-scope-user-vs-project/">--scope user vs project</a>.</p>
-<ol class="steps">
-<li>Recall which scope you used on install. Default mental model: <code>--scope user</code> = machine-wide for your account; <code>--scope project</code> = this repo only.</li>
-<li>List <em>both</em>:
-<div class="install-block"><span class="label">User</span><code>droid plugin list --scope user</code></div>
-<div class="install-block"><span class="label">Project</span><code>droid plugin list --scope project</code></div>
-(Run the project command from the repo root where you installed.)</li>
-<li>If it appears under project but you expected it everywhere, reinstall with user scope (or keep project-only on purpose):
-<div class="install-block"><span class="label">User install</span><code>droid plugin install PLUGIN@MARKETPLACE --scope user</code></div></li>
-<li>Restart / reopen the Droid session after changing scope so the harness reloads the plugin set.</li>
-<li>If both lists are empty, go back to install errors: <a href="/guides/fix-unknown-marketplace/">unknown marketplace</a>, <a href="/guides/fix-droid-plugin-not-found/">plugin not found</a>, or <a href="/guides/fix-still-not-found-after-marketplace-update/">still missing after update</a>.</li>
-</ol>
-<h2>Success</h2>
-<p>The plugin id shows in the list for the scope you care about, and new sessions in that scope can invoke it.</p>
-<p class="source-line">Independent rewrite · Updated 2026-11-02 · Not affiliated with Factory</p>
-<p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a></p>
-</div></main>
-    <footer class="site-footer"><div class="wrap-wide"><div class="brand"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span></div><div class="footer-row"><div><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></div><p>Not affiliated with Factory / Droid</p></div></div></footer>
+        </div>
+      </div>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>Plugin missing (wrong scope)</h1>
+          <p>Install succeeded, but list / the session does not show the plugin — user vs project mismatch.</p>
+        </div>
+      </header>
+    </div>
+    <main class="section">
+      <div class="wrap prose guide-doc">
+        <p>
+          This is not “not found @ marketplace.” The marketplace resolved and install returned OK;
+          you are checking the <strong>other</strong> scope. Droid’s differentiator is
+          <code>--scope user</code> (machine-wide for your account) vs
+          <code>--scope project</code> (tied to the current repo). Background:
+          <a href="/guides/droid-plugin-scope-user-vs-project/">--scope user vs project</a>.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Typical pattern</span>
+          <code>droid plugin install … --scope project → OK</code>
+          <code>droid plugin list --scope user → empty for that plugin</code>
+          <p>
+            Or the reverse: installed with user scope, then listed only under project from another
+            cwd.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            Recall which scope you used on install. Mental model:
+            <code>--scope user</code> = machine-wide for your account;
+            <code>--scope project</code> = this repo only —
+            <a href="/guides/droid-plugin-scope-user-vs-project/">user vs project</a>.
+          </li>
+          <li>
+            List <em>both</em> scopes (run project list from the repo root where you installed):
+            <div class="install-block">
+              <span class="label">User</span><code>droid plugin list --scope user</code>
+            </div>
+            <div class="install-block">
+              <span class="label">Project</span><code>droid plugin list --scope project</code>
+            </div>
+          </li>
+          <li>
+            If it appears under project but you expected it everywhere, reinstall with user scope
+            (or keep project-only on purpose):
+            <div class="install-block">
+              <span class="label">User install</span
+              ><code>droid plugin install PLUGIN@MARKETPLACE --scope user</code>
+            </div>
+            Prefer a known pair from a
+            <a href="/items/">directory listing</a> when re-proving scope.
+          </li>
+          <li>
+            Restart / reopen the Droid session after changing scope so the harness reloads the
+            plugin set. List can be correct while an already-open session still looks empty.
+          </li>
+          <li>
+            Confirm again with the matching list command for the scope you care about — do not mix
+            a project install with a default user list.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Listed the wrong scope</strong>
+            <p>
+              Always run both list commands before assuming install failed. Empty user list with a
+              populated project list is expected after a project-only install.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong project cwd</strong>
+            <p>
+              <code>--scope project</code> is repo-tied. Listing from a different folder, monorepo
+              package, or worktree shows a different (or empty) set. <code>cd</code> to the install
+              root and retry project list.
+            </p>
+          </li>
+          <li>
+            <strong>Both lists empty</strong>
+            <p>
+              Then this is not a scope illusion — go back to install errors:
+              <a href="/guides/fix-unknown-marketplace/">unknown marketplace</a>,
+              <a href="/guides/fix-droid-plugin-not-found/">plugin not found</a>, or
+              <a href="/guides/fix-still-not-found-after-marketplace-update/"
+                >still missing after update</a
+              >.
+            </p>
+          </li>
+          <li>
+            <strong>Session not reloaded</strong>
+            <p>
+              List shows the plugin, but the open session still behaves as if it is missing.
+              Restart Droid / open a new session after scope changes.
+            </p>
+          </li>
+          <li>
+            <strong>Default scope surprise</strong>
+            <p>
+              If you omit <code>--scope</code>, check what your Droid build defaults to, then list
+              that scope explicitly. Directory install blocks usually pin
+              <code>--scope user</code> for a reason.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>The plugin id appears in <code>droid plugin list</code> for the scope you care about.</li>
+          <li>New sessions in that scope can invoke the plugin.</li>
+          <li>You know whether the install was intentional user-wide or project-only.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/droid-plugin-scope-user-vs-project/">--scope user vs project</a>
+            <span>When to choose which</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-list-and-update-plugins/">List and update</a>
+            <span>Both scopes + update commands</span>
+          </li>
+          <li>
+            <a href="/guides/droid-plugin-install/">droid plugin install</a>
+            <span>Install with explicit --scope</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+            <span>Symptom → guide map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            Pick a directory listing, install with an explicit <code>--scope</code>, then verify
+            with the matching list command.
+          </p>
+          <a href="/items/">Browse Droid plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >docs.factory.ai/harness/plugins</a
+          >
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Factory / Droid
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div class="brand">
+          <span class="brand-name">Droid Plugin Market</span
+          ><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span>
+        </div>
+        <div class="footer-row">
+          <div>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a
+            ><a href="/submit/">Submit</a><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+          </div>
+          <p>Not affiliated with Factory / Droid</p>
+        </div>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
-</body></html>
+  </body>
+</html>

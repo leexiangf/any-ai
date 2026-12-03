@@ -1,118 +1,127 @@
 # Orca deep discover
 
-Generated: 2026-11-08T01:42:47.714Z
+Generated: 2026-12-02T01:01:50.369Z
 
-Listed=79 · searchedRepos=143 · fresh=86 · validated=80
+Listed=396 · searchedRepos=476 · fresh=164 · validated=80
 
 ## P0
 
 | repo | ★ | score | kind | manifest | note |
 | --- | ---: | ---: | --- | --- | --- |
-| `VukanCekic/orca-council` | 13 | 83.8 | plugin | orca-plugin.json |  |
-| `dbydd/onlyne` | 5 | 79.3 | plugin | archive/integrations/orca-plugin/orca-plugin.json |  |
-| `aspiers/ai-config` | 14 | 79.1 | plugin | orca-plugins/attention-cycling/orca-plugin.json | Config for various AI coding agents (Claude, Gemini, opencode etc.) |
-| `eliasjnior/orca-worktree-notes` | 4 | 78.4 | plugin | orca-plugin.json | Orca plugin: Notion-style Markdown notes for each worktree, in the rig |
-| `faisalmuhammad/orca-monospace-themes` | 4 | 78.4 | plugin | orca-plugin.json | Monospace Light and Dark themes for Orca, with app colors, editor synt |
-| `Miragon/modeler-suite` | 4 | 78.4 | plugin | modelers/wardley-maps/apps/orca/orca-plugin.json | Miragon's diagram modelers in one repository: Wardley Maps, Event Stor |
-| `dohaidang/orca-theme-plugin` | 3 | 77.2 | plugin | orca-plugin.json | ASCII pixel-art themes with matching terminal palettes and icon themes |
-| `superfly/orca-sprites` | 2 | 75.7 | plugin | orca-plugin.json | Run each Orca workspace on its own Sprite, a persistent Linux VM from  |
-| `jondmarien/orca-discord-presence` | 2 | 75.7 | plugin | orca-plugin.json | Orca plugin: Discord Rich Presence for workspace, branch, and agent st |
-| `petercr/orca-entire-extension` | 2 | 75.7 | plugin | orca-plugin.json | Orca plugin that brings Entire trails, findings and checkpoints into O |
-| `Luis-Sejer/agent-orrery` | 2 | 75.7 | plugin | orca-plugin/orca-plugin.json | A live map of your Claude Code agents, and what's waiting on you |
-| `awallsr/orca-beads` | 2 | 75.7 | plugin | orca-plugin.json | Orca plugin for beads (bd) task tracking: live sidebar panel, task boa |
-| `minhuw/pi-extensions` | 2 | 75.7 | plugin | extensions/orca-bridge/plugin/orca-plugin.json |  |
-| `herman925/925-cc-plugins` | 2 | 75.7 | plugin | team-orchestrator-orca-plugin/orca-plugin.json | Herman's Claude Code mods (marketplace herman-mods) |
-| `BautistaPessagno/orca-spotify` | 1 | 73.6 | plugin | orca-plugin.json | Control the Spotify desktop app on your Mac from Orca: commands, short |
-| `JoDaC/orca-git-controls` | 1 | 73.6 | plugin | orca-plugin.json | Git branches panel and Git menu for Orca |
-| `codeious/orca-boat-sandbox` | 1 | 73.6 | plugin | orca-plugin.json | Orca plugin: run a workspace in a fresh boat.dev sandbox |
-| `wiseiodev/orca-entire-trails` | 1 | 73.6 | plugin | orca-plugin.json | Orca side panel for Entire Trails: live runner scores, gates, CI check |
-| `tan-yong-sheng/agent-notify` | 1 | 73.6 | plugin | orca-plugin.json |  |
-| `andoshin11/orca-milestone` | 1 | 73.6 | plugin | orca-plugin.json | Orca plugin scaffold for milestone features |
-| `Joao-Salvalagio/orca-ptbr` | 1 | 73.6 | plugin | orca-plugin.json | Tradução completa da interface do Orca para o português do Brasil (pac |
-| `lindoo67/drawio-plugin` | 1 | 73.6 | plugin | orca-plugin.json | A drawio plugin for orca plugin |
-| `Miragon/orca-modelers` | 1 | 73.6 | plugin | plugins/wardley-maps-modeler/orca-plugin.json | The Miragon modelers as Orca custom editors, and the catalog that list |
-| `mathiscapart/claude-config` | 1 | 73.6 | plugin | orca-plugins/context-bar/orca-plugin.json |  |
-| `thiagobotelhonet/orca-drawio` | 2 | 70.7 | plugin | orca-plugin.json | Native open-source Draw.io / diagrams.net integration for Orca ADE, br |
-| `shakedm100/orca-latex-preview` | 0 | 70 | plugin | orca-plugin.json | LaTeX for Orca: PDF and Editor | PDF views for .tex files, rebuilt as  |
-| `Hadisd/moonlit-pastel` | 0 | 70 | plugin | orca-plugin.json | Moonlit Pastel: a dark, pale blue-violet theme with pastel accents and |
-| `royklo/orca-rego` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: syntax highlighting for Open Policy Agent Rego files |
-| `tieubao/orca-spacedown-theme` | 0 | 70 | plugin | orca-plugin.json | Spacedown reading palette as an Orca theme plugin |
-| `shakedm100/orca-parquet-viewer` | 0 | 70 | plugin | orca-plugin.json | Parquet viewer for Orca: a fast data grid with sort, filter and export |
-| `eliasjnior/orca-script-runner` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: run your worktree's orca.yaml scripts from a sidebar pane |
-| `dera0520/orca-handback` | 0 | 70 | plugin | orca-plugin.json | エージェントの確認待ちと PR を Orca のパネルで受けて返す（Orca プラグイン、CLI、Agent Skill） |
-| `chrisluo5311/orca-snippet` | 0 | 70 | plugin | orca-plugin.json | Snippets panel for Orca |
-| `albuquerquesz/orca-github-dark-theme` | 0 | 70 | plugin | orca-plugin.json | GitHub Dark theme for Orca, paired with the curated GitHub Light palet |
-| `jorauch/orca-spotlight` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: mirror one worktree onto the repo root so a single dev en |
-| `andoshin11/orca-agent-status-relay` | 0 | 70 | plugin | orca-plugin.json | Orca plugin that forwards agent status changes (turn done, waiting, bl |
-| `llima/craftar-orca` | 0 | 70 | plugin | orca-plugin.json | An Orca plugin for craftar: a panel showing the Forge, the linked work |
-| `Bigsy/milko` | 0 | 70 | plugin | orca-plugin.json | Rich Markdown editing for Orca, with Mermaid diagrams, local proofing  |
-| `dohaidang/orca-vietnamese-plugin` | 0 | 70 | plugin | orca-plugin.json |  |
-| `gentilfp/orca-snakAI` | 0 | 70 | plugin | orca-plugin.json | Orca snakAI: a tiny pixel art Snake plugin for the Orca panel. Eat cod |
-| `Hadisd/quiet-pastel` | 0 | 70 | plugin | orca-plugin.json | Quiet Pastel: a dark, pale blue-violet theme with pastel accents and a |
-| `gek0v/orca-signature-themes` | 0 | 70 | plugin | orca-plugin.json | Bespoke dual-mode themes & matching ANSI terminal presets for Orca |
-| `kevmansilla/orca-multi-repo-git` | 0 | 70 | plugin | orca-plugin.json |  |
-| `ehart004/orca-monokai-theme` | 0 | 70 | plugin | orca-plugin.json | Monokai color theme for Orca (app + terminal) |
-| `prabowosd/orca-grok-themes` | 0 | 70 | plugin | orca-plugin.json | Grok Night and Grok Day app and terminal themes for Orca |
-| `Teck-Lab/Teck.Orca` | 0 | 70 | plugin | orca-plugin.json |  |
-| `jerrazuw/orca-gallery-panel` | 0 | 70 | plugin | plugin/orca-plugin.json | Background images for the Orca agent IDE: a side panel with a rotating |
-| `RonanCodes/orca-reminders` | 0 | 70 | plugin | orca-plugin.json | Remind me later for Orca: reminders tied to a workspace or tab, with n |
-| `nixlim/orca-matrix-theme` | 0 | 70 | plugin | orca-plugin.json |  |
-| `austinChappell/orca-clickup-plugin` | 0 | 70 | plugin | orca-plugin.json |  |
-| `LociStar/orca-env-switcher` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: switch a worktree's .env / .env.local between named profi |
-| `geraldsberongoy/orca-ram-guard` | 0 | 70 | plugin | orca-plugin.json | Orca status-bar plugin and macOS launchd guard to monitor RAM, close i |
-| `stepinus/orca-russian` | 0 | 70 | plugin | orca-plugin.json | Russian language pack for Orca |
-| `moseoh/orca-git-history` | 0 | 70 | plugin | orca-plugin.json |  |
-| `ysamjo/orca-plugin-harness-route` | 0 | 70 | plugin | orca-plugin.json |  |
-| `stanleygomes/orca-plugins` | 0 | 70 | plugin | plugins/noemi/orca-plugin.json | 🗒️ My Orca IDE plugins |
-| `FullFran/orca-plugins` | 0 | 70 | plugin | plugins/quota-pace/orca-plugin.json | Personal Orca IDE plugins (shortcuts cheat sheet, more to come) |
-| `jarede/jstack` | 0 | 70 | plugin | orca-plugins/jstack-orchestrate/orca-plugin.json | Minhas skills pessoais para Claude Code e opencode (inspirado no pstac |
-| `RobertoGoAm/nix-config` | 0 | 70 | plugin | modules/home-manager/features/development/orca/agent-keys/orca-plugin.json |  |
-| `esykai/orca-catppuccin-exact` | 0 | 70 | plugin | orca-plugin.json | Catppuccin Exact for Orca: #1e1e2e canvas, #181825 panels and composer |
-| `gentilfp/moss_theme` | 0 | 70 | plugin | orca/orca-plugin.json |  |
-| `ichikawacraice/kit-de-orquestracao` | 0 | 70 | plugin | orca/painel-do-kit/orca-plugin.json |  |
+| `trungbkit/git-karen` | 3 | 77.2 | plugin | orca-git-graph/orca-plugin.json |  |
+| `TiagoDanin/Orca-Flutter` | 3 | 77.2 | plugin | orca-plugin.json | Flutter Plugin for Orca IDE |
+| `crilofer/orca-streamdeck` | 2 | 75.7 | plugin | orca-plugin.json | Orca plugin that bridges coding-agent status to an Elgato Stream Deck |
+| `KaichenQu/orca-multica` | 1 | 73.6 | plugin | orca-plugin.json | Orca plugin for Multica: inbox as a tree, issues, realtime sync |
+| `lteawoo/orca-settings-sync` | 1 | 73.6 | plugin | orca-plugin.json | Settings sync for Orca. settings, keybindings and plugins through a gi |
+| `jimmarkunas/life-os-v7` | 1 | 73.6 | plugin | tools/orca-concord-room/orca-plugin.json | Operating system to manage your life |
+| `posaune0423/dotagents` | 1 | 73.6 | plugin | orca/plugins/account-router/orca-plugin.json |  |
+| `adam-jackson-cf/oh-mi-pi-config` | 1 | 73.6 | plugin | orca-plugins/terminal-sections/orca-plugin.json | A dump of all my configuration, skills and agents for use with oh-my-p |
+| `Miragon/orca-plugin-kit` | 1 | 73.6 | plugin | test/fixtures/orca-plugin.json | GitHub Actions and a container image to smoke-test Orca plugins and pu |
+| `SimplyCreateCode/github-copilot-for-orca-ade` | 1 | 73.6 | plugin | orca-plugin.json | Community chat panel for the GitHub Copilot CLI in Orca. Unofficial, n |
+| `Lilykos/orca-openrouter-usage` | 1 | 73.6 | plugin | orca-plugin.json | An Orca sidebar panel for your OpenRouter account: credits left, spend |
+| `dimsedra/borderless-mono` | 1 | 73.6 | plugin | orca-plugin.json | Borderless monochrome dark and light app themes for Orca. |
+| `Tauri-EPO/pstack-orca` | 1 | 73.6 | plugin | orca-plugin.json | Unofficial port of pstack (Lauren Tan's skill pack for rigorous agent  |
+| `naitsric/orca-claude-procesos` | 1 | 73.6 | plugin | orca-plugin.json | An activity monitor for Claude Code in Orca: every session, the proces |
+| `gokul-kulkarni/narada-orca` | 0 | 70 | plugin | orca-plugin.json | Narada for Orca: send your saved API requests from Orca's sidebar. Rel |
+| `apple-ouyang/orca-antigravity-usage` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: track Antigravity (agy CLI) 5-hour and weekly quota acros |
+| `Fullchee/orca-you-should-know` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: shows the notes Claude Code's "You should know" mod made  |
+| `apple-ouyang/orca-office-preview` | 0 | 70 | plugin | orca-plugin.json | Offline Word (.docx), Excel (.xlsx), and PowerPoint (.pptx) preview cu |
+| `VictorHMH18713/orca-git-graph-diff` | 0 | 70 | plugin | orca-plugin.json | Multi-repo Git Graph & Diff viewer plugin for Orca (local & SSH, auto- |
+| `trunk-io/orca-plugin-firewatch` | 0 | 70 | plugin | orca-plugin.json | [Internal Alpha]: plugin for orca for our internal sandboxes |
+| `lucasAguiar11/zpl-viewer` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: preview Zebra ZPL labels offline, side by side with the c |
+| `apple-ouyang/orca-live-usage` | 0 | 70 | plugin | orca-plugin.json | Live decode speed (tok/s), cache-hit rate, TTFT, and recent turn cost  |
+| `jnooree/dotfiles` | 0 | 70 | plugin | .config/orca.mac/jnr-terminal/orca-plugin.json |  |
+| `mataku/dotfiles` | 0 | 70 | plugin | orca/plugins/status-hints/orca-plugin.json | Personal dotfiles. |
+| `brimalval/dotfiles` | 0 | 70 | plugin | .config/orca/plugins/coordinator-status/orca-plugin.json |  |
+| `yoshhiide/orca-plugin-codex-session-inspector` | 0 | 70 | plugin | orca-plugin.json | Inspect local Codex sessions and failures in the Orca sidebar. |
+| `dnslin/refra` | 0 | 70 | plugin | orca-plugin.json | Orca 多 Agent 讨论插件 |
+| `Sotoru/orca-designmd` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: lint Google's DESIGN.md, preview its tokens, see changes  |
+| `mohammadraufzahed/omarchy-snowfront-theme` | 0 | 70 | plugin | orca/orca-plugin.json | Snowfront: a winter field-inspired Omarchy theme |
+| `yukiumi13/orca-typst-preview` | 0 | 70 | plugin | source/orca-plugin.json | Typst live preview for Orca desktop, with a self-hosted catalog for up |
+| `passeth/orca-bot-dashboard-public` | 0 | 70 | plugin | orca-plugin.json | Unofficial Orca plugin: a dashboard of your Orca bots across machines, |
+| `Tenvan/orca-cockpit` | 0 | 70 | plugin | orca-plugin.json |  |
+| `mattguetta/orca-theme-superset-dark` | 0 | 70 | plugin | orca-plugin.json |  |
+| `MariaPallotti/orca-git-ide-view` | 0 | 70 | plugin | orca-plugin.json | IDE-style Git tool window for Orca's sidebar: changes tree with checkb |
+| `eliaheinzer/orca-nova-panel` | 0 | 70 | plugin | orca-plugin.json | Nova SBE daily dashboard for Orca: schedule, tasks with status, deadli |
+| `cobeo2004/context-switcher` | 0 | 70 | plugin | orca-plugin.json | Context Switcher - Context orchestrator layer for Orca |
+| `StructWorks/richdown-orca` | 0 | 70 | plugin | orca-plugin.json | Richdown's rich Markdown editor as an Orca plugin. Generated from Stru |
+| `RemiPelloux/Concerto` | 0 | 70 | plugin | orca-plugin/orca-plugin.json | Terminal orchestrator for coding agents: scores a request into user st |
+| `niratama/flashforge-adv4-orca-support` | 0 | 70 | plugin | orca_plugin/orca-plugin.json | Flashforge Adventurer 4 - OrcaSlicer ローカルブリッジサーバー |
+| `rknightion/orca-plugins` | 0 | 70 | plugin | plugins/loop-board/orca-plugin.json | Orca desktop plugins: loop board and drift light |
+| `ShoFukada/agent-harness` | 0 | 70 | plugin | orca/plugins/cockpit/orca-plugin.json | Orca と Claude Code で複数の案件を回すための操縦席と worker の仕組み |
+| `lufigir/dotfiles` | 0 | 70 | plugin | orca/astro/orca-plugin.json |  |
+| `MrSyee/my-orca-plugins` | 0 | 70 | plugin | plugins/session-monitoring/orca-plugin.json |  |
+| `shiroinock/agent-plugins` | 0 | 70 | plugin | plugins/orca-desk/orca-plugin/orca-plugin.json | Claude Code と Codex の両方で使えるプラグインのマーケットプレイス |
+| `Lettuce222/dotfiles` | 0 | 70 | plugin | configs/orca/plugins/milestone/orca-plugin.json |  |
+| `The-Barn-Labs/orca-system-strip` | 0 | 70 | plugin | orca-plugin.json | CPU, GPU, memory, battery and a clock in Orca's bottom status bar. |
+| `gOps132/gray-orca` | 0 | 70 | plugin | orca-plugin.json | Community Orca plugin that launches the Gray CLI in the current worksp |
+| `Sotoru/versionlens` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: newer npm versions, changelogs, peer conflicts and vulner |
+| `devopsfortunato/orca-auto-compact` | 0 | 70 | plugin | orca-plugin.json | Orca plugin that auto-compacts idle CLI agent sessions when live conte |
+| `dohaidang/orca-request-lab` | 0 | 70 | plugin | orca-plugin.json | A focused HTTP request workbench for Orca IDE. |
+| `maximechbt/beads-orca-ui` | 0 | 70 | plugin | orca-plugin.json | Beads UI for Orca: your beads tasks beside your agents, and full scree |
+| `BautistaPessagno/orca-linear` | 0 | 70 | plugin | orca-plugin.json | Your Linear issues in Orca's sidebar: active work, backlog, cycles and |
+| `InsForge/orca-instabox-plugin` | 0 | 70 | plugin | orca-plugin.json | Run each Orca workspace on its own Instabox cloud machine |
+| `Sergei-Popov/orca-archive-viewer` | 0 | 70 | plugin | orca-plugin.json | Browse .zip, .jar, .tar.gz and other archives in Orca's editor tabs: a |
+| `yoshhiide/orca-plugin-session-board` | 0 | 70 | plugin | orca-plugin.json | A compact session board for Orca on macOS. See recent sessions, jump t |
+| `davide97g/orchina` | 0 | 70 | plugin | orca-plugin.json | Kawaii orca dials for your Claude, Codex and Cursor usage in Orca: ses |
+| `pinion05/orca-server-stats` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: CPU, RAM, temperature and GPU use in the status bar, of t |
+| `juanssilveira/vesper-orca` | 0 | 70 | plugin | orca-plugin.json | vesper theme for Orca ADE 🐋 |
+| `tomasmarik-sys/orca-czech` | 0 | 70 | plugin | orca-plugin.json | Czech language pack for Orca – Český jazykový balíček pro Orcu |
+| `Sergei-Popov/orca-har-viewer` | 0 | 70 | plugin | orca-plugin.json | Opens HTTP Archive (.har) files from browsers, Playwright and agents a |
+| `LielinaH/orca-pixel-office` | 0 | 70 | plugin | orca-plugin.json | Pixel Office, an Orca plugin: a pixel-art office where every agent is  |
+| `LeoBessin/orca-mongo-studio` | 0 | 70 | plugin | orca-plugin.json | A MongoDB client plugin for Orca, built from Orca's own components |
+| `tesser-sh/orca-plugin` | 0 | 70 | plugin | orca-plugin.json | Tesser for Orca: the tesser box behind each workspace |
+| `shaurgon/conport-orca` | 0 | 70 | plugin | orca-plugin.json | ConPort SDD for Orca: a sidebar panel that takes a ConPort project fro |
+| `FrancisVega/claude-cache-panel` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: your live Claude Code sessions and how long each prompt c |
+| `thisisryanswift/orca-scratchpad` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: a per-workspace to-do list in the right sidebar, kept as  |
+| `mmusa-alacran/orca-context-watch` | 0 | 70 | plugin | orca-plugin.json | Orca panel: how much of its context window each agent chat uses, again |
+| `gokul-kulkarni/objectlens` | 0 | 70 | plugin | orca-plugin.json | For viewing various object types |
+| `wooseungw/rich-tex-editor` | 0 | 70 | plugin | orca-plugin.json | A rich LaTeX editor for Orca: visual and split views, KaTeX math, tabl |
+| `FelipeMayerDev/omarchy-theme-sync` | 0 | 70 | plugin | orca-plugin.json | Sync Omarchy themes with Orca's interface, editor and terminal in real |
+| `seanrobertwright/Orchon` | 0 | 70 | plugin | orca-plugin.json |  |
+| `Sergei-Popov/orca-image-viewer` | 0 | 70 | plugin | orca-plugin.json | Images Orca can't open, in its editor tabs: TIFF, HEIC, PSD, EXR, HDR, |
+| `sjlee42/seasons` | 0 | 70 | plugin | orca-plugin.json | Seasons: four light Orca themes, one for each season, with matching te |
+| `bit0x43/amber-chronometer-orca` | 0 | 70 | plugin | orca-plugin.json | Retro amber-CRT theme for Orca: app, editor and terminal colors. |
+| `chabinhwang/orca-hwp-viewer` | 0 | 70 | plugin | orca-plugin.json | Orca plugin: read Hangul (.hwp, .hwpx) documents with their original p |
+| `fiddeb/specplanner` | 0 | 70 | plugin | orca-plugin.json | Plan and review software with OpenSpec, Excalidraw and revision-aware  |
 
 ## P1
 
 | repo | ★ | score | kind | manifest | note |
 | --- | ---: | ---: | --- | --- | --- |
-| `randyellis-wealthberry/paperclip-adapter-orca` | 1 | 68.6 | plugin | orca-plugin.json | Paperclip adapter + sync plugin: run agents in Orca worktrees, review  |
-| `nachodeluca/orca-discord-presence` | 1 | 68.6 | plugin | orca-plugin.json | Orca plugin that publishes workspace and agent status to Discord Rich  |
-| `jadabyanza24/orca-discord-rich-presence` | 1 | 68.6 | plugin | orca-plugin.json |  |
-| `TW199501/orca-zh-hant` | 0 | 65 | plugin | orca-plugin.json | Traditional Chinese (Taiwan) UI language pack for Orca · Orca 繁體中文（台灣） |
-| `niusnet/orca-tmux-keys` | 0 | 65 | plugin | orca-plugin.json | Tmux-style pane and tab keybindings for Orca, with a configurable pref |
-| `ItzYanick/yeelight-orca` | 0 | 65 | plugin | orca-plugin.json | Orca plugin that mirrors coding-agent status onto Yeelight smart light |
-| `farrrr/orca-i18n-zh-tw` | 0 | 65 | plugin | orca-plugin.json | Traditional Chinese (Taiwan) language pack for Orca — zh-TW UI transla |
-| `emirrtopaloglu/orca-turkish` | 0 | 65 | plugin | orca-plugin.json | Official Turkish (tr-TR) language pack for Orca |
-| `Meapri/orca-cocoindex-plugin` | 0 | 65 | plugin | orca-plugin.json | CocoIndex Code sidebar plugin for Orca with one-step agent setup |
-| `Meapri/orca-adaptive-team` | 0 | 65 | plugin | orca-plugin.json | Skill-first multi-model orchestration for Orca using public CLI interf |
-| `eduardo02138/orca-pt-br` | 0 | 65 | plugin | orca-plugin.json | Full Brazilian Portuguese (pt-BR) language pack for Orca - 9,732 trans |
-| `YoraiLevi/2026-08-orca-plugin-tts-archived` | 0 | 65 | plugin | packages/plugin/orca-plugin.json | Read Aloud — text-to-speech plugin for ORCA. Speaks agent replies and  |
-| `Tautcius/orca-omp-agent-panel` | 0 | 65 | plugin | orca-plugin/orca-plugin.json | Live omp todo list and subagent status in Orca's right sidebar (omp ex |
-| `berkaysirtas/orca-turkish` | 0 | 65 | plugin | orca-plugin.json | Orca (stablyai/orca) arayüzü için Türkçe dil paketi eklentisi · Turkis |
-| `Raajik/orca-github-tasks` | 0 | 65 | plugin | plugin/orca-plugin.json | Prototype Orca plugin: the selected project's open GitHub issues, with |
-| `yamazaki-yuki-23/orca-breakout-panel` | 0 | 62 | plugin | orca-plugin.json | Orca のサイドバーでブロック崩しが動くプラグイン。Orca プラグインのパネル実装サンプル。 |
-| `opencolin/orca-tenki-plugin` | 0 | 62 | plugin | orca-plugin.json | Plan for integrating tenki.cloud sandboxes into orca (stablyai/orca) v |
-| `wangzoyou/orca-deepseek-harness` | 14 | 59.1 | plugin | apps/orca/examples/plugins/hello-orca/orca-plugin.json | Complete Orca + DeepSeek Harness + dsh terminal integration with AI Va |
+| `YoraiLevi/2026-08-orca-plugin-tts-archived` | 0 | 62 | plugin | packages/plugin/orca-plugin.json | Read Aloud — text-to-speech plugin for ORCA. Speaks agent replies and  |
+| `nwparker/orca-mirror` | 5 | 59.3 | plugin | examples/plugins/hello-tsx/orca-plugin.json | Mirror of stablyai/orca |
+| `wangzoyou/orca-deepseek-harness` | 16 | 56.8 | plugin | apps/orca/examples/plugins/hostile-panel/orca-plugin.json | Complete Orca + DeepSeek Harness + dsh terminal integration with AI Va |
 
 ## Suggested next
 
-- `VukanCekic/orca-council` · 13★ · P0 · plugin
-- `dbydd/onlyne` · 5★ · P0 · plugin
-- `aspiers/ai-config` · 14★ · P0 · plugin
-- `eliasjnior/orca-worktree-notes` · 4★ · P0 · plugin
-- `faisalmuhammad/orca-monospace-themes` · 4★ · P0 · plugin
-- `Miragon/modeler-suite` · 4★ · P0 · plugin
-- `dohaidang/orca-theme-plugin` · 3★ · P0 · plugin
-- `superfly/orca-sprites` · 2★ · P0 · plugin
-- `jondmarien/orca-discord-presence` · 2★ · P0 · plugin
-- `petercr/orca-entire-extension` · 2★ · P0 · plugin
-- `Luis-Sejer/agent-orrery` · 2★ · P0 · plugin
-- `awallsr/orca-beads` · 2★ · P0 · plugin
-- `minhuw/pi-extensions` · 2★ · P0 · plugin
-- `herman925/925-cc-plugins` · 2★ · P0 · plugin
-- `BautistaPessagno/orca-spotify` · 1★ · P0 · plugin
-- `JoDaC/orca-git-controls` · 1★ · P0 · plugin
-- `codeious/orca-boat-sandbox` · 1★ · P0 · plugin
-- `wiseiodev/orca-entire-trails` · 1★ · P0 · plugin
-- `tan-yong-sheng/agent-notify` · 1★ · P0 · plugin
-- `andoshin11/orca-milestone` · 1★ · P0 · plugin
+- `trungbkit/git-karen` · 3★ · P0 · plugin
+- `TiagoDanin/Orca-Flutter` · 3★ · P0 · plugin
+- `crilofer/orca-streamdeck` · 2★ · P0 · plugin
+- `KaichenQu/orca-multica` · 1★ · P0 · plugin
+- `lteawoo/orca-settings-sync` · 1★ · P0 · plugin
+- `jimmarkunas/life-os-v7` · 1★ · P0 · plugin
+- `posaune0423/dotagents` · 1★ · P0 · plugin
+- `adam-jackson-cf/oh-mi-pi-config` · 1★ · P0 · plugin
+- `Miragon/orca-plugin-kit` · 1★ · P0 · plugin
+- `SimplyCreateCode/github-copilot-for-orca-ade` · 1★ · P0 · plugin
+- `Lilykos/orca-openrouter-usage` · 1★ · P0 · plugin
+- `dimsedra/borderless-mono` · 1★ · P0 · plugin
+- `Tauri-EPO/pstack-orca` · 1★ · P0 · plugin
+- `naitsric/orca-claude-procesos` · 1★ · P0 · plugin
+- `gokul-kulkarni/narada-orca` · 0★ · P0 · plugin
+- `apple-ouyang/orca-antigravity-usage` · 0★ · P0 · plugin
+- `Fullchee/orca-you-should-know` · 0★ · P0 · plugin
+- `apple-ouyang/orca-office-preview` · 0★ · P0 · plugin
+- `VictorHMH18713/orca-git-graph-diff` · 0★ · P0 · plugin
+- `trunk-io/orca-plugin-firewatch` · 0★ · P0 · plugin
+
+## After listing
+
+Run shallow installable verify so list/detail pages get the Installable mark:
+
+```powershell
+$env:GITHUB_TOKEN = (gh auth token)
+npm run verify:orca:new
+```
+

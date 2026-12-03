@@ -6,8 +6,6 @@
     <title>Discord Rich Presence · installable — Orca plugin install | Orca Plugin Market</title>
     <meta name="description" content="Discord Rich Presence: Keep Orca visible on Discord, with workspace and agent details when an agent is open. Install via host plugin commands." />
     <link rel="canonical" href="https://orca.aiaaii.com/items/meryzennn/orca-discord-rpc/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -56,7 +54,7 @@
           <span class="plugin-badge">Community</span>
           <span class="plugin-badge">Runs plugin code</span>
           <span class="plugin-badge">Commands &amp; panels</span>
-          <span class="plugin-badge">v0.3.1</span>
+          <span class="plugin-badge">v0.4.1</span>
         </p>
         </div>
       </header>
@@ -72,16 +70,8 @@
         </aside>
 
         <div class="install-block">
-          <span class="label">In Orca (catalog search)</span>
-          <code>Settings → Plugins → search “Discord Rich Presence” → Install</code>
-        </div>
-        <div class="install-block">
           <span class="label">Plugin id</span>
           <code>meryzennn.discord-presence</code>
-        </div>
-        <div class="install-block">
-          <span class="label">Official catalog page</span>
-          <code>https://www.onorca.dev/plugins/meryzennn/meryzennn/discord-presence</code>
         </div>
         <div class="install-block">
           <span class="label">Marketplace source</span>
@@ -96,7 +86,7 @@
           <dt>Plugin id</dt>
           <dd><code>meryzennn.discord-presence</code></dd>
           <dt>Version</dt>
-          <dd>0.3.1</dd>
+          <dd>0.4.1</dd>
           <dt>Requires</dt>
           <dd>Orca &gt;=1.4.250</dd>
           <dt>Access</dt>
@@ -105,8 +95,6 @@
           <dd>MIT</dd>
           <dt>Catalog</dt>
           <dd>Community</dd>
-          <dt>Official page</dt>
-          <dd><a href="https://www.onorca.dev/plugins/meryzennn/meryzennn/discord-presence" rel="noopener noreferrer">onorca.dev listing</a></dd>
           
           <dt>Installable</dt>
           <dd>verified (repo + orca-plugin.json; not runtime/security)</dd>
@@ -116,6 +104,25 @@
           <dd><a href="https://github.com/meryzennn/orca-discord-rpc" rel="noopener noreferrer">github.com/meryzennn/orca-discord-rpc</a></dd>
         </dl>
 
+        <h2>Screenshots</h2>
+        <div class="plugin-gallery">
+          <figure class="plugin-shot plugin-shot-cover">
+            <img src="https://raw.githubusercontent.com/meryzennn/orca-discord-rpc/main/docs/images/whale-tail.jpg" alt="Illustration: a whale tail rising from dark water above a presence chip that reads Oh My Pi, Idle." loading="lazy" decoding="async" />
+            <figcaption>Cover</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/meryzennn/orca-discord-rpc/main/docs/images/features.jpg" alt="Illustration: six feature tiles next to a Discord Playing card for the orca-discord-rpc workspace." loading="lazy" decoding="async" />
+            <figcaption>Illustration of the main features.</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/meryzennn/orca-discord-rpc/main/docs/images/orca-card.jpg" alt="Illustration: a Discord Playing card showing Orca, Oh My Pi, Idle, the folder orca-discord-rpc, and a View Repository button." loading="lazy" decoding="async" />
+            <figcaption>Illustration of the Discord card.</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/meryzennn/orca-discord-rpc/main/docs/images/plugin-overview.jpg" alt="Illustration: the Orca Discord Presence plugin sending a card to Discord, with the RPC and Incognito controls in Orca's status bar." loading="lazy" decoding="async" />
+            <figcaption>Illustration of the plugin and its status bar controls.</figcaption>
+          </figure>
+        </div>
         <h2>Access</h2>
         <p><strong>Runs plugin code</strong> — May add panels, commands, or other runtime behavior. Review the GitHub source before enabling.</p>
         <h2>What it adds</h2>
@@ -148,23 +155,13 @@
         <h2>How to install and enable Discord Rich Presence</h2>
         <ol>
           <li>
-            In Orca (catalog search).
-            <div class="install-block"><span class="label">Step 1</span><code>Settings → Plugins → search “Discord Rich Presence” → Install</code></div>
-            Expected: the plugin appears under Installed after one-click install.
-          </li>
-          <li>
             Plugin id.
-            <div class="install-block"><span class="label">Step 2</span><code>meryzennn.discord-presence</code></div>
+            <div class="install-block"><span class="label">Step 1</span><code>meryzennn.discord-presence</code></div>
             Expected: use this id when the host or docs ask for publisher.plugin-id.
           </li>
           <li>
-            Official catalog page.
-            <div class="install-block"><span class="label">Step 3</span><code>https://www.onorca.dev/plugins/meryzennn/meryzennn/discord-presence</code></div>
-            Expected: command succeeds without inventing alternate flags.
-          </li>
-          <li>
             Marketplace source.
-            <div class="install-block"><span class="label">Step 4</span><code>Settings → Plugins → Marketplace sources → add https://github.com/meryzennn/orca-discord-rpc</code></div>
+            <div class="install-block"><span class="label">Step 2</span><code>Settings → Plugins → Marketplace sources → add https://github.com/meryzennn/orca-discord-rpc</code></div>
             Expected: source is added; pin a tag/commit if Orca asks for an explicit ref.
           </li>
           <li>
@@ -182,11 +179,11 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the path above, then confirm the plugin appears in Orca’s
-            Plugins / installed UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Orca Installed / All).
           </li>
           <li>
-            Exercise one documented theme, editor, panel, or command from the README —
+            Exercise one documented theme, editor, panel, skill, or command from the README —
             do not assume undocumented slash commands.
           </li>
           <li>
@@ -236,7 +233,7 @@
           <li><a href="/items/jondmarien/orca-discord-presence/">Rich Presence for Discord</a> — Shows your Orca workspace, branch and agent state on your Discord profile. Every field is </li>
           <li><a href="/items/jadabyanza24/orca-discord-rich-presence/">Discord Rich Presence</a> — Shows the active Orca worktree and agent status on Discord.</li>
           <li><a href="/items/LuticaCANARD/orca-discord-presence/">Discord Presence</a> — Publishes what your Orca agent fleet is doing to your Discord status via local Rich Presen</li>
-          <li><a href="/items/wiseiodev/orca-entire-trails/">Entire Trails</a> — Entire Trail agent and runner scores, gates, CI checks, and open findings for the focused </li>
+          <li><a href="/items/wiseiodev/orca-entire-trails/">Entire Trails · installable</a> — Entire Trail agent and runner scores, gates, CI checks, and open findings for the focused </li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -245,7 +242,7 @@
           <li><a href="/guides/fix-add-an-explicit-ref/">Fix: add an explicit #ref</a></li>
         </ul>
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-08 · Not affiliated with Orca / Stably ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
           <a href="https://github.com/meryzennn/orca-discord-rpc" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>

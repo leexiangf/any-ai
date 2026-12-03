@@ -66,21 +66,51 @@ function sleep(ms) {
 }
 
 function parseRepo(url) {
-  const m = String(url || "").match(/github\.com\/([^/]+)\/([^/.]+)/i);
-  return m ? { owner: m[1], repo: m[2] } : null;
+  // Allow dots in repo names (e.g. nirholas/three.ws); strip optional .git
+  const m = String(url || "").match(/github\.com\/([^/]+)\/([^/?#]+?)(?:\.git)?\/?(?:[?#]|$)/i);
+  return m ? { owner: m[1], repo: m[2].replace(/\.git$/i, "") } : null;
 }
 
 function loadDeepPaths() {
   const map = new Map();
-  if (!fs.existsSync(DEEP)) return map;
-  try {
-    const deep = JSON.parse(fs.readFileSync(DEEP, "utf8"));
-    for (const c of deep.candidates || []) {
-      if (c.repo && c.manifestPath) map.set(String(c.repo).toLowerCase(), c.manifestPath);
+  const put = (repo, manifestPath) => {
+    if (!repo || !manifestPath || !/orca-plugin\.json$/i.test(manifestPath)) return;
+    map.set(String(repo).toLowerCase(), manifestPath);
+  };
+  const ingest = (file) => {
+    if (!fs.existsSync(file)) return;
+    try {
+      const data = JSON.parse(fs.readFileSync(file, "utf8"));
+      const rows = Array.isArray(data)
+        ? data
+        : [
+            ...(data.candidates || []),
+            ...(data.results || []),
+            ...Object.values(data.hosts || {}).flatMap((h) => h.candidates || []),
+          ];
+      for (const c of rows) {
+        const repo = c.repo || (c.owner && c.slug ? `${c.owner}/${c.slug}` : "");
+        put(repo, c.manifestPath);
+      }
+      // catalog shape
+      for (const it of data.items || []) {
+        if (it.owner && it.slug) put(`${it.owner}/${it.slug}`, it.manifestPath);
+      }
+    } catch {
+      /* ignore */
     }
-  } catch {
-    /* ignore */
-  }
+  };
+  ingest(DEEP);
+  ingest(path.join(ROOT, "ops/discover/latest.json"));
+  ingest(path.join(ROOT, "ops/discover/picks-batch.json"));
+  ingest(OUT);
+  ingest(CATALOG);
+  // Known nested community plugins (listing slug may differ from folder)
+  put("autonomous-ai/openharness", "plugins/harness-device-orca/orca-plugin.json");
+  put("sondt2709/inbox2agent", "extensions/orca/orca-plugin.json");
+  put("rohitg00/agentmemory", "integrations/orca/orca-plugin.json");
+  put("vshulcz/deja-vu", "extensions/orca/orca-plugin.json");
+  put("danitrrga/forge", "plugins/fwx/orca/orca-plugin.json");
   return map;
 }
 
@@ -146,6 +176,10 @@ async function verifyOne(item, deepPaths) {
     "plugin/orca-plugin.json",
     "orca/orca-plugin.json",
     "orca-plugin/orca-plugin.json",
+    "apps/orca/orca-plugin.json",
+    "packages/adapters/orca-plugin/orca-plugin.json",
+    "integrations/orca/orca-plugin.json",
+    "extensions/orca/orca-plugin.json",
   ].filter(Boolean);
 
   for (const manifestPath of paths) {

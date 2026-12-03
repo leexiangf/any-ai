@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to install an Amp plugin | Amp Plugin Market</title>
+    <title>amp plugins add — install an Amp plugin (not Amp itself)</title>
     <meta
       name="description"
-      content="Install Amp plugins with amp plugins add, Share URL import into personal plugins, or .amp/plugins/. Verify with amp plugins list and plugins: reload."
+      content="Install Amp plugins with amp plugins add, Share URL import, or .amp/plugins/ — not how to install the Amp app. Verify with amp plugins list and plugins: reload."
     />
     <link rel="canonical" href="https://amp.aiaaii.com/guides/how-to-install-amp-plugin/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -39,10 +39,10 @@
           >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-              <a href="https://aiaaii.com/">Home</a>
               <a href="/items/">Plugins</a>
               <a href="/guides/">Guides</a>
               <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
@@ -52,25 +52,28 @@
       </div>
       <header class="page-hero">
         <div class="wrap">
-          <h1>How to install an Amp plugin</h1>
-          <p>Three Amp-documented paths: CLI add, Share URL import, and plugin directories.</p>
+          <h1>Install an Amp plugin with <code>amp plugins add</code></h1>
+          <p>Three Amp-documented paths for plugins — not how to install the Amp product itself.</p>
         </div>
       </header>
     </div>
     <main class="section">
       <div class="wrap prose guide-doc">
         <p>
-          This is the install hub for Amp plugins on this market. Start here when you need a working
-          install path, then jump to a command-word or fix page if something fails. Plugins run code
-          in your environment — only install sources you trust.
+          This page is for <strong>Amp plugins</strong> (packages you add to Amp), not for
+          downloading or installing the Amp desktop/CLI app. If search brought you here for “install
+          Amp,” install Amp from official Amp docs first, then come back. Once
+          <code>amp --version</code> works, use the paths below. Plugins run code in your
+          environment — only install sources you trust.
         </p>
 
         <div class="guide-symptom">
           <span class="label">Prerequisites</span>
-          <code>amp --version   # CLI available in your shell</code>
+          <code>amp --version   # Amp CLI already installed and on PATH</code>
           <p>
             Signed-in Amp for personal / workspace Share imports. A trusted URL, package id, Share
-            link, or local <code>.ts</code> / plugin directory.
+            link, or local <code>.ts</code> / plugin directory. Wrong intent:
+            <em>install Amp the product</em> ≠ <em>amp plugins add</em>.
           </p>
         </div>
 
@@ -213,7 +216,7 @@
           <a href="https://ampcode.com/docs/customize/plugins" rel="noopener noreferrer"
             >Amp Docs — Plugins</a
           >
-          · Independent rewrite · Updated 2026-11-08 · Not affiliated with Amp
+          · Independent rewrite · Updated 2026-11-20 · Not affiliated with Amp
         </p>
         <p><a href="/guides/">← Guides</a> · <a href="/items/">Plugins</a></p>
       </div>

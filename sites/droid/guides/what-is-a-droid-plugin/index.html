@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>What is a Droid plugin? | Droid Plugin Market</title>
-<meta name="description" content="Packaged skills, commands, droids, hooks, and MCP configs." />
-<link rel="canonical" href="https://droid.aiaaii.com/guides/what-is-a-droid-plugin/" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What is a Droid plugin? | Droid Plugin Market</title>
+    <meta
+      name="description"
+      content="What a Droid plugin is: a shareable pack (skills, commands, droids, hooks, MCP) via .factory-plugin/plugin.json, installed from a marketplace catalog — not the catalog itself."
+    />
+    <link rel="canonical" href="https://droid.aiaaii.com/guides/what-is-a-droid-plugin/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -22,19 +27,232 @@
         } catch (e) {}
       })();
     </script>
-<link rel="stylesheet" href="/styles.css" /></head>
-<body>
-<div class="page-shell"><div class="wrap-wide">        <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI</span></a>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="wrap-wide">
+        <div class="site-header">
+          <a class="brand" href="/"
+            ><span class="brand-name">Droid Plugin Market</span
+            ><span class="brand-domain">droid.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
           </div>
-        </div></div>
-<header class="page-hero"><div class="wrap"><h1>What is a Droid plugin?</h1><p>Packaged skills, commands, droids, hooks, and MCP configs.</p></div></header></div>
-<main class="section"><div class="wrap prose"><p>A Droid plugin is a shareable package — skills, commands, droids, output styles, hooks, and MCP configs — described by <code>.factory-plugin/plugin.json</code>. Plugins install from a <strong>marketplace</strong> (Git catalog with <code>marketplace.json</code>).</p><p class="source-line">Source: <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer">Factory Plugins docs</a></p><p class="source-line">Updated 2026-11-01</p><p><a href="/guides/">← Guides</a></p></div></main>
-    <footer class="site-footer"><div class="wrap-wide"><div class="brand"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span></div><div class="footer-row"><div><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></div><p>Not affiliated with Factory / Droid</p></div></div></footer>
+        </div>
+      </div>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>What is a Droid plugin?</h1>
+          <p>A shareable pack with <code>plugin.json</code> — installed from a marketplace catalog, not by pasting the catalog alone.</p>
+        </div>
+      </header>
+    </div>
+    <main class="section">
+      <div class="wrap prose guide-doc">
+        <p>
+          You land here when a listing, README, or search result says “Droid plugin” and you need a
+          precise definition before running CLI. A <strong>Droid plugin</strong> is a shareable
+          package — skills, commands, droids, output styles, hooks, and MCP configs — described by
+          <code>.factory-plugin/plugin.json</code>. You almost always install it from a
+          <strong>marketplace</strong> (a Git catalog), using
+          <span class="acronym">droid plugin install plugin@marketplace</span> after registering
+          that catalog.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">One-line definition</span>
+          <code>Shareable pack · .factory-plugin/plugin.json · install via marketplace catalog</code>
+          <p>
+            Confusing the <em>plugin pack</em> with the <em>marketplace catalog</em> is the usual
+            reason add/install fails on first try.
+          </p>
+        </div>
+
+        <h2>Plugin pack vs marketplace catalog</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Plugin pack</strong>
+            <p>
+              One installable unit. Manifest lives at
+              <code>.factory-plugin/plugin.json</code>. Contribution files (commands, skills,
+              droids, hooks, <code>mcp.json</code>, and so on) live at the <em>plugin root</em> —
+              not inside <code>.factory-plugin/</code>, which is metadata only.
+            </p>
+          </li>
+          <li>
+            <strong>Marketplace catalog</strong>
+            <p>
+              A Git repo that lists many plugins. Native manifest:
+              <code>.factory-plugin/marketplace.json</code> (required fields: marketplace
+              <code>name</code>, <code>plugins[]</code> with each plugin’s
+              <code>name</code> + <code>source</code>). You register it with
+              <span class="acronym">droid plugin marketplace add</span> — you do not “install” the
+              catalog URL as if it were a single plugin.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Scope (brief)</h2>
+        <p>
+          Installs take <code>--scope user</code> (machine-wide for your account) or
+          <code>--scope project</code> (tied to the current repo). The same plugin can look “missing”
+          if you installed under one scope and list the other — see
+          <a href="/guides/droid-plugin-scope-user-vs-project/">user vs project scope</a>.
+        </p>
+
+        <h2>Claude-compatible catalogs</h2>
+        <p>
+          Droid reads <code>.factory-plugin/marketplace.json</code> first. If that is absent, it
+          falls back to Claude Code’s <code>.claude-plugin/marketplace.json</code> so community
+          Claude marketplaces can still be added. Plugin packs still need a resolvable
+          <code>plugin.json</code> (Factory layout preferred). Details:
+          <a href="/guides/how-to-use-claude-compatible-marketplace/">Claude-compatible marketplaces</a>.
+        </p>
+
+        <h2>Shortest path to enable a plugin</h2>
+        <ol class="steps">
+          <li>
+            Register the marketplace Git source:
+            <div class="install-block">
+              <span class="label">Add</span>
+              <code>droid plugin marketplace add https://github.com/Factory-AI/factory-plugins</code>
+            </div>
+          </li>
+          <li>
+            Confirm the registered marketplace id:
+            <div class="install-block">
+              <span class="label">List</span>
+              <code>droid plugin marketplace list</code>
+            </div>
+          </li>
+          <li>
+            Install with <code>plugin@marketplace</code> and an explicit scope:
+            <div class="install-block">
+              <span class="label">Install</span>
+              <code>droid plugin install droid-control@factory-plugins --scope user</code>
+            </div>
+          </li>
+          <li>
+            Verify:
+            <div class="install-block"><span class="label">Verify</span><code>droid plugin list</code></div>
+          </li>
+        </ol>
+        <p>
+          Full walkthrough:
+          <a href="/guides/how-to-install-droid-plugin/">how to install a Droid plugin</a>. Browse
+          concrete listings on <a href="/items/">Plugins</a>.
+        </p>
+
+        <h2>Failure branches (concept mix-ups)</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>“I ran marketplace add on a single plugin folder”</strong>
+            <p>
+              Add expects a catalog with <code>marketplace.json</code>, not a lone
+              <code>plugin.json</code> tree —
+              <a href="/guides/fix-invalid-marketplace/">invalid marketplace</a>.
+            </p>
+          </li>
+          <li>
+            <strong>“I installed before adding the marketplace”</strong>
+            <p>
+              <code>Unknown marketplace</code> until the source is registered —
+              <a href="/guides/fix-unknown-marketplace/">Unknown marketplace</a>.
+            </p>
+          </li>
+          <li>
+            <strong>“Marketplace is known but the plugin id fails”</strong>
+            <p>
+              Wrong <code>plugins[].name</code>, stale pin, or Claude-only layout quirks —
+              <a href="/guides/fix-droid-plugin-not-found/">plugin not found</a>.
+            </p>
+          </li>
+          <li>
+            <strong>“Install succeeded but list looks empty”</strong>
+            <p>
+              Check the other scope —
+              <a href="/guides/fix-plugin-missing-wrong-scope/">wrong scope</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>You can define a Droid plugin in one sentence without calling it “the marketplace.”</li>
+          <li>You know enable order is <strong>marketplace add → install → list</strong>.</li>
+          <li>You know <code>--scope user|project</code> affects where the pack appears.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-install-droid-plugin/">How to install a Droid plugin</a>
+            <span>Add → install → list</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-publish-droid-marketplace/">How to publish a marketplace</a>
+            <span>Ship your own catalog</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-use-claude-compatible-marketplace/">Claude-compatible marketplaces</a>
+            <span>Factory then Claude fallback</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+            <span>Symptom → guide map</span>
+          </li>
+          <li>
+            <a href="/items/">Droid plugin directory</a>
+            <span>Concrete listings to open</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Definition locked — open a listing and run its marketplace add + install pair.</p>
+          <a href="/items/">Browse Droid plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >Factory Docs — Plugins</a
+          >
+          · Independent rewrite · Updated 2026-11-08 · Not affiliated with Factory / Droid
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-install-droid-plugin/">Install →</a>
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div class="brand">
+          <span class="brand-name">Droid Plugin Market</span
+          ><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span>
+        </div>
+        <div class="footer-row">
+          <div>
+            <a href="/items/">Plugins</a>
+            <a href="/guides/">Guides</a>
+            <a href="/submit/">Submit</a>
+            <a href="/about/">About</a>
+            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+          </div>
+          <p>Not affiliated with Factory / Droid</p>
+        </div>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
-</body></html>
+  </body>
+</html>

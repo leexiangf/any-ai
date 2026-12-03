@@ -6,8 +6,6 @@
     <title>superlite — Kimi plugin install | Kimi Plugin Market</title>
     <meta name="description" content="superlite is a Kimi plugin. A fast software factory workflow for Claude Code: one approval gate, parallel waves, routed models. Install via host plugin …" />
     <link rel="canonical" href="https://kimi.aiaaii.com/items/iha2/superlite/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -51,6 +49,7 @@
         <div class="wrap">
           <h1>superlite</h1>
           <p>A fast software factory workflow for Claude Code: one approval gate, parallel waves, routed models</p>
+
         </div>
       </header>
     </div>
@@ -68,25 +67,30 @@
           <span class="label">Fresh session</span>
           <code>/new</code>
         </div>
+        <div class="install-block">
+          <span class="label">Step 1</span>
+          <code>/plugins install https://github.com/iha2/superlite</code>
+        </div>
+        <div class="install-block">
+          <span class="label">Step 2</span>
+          <code>/new</code>
+        </div>
 
         <dl class="meta-table">
           <dt>Author</dt>
           <dd>iha2</dd>
           <dt>Category</dt>
-          <dd><a href="/categories/workflows/">workflows</a></dd>
+          <dd><a href="/categories/workflows/">Workflows</a></dd>
           <dt>Status</dt>
           <dd>listed · community</dd>
           <dt>Source</dt>
-          <dd>
-            <a href="https://github.com/iha2/superlite" rel="noopener noreferrer"
-              >github.com/iha2/superlite</a
-            >
-          </dd>
+          <dd><a href="https://github.com/iha2/superlite" rel="noopener noreferrer">github.com/iha2/superlite</a></dd>
         </dl>
 
         <h2>What is superlite?</h2>
         <p>
-          <strong>superlite is a Kimi plugin that A fast software factory workflow for Claude Code: one approval gate, parallel waves, routed models.</strong>
+          <strong>superlite is a Kimi plugin.</strong>
+          A fast software factory workflow for Claude Code: one approval gate, parallel waves, routed models
           Use this listing to copy a real install path and open the upstream source —
           not as a substitute for the repository README.
           (<a href="https://github.com/iha2/superlite" rel="noopener noreferrer">Source</a>)
@@ -113,6 +117,16 @@
             Expected: plugin changes apply in the new session.
           </li>
           <li>
+            Step 1.
+            <div class="install-block"><span class="label">Step 3</span><code>/plugins install https://github.com/iha2/superlite</code></div>
+            Expected: plugin appears under Installed (confirm trust prompts).
+          </li>
+          <li>
+            Step 2.
+            <div class="install-block"><span class="label">Step 4</span><code>/new</code></div>
+            Expected: plugin changes apply in the new session.
+          </li>
+          <li>
             Open the upstream README if the host asks for a marketplace pin, plugin id,
             or extra enable step beyond the commands above.
           </li>
@@ -127,16 +141,16 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the command block above, then confirm the plugin appears in the
-            host’s installed / marketplace UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Installed under <code>/plugins</code>).
           </li>
           <li>
-            Exercise one documented skill, theme, or tool from the README — do not assume
-            undocumented slash commands.
+            Exercise one documented theme, editor, panel, skill, or command from the README —
+            do not assume undocumented slash commands.
           </li>
           <li>
-            If nothing loads, re-check scope, marketplace pin, trust prompts, or start a
-            fresh host session as the vendor docs require.
+            If nothing loads, re-check Access type, marketplace pin, trust prompts, or
+            Kimi version requirements.
           </li>
         </ol>
 
@@ -176,11 +190,12 @@
         </div>
 
         <h2>Related plugins</h2>
-        <p>More in <a href="/categories/workflows/">workflows</a>:</p>
+        <p>More in <a href="/categories/workflows/">Workflows</a>:</p>
         <ul>
-          <li><a href="/items/GanyuanRan/Aegis/">aegis</a> — Architecture-aware method pack — planning, debugging, review, verification, and delivery.</li>
-          <li><a href="/items/ChatCut-Inc/agent-plugin/">chatcut-kimi-work</a> — ChatCut video editor for Kimi Work — captions, silence removal, motion graphics.</li>
-          <li><a href="/items/yikart/AiToEarn/">aitoearn-growth</a> — AI content growth plugin — publish and grow across social platforms with AiToEarn.</li>
+          <li><a href="/items/first-fluke/oh-my-agent/">oma</a> — Agent skills and specialist teams for Claude Code, Codex, Cursor and other coding agents. </li>
+          <li><a href="/items/zenstory-ai/novel-to-game/">novel-to-game</a> — 把小说改编成可玩游戏的 AI skill 合集：从文字冒险、策略经营到互动影游，一站式生成策划案、可运行代码与实机验收，适配 Claude Code / Codex 等 ｜ Age</li>
+          <li><a href="/items/moira-mcp/moira/">moira</a> — Agent Workflow Engine for AI agents over MCP — per-step directives, completion conditions,</li>
+          <li><a href="/items/michael-denyer/pstack-claude/">pstack</a> — Antigravity, Claude Code, Codex, Copilot, Gemini, Muse, OpenCode, Pi, and Prime Agent vers</li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -189,13 +204,13 @@
           <li><a href="/guides/how-to-reload-after-plugin-install/">Reload after install</a></li>
         </ul>
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-07 · Not affiliated with Moonshot AI / Kimi ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Moonshot AI / Kimi ·
           <a href="https://github.com/iha2/superlite" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>
           <a href="/items/">← All plugins</a>
           ·
-          <a href="/categories/workflows/">workflows</a>
+          <a href="/categories/workflows/">Workflows</a>
         </p>
       </div>
     </main>

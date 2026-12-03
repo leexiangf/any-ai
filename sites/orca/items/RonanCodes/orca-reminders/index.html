@@ -4,10 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Reminders · installable — Orca plugin install | Orca Plugin Market</title>
-    <meta name="description" content="Reminders is an Orca plugin. Remind me later: set reminders tied to a workspace or tab, get a desktop notification when they are due, and snooze, move o…" />
+    <meta name="description" content="Reminders is an Orca plugin. Remind me later about this workspace or tab: a desktop notification when it is due, a count in the status bar, and snooze, …" />
     <link rel="canonical" href="https://orca.aiaaii.com/items/RonanCodes/orca-reminders/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -50,13 +48,13 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Reminders · installable</h1>
-          <p>Remind me later: set reminders tied to a workspace or tab, get a desktop notification when they are due, and snooze, move or tick them off from a sidebar panel.</p>
+          <p>Remind me later about this workspace or tab: a desktop notification when it is due, a count in the status bar, and snooze, move, open or tick off from a sidebar panel or the palette.</p>
         <p class="plugin-badges" aria-label="Plugin badges">
           <span class="plugin-badge plugin-badge-verified" title="Checks: GitHub repo exists (not archived) and a parseable orca-plugin.json is reachable. Does not guarantee in-app listing, runtime behavior, or security review.">Installable</span>
           <span class="plugin-badge">Community</span>
           <span class="plugin-badge">Runs plugin code</span>
           <span class="plugin-badge">Commands &amp; panels</span>
-          <span class="plugin-badge">v0.1.0</span>
+          <span class="plugin-badge">v0.2.0</span>
         </p>
         </div>
       </header>
@@ -64,7 +62,7 @@
     <main class="section">
       <div class="wrap prose">
         <p>
-          <strong>Reminders</strong> — Remind me later: set reminders tied to a workspace or tab, get a desktop notification when they are due, and snooze, move or tick them off from a sidebar panel.
+          <strong>Reminders</strong> — Remind me later about this workspace or tab: a desktop notification when it is due, a count in the status bar, and snooze, move, open or tick off from a sidebar panel or the palette.
         </p>
 
         <aside class="verify-note" data-verify="installable">
@@ -72,16 +70,8 @@
         </aside>
 
         <div class="install-block">
-          <span class="label">In Orca (catalog search)</span>
-          <code>Settings → Plugins → search “Reminders” → Install</code>
-        </div>
-        <div class="install-block">
           <span class="label">Plugin id</span>
           <code>RonanCodes.reminders</code>
-        </div>
-        <div class="install-block">
-          <span class="label">Official catalog page</span>
-          <code>https://www.onorca.dev/plugins/RonanCodes/RonanCodes/reminders</code>
         </div>
         <div class="install-block">
           <span class="label">Marketplace source</span>
@@ -96,17 +86,15 @@
           <dt>Plugin id</dt>
           <dd><code>RonanCodes.reminders</code></dd>
           <dt>Version</dt>
-          <dd>0.1.0</dd>
+          <dd>0.2.0</dd>
           <dt>Requires</dt>
-          <dd>Orca &gt;=1.4.246</dd>
+          <dd>Orca &gt;=1.4.248</dd>
           <dt>Access</dt>
           <dd>Runs plugin code</dd>
           <dt>License</dt>
           <dd>MIT</dd>
           <dt>Catalog</dt>
           <dd>Community</dd>
-          <dt>Official page</dt>
-          <dd><a href="https://www.onorca.dev/plugins/RonanCodes/RonanCodes/reminders" rel="noopener noreferrer">onorca.dev listing</a></dd>
           
           <dt>Installable</dt>
           <dd>verified (repo + orca-plugin.json; not runtime/security)</dd>
@@ -116,18 +104,43 @@
           <dd><a href="https://github.com/RonanCodes/orca-reminders" rel="noopener noreferrer">github.com/RonanCodes/orca-reminders</a></dd>
         </dl>
 
+        <h2>Screenshots</h2>
+        <div class="plugin-gallery">
+          <figure class="plugin-shot plugin-shot-cover">
+            <img src="https://raw.githubusercontent.com/RonanCodes/orca-reminders/main/images/cover.png" alt="The Reminders panel beside a workspace in Orca: a due reminder with Done, Snooze and Open buttons, the add form, and the pending list." loading="lazy" decoding="async" />
+            <figcaption>Cover</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/RonanCodes/orca-reminders/main/images/panel-light.png" alt="The Reminders panel in a light Orca theme, with a due reminder, the add form and three pending reminders." loading="lazy" decoding="async" />
+            <figcaption>Due, pending and done, in one panel</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/RonanCodes/orca-reminders/main/images/panel-dark.png" alt="The Reminders panel in a dark Orca theme, with a due reminder, the add form and three pending reminders." loading="lazy" decoding="async" />
+            <figcaption>Due, pending and done, in one panel</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/RonanCodes/orca-reminders/main/images/time-light.png" alt="The add form set to At a time, with examples of times you can type, in a light Orca theme." loading="lazy" decoding="async" />
+            <figcaption>Any time you can type: 16:00, 45m, friday, next week</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/RonanCodes/orca-reminders/main/images/time-dark.png" alt="The add form set to At a time, with examples of times you can type, in a dark Orca theme." loading="lazy" decoding="async" />
+            <figcaption>Any time you can type: 16:00, 45m, friday, next week</figcaption>
+          </figure>
+        </div>
         <h2>Access</h2>
         <p><strong>Runs plugin code</strong> — May add panels, commands, or other runtime behavior. Review the GitHub source before enabling.</p>
         <h2>What it adds</h2>
         <ul>
           <li><strong>Panels</strong> — Reminders</li>
-          <li><strong>Commands</strong> — Reminders: Remind me in 15 minutes about this workspace, Reminders: Remind me in 1 hour about this workspace, Reminders: Remind me tomorrow at 09:00 about this workspace, Reminders: Show pending reminders</li>
-          <li><strong>Events</strong> — 2 item(s)</li>
+          <li><strong>Commands</strong> — Reminders: Remind me in 15 minutes about this workspace, Reminders: Remind me in 1 hour about this workspace, Reminders: Remind me tomorrow morning about this workspace, Reminders: Show pending reminders, Reminders: Snooze due reminders 15 minutes, Reminders: Mark due reminders done</li>
+          <li><strong>Status Bar Items</strong> — count</li>
+          <li><strong>Settings</strong> — Morning time, Show the count in the status bar</li>
+          <li><strong>Events</strong> — 3 item(s)</li>
         </ul>
         <h2>What is Reminders?</h2>
         <p>
           <strong>Reminders is an Orca plugin.</strong>
-          Remind me later: set reminders tied to a workspace or tab, get a desktop notification when they are due, and snooze, move or tick them off from a sidebar panel.
+          Remind me later about this workspace or tab: a desktop notification when it is due, a count in the status bar, and snooze, move, open or tick off from a sidebar panel or the palette.
           Use this listing to copy a real install path and open the upstream source —
           not as a substitute for the repository README.
           (<a href="https://github.com/RonanCodes/orca-reminders" rel="noopener noreferrer">Source</a>)
@@ -138,31 +151,22 @@
           <li><strong>Purpose</strong> — Remind me later for Orca: reminders tied to a workspace or tab, with notifications, snooze and move</li>
           <li><strong>Access</strong> — Runs plugin code. May add panels, commands, or other runtime behavior. Review the GitHub source before enabling.</li>
           <li><strong>Panels</strong> — Reminders</li>
-          <li><strong>Commands</strong> — Reminders: Remind me in 15 minutes about this workspace, Reminders: Remind me in 1 hour about this workspace, Reminders: Remind me tomorrow at 09:00 about this workspace, Reminders: Show pending reminders</li>
-          <li><strong>Events</strong> — 2 item(s)</li>
+          <li><strong>Commands</strong> — Reminders: Remind me in 15 minutes about this workspace, Reminders: Remind me in 1 hour about this workspace, Reminders: Remind me tomorrow morning about this workspace, Reminders: Show pending reminders, Reminders: Snooze due reminders 15 minutes, Reminders: Mark due reminders done</li>
+          <li><strong>Status Bar Items</strong> — count</li>
+          <li><strong>Settings</strong> — Morning time, Show the count in the status bar</li>
           <li><strong>Plugin id</strong> — <code>RonanCodes.reminders</code></li>
         </ul>
 
         <h2>How to install and enable Reminders</h2>
         <ol>
           <li>
-            In Orca (catalog search).
-            <div class="install-block"><span class="label">Step 1</span><code>Settings → Plugins → search “Reminders” → Install</code></div>
-            Expected: the plugin appears under Installed after one-click install.
-          </li>
-          <li>
             Plugin id.
-            <div class="install-block"><span class="label">Step 2</span><code>RonanCodes.reminders</code></div>
+            <div class="install-block"><span class="label">Step 1</span><code>RonanCodes.reminders</code></div>
             Expected: use this id when the host or docs ask for publisher.plugin-id.
           </li>
           <li>
-            Official catalog page.
-            <div class="install-block"><span class="label">Step 3</span><code>https://www.onorca.dev/plugins/RonanCodes/RonanCodes/reminders</code></div>
-            Expected: command succeeds without inventing alternate flags.
-          </li>
-          <li>
             Marketplace source.
-            <div class="install-block"><span class="label">Step 4</span><code>Settings → Plugins → Marketplace sources → add https://github.com/RonanCodes/orca-reminders</code></div>
+            <div class="install-block"><span class="label">Step 2</span><code>Settings → Plugins → Marketplace sources → add https://github.com/RonanCodes/orca-reminders</code></div>
             Expected: source is added; pin a tag/commit if Orca asks for an explicit ref.
           </li>
           <li>
@@ -180,11 +184,11 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the path above, then confirm the plugin appears in Orca’s
-            Plugins / installed UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Orca Installed / All).
           </li>
           <li>
-            Exercise one documented theme, editor, panel, or command from the README —
+            Exercise one documented theme, editor, panel, skill, or command from the README —
             do not assume undocumented slash commands.
           </li>
           <li>
@@ -232,9 +236,9 @@
         <p>More in <a href="/categories/commands-panels/">Commands &amp; panels</a>:</p>
         <ul>
           <li><a href="/items/LociStar/orca-env-switcher/">Env Switcher</a> — Keep named .env / .env.local profiles (local, dev, prod) and switch a workspace between th</li>
-          <li><a href="/items/stablyai/orca-workflow-skills/">Orca Workflow Skills</a> — Practical skills for planning, reviewing, and handing off repository work.</li>
-          <li><a href="/items/austinChappell/orca-clickup-plugin/">ClickUp</a> — Find your ClickUp tasks in a sidebar panel and start an Orca worktree, and optionally an a</li>
           <li><a href="/items/Meapri/orca-cocoindex-plugin/">CocoIndex Code</a> — Index, inspect, and semantically search the focused codebase with CocoIndex Code from an O</li>
+          <li><a href="/items/BautistaPessagno/orca-spotify/">Now Playing</a> — Spotify or Apple Music in Orca's sidebar: Home, your library, search, queue and devices fo</li>
+          <li><a href="/items/stablyai/orca-workflow-skills/">Orca Workflow Skills · installable</a> — Practical skills for planning, reviewing, and handing off repository work.</li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -243,7 +247,7 @@
           <li><a href="/guides/fix-add-an-explicit-ref/">Fix: add an explicit #ref</a></li>
         </ul>
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-08 · Not affiliated with Orca / Stably ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
           <a href="https://github.com/RonanCodes/orca-reminders" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>

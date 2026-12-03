@@ -4,11 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fix: Orca marketplace source error | Orca Plugin Market</title>
-    <meta name="description" content="Fix Orca marketplace source errors: use a Git index URL, pin when required, and verify orca-marketplace.json shape." />
+    <meta
+      name="description"
+      content="Fix Orca marketplace source errors: Git URL, pin, orca-marketplace.json shape, credentials, and reserved ids."
+    />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/fix-marketplace-source-error/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/fix-marketplace-source-error/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +34,18 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Orca Plugin Market</span>
-            <span class="brand-domain">orca.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/fix-marketplace-source-error/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,39 +55,168 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Marketplace source error</h1>
-          <p>Source row shows an error after you paste a Git URL.</p>
+          <p>The Configured sources row shows an error after you paste a Git URL.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<ol class="steps">
-<li>Use a Git repository URL that contains a marketplace index (not a random single-file gist).</li>
-<li>Re-add under Settings → Plugins → Marketplace sources:<div class="install-block"><span class="label">Example</span><code>https://github.com/smwbev/orca-plugins.git</code></div></li>
-<li>If the host asks for a pin, use a tag or commit — see <a href="/guides/how-to-add-marketplace-source/">add marketplace source</a>.</li>
-<li>Open the index JSON and confirm entries point at valid plugin packs.</li>
-<li>Reserved publisher/id failures → <a href="/guides/fix-reserved-plugin-id/">reserved plugin id</a>.</li>
-</ol>
-        <p class="source-line">Independent rewrite · Updated 2026-11-07 · Not affiliated with Orca / Stably</p>
-        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a></p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this when Marketplace sources rejects or red-flags a Git URL — not when Install
+          plugin asks for a #ref (that is
+          <a href="/guides/fix-add-an-explicit-ref/">Add an explicit #ref</a>). Source-row failures
+          happen before packs appear in All; fix the index first, then browse or install.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Where it shows</span>
+          <code>Settings → Plugins → Marketplace sources → source row error</code>
+          <code>fetch failed · invalid index · pin required · source refused</code>
+          <p>
+            Fetch failed, invalid index, pin required, or the whole source blocked after reserved-id
+            rules fire. A red badge on the source row is this page — not “plugin not showing.”
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            Confirm Plugins is on —
+            <a href="/guides/how-to-enable-orca-plugins/">enable Orca plugins</a>.
+          </li>
+          <li>
+            Re-add under Marketplace sources with a real Git index URL (prefer a known listing such as
+            <a href="/items/smwbev/orca-plugins/">smwbev/orca-plugins</a>):
+            <div class="install-block">
+              <span class="label">Example</span>
+              <code>https://github.com/smwbev/orca-plugins.git</code>
+            </div>
+            Leave Git ref at <code>main</code> unless the author documents another branch.
+          </li>
+          <li>
+            Wait for Orca to pin a snapshot commit; refresh the source icon if the row stays pending.
+            Happy-path notes:
+            <a href="/guides/how-to-add-marketplace-source/">add marketplace source</a>.
+          </li>
+          <li>
+            Open the index in a browser and confirm
+            <code>orca-marketplace.json</code> (or the catalog your build expects) exists at the
+            repo root — not only in a docs folder.
+          </li>
+          <li>
+            If the error names reserved publishers or ids, stop and open
+            <a href="/guides/fix-reserved-plugin-id/">reserved plugin id</a> — the whole source can
+            be refused, not just one pack.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Not a marketplace index</strong>
+            <p>
+              Single-plugin repos, READMEs, or random trees without a marketplace/catalog JSON will
+              fail. Use Install plugin with <code>#ref</code> for single plugins, or pick an index
+              from <a href="/items/">the directory</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Auth / private Git</strong>
+            <p>
+              Orca reuses system Git credentials. Sign in to GitHub in your OS / credential helper,
+              or use a public fork of the index. A 404-looking fetch on a private repo is usually
+              auth — not a missing <code>orca-marketplace.json</code>.
+            </p>
+          </li>
+          <li>
+            <strong>Pin / ref mismatch</strong>
+            <p>
+              Some hosts want an explicit tag. Follow the author’s docs, or see
+              <a href="/guides/how-to-add-marketplace-source/">add marketplace source</a>. Do not
+              confuse this with Install plugin’s
+              <a href="/guides/fix-add-an-explicit-ref/">#ref</a> requirement.
+            </p>
+          </li>
+          <li>
+            <strong>Stale / deleted remote</strong>
+            <p>
+              Author renamed or deleted the index repo. Remove the red source row, confirm the
+              GitHub URL still resolves, then re-add from a current listing on
+              <a href="/items/">the directory</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Index JSON invalid or id mismatch</strong>
+            <p>
+              Each listing <code>id</code> must match the plugin’s
+              <code>orca-plugin.json</code> publisher.id. Broken entries can poison installs even
+              when the source appears.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong dialog entirely</strong>
+            <p>
+              Pasting the index into Install plugin produces #ref errors — different guide:
+              <a href="/guides/fix-add-an-explicit-ref/">explicit #ref</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Source healthy, packs still missing</strong>
+            <p>
+              Leave this page —
+              <a href="/guides/fix-orca-plugin-not-showing/">plugin not showing</a> or
+              <a href="/guides/fix-orca-categories-hidden/">hidden categories</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Source appears under Configured sources with no error badge.</li>
+          <li>Orca shows a pinned commit / snapshot for the index.</li>
+          <li>All lists packs from that source (subject to category filters).</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">How to add a marketplace source</a>
+            <span>Happy-path source setup</span>
+          </li>
+          <li>
+            <a href="/guides/fix-add-an-explicit-ref/">Add an explicit #ref</a>
+            <span>Index pasted into Install plugin</span>
+          </li>
+          <li>
+            <a href="/guides/fix-reserved-plugin-id/">Reserved plugin id</a>
+            <span>stablyai / orca- blocked on community indexes</span>
+          </li>
+          <li>
+            <a href="/items/smwbev/orca-plugins/">smwbev/orca-plugins</a>
+            <span>Known community index listing</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Use a known index from the directory when bisecting — then retry your custom source.</p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-11 · Not affiliated with Orca / Stably
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+        </p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
-        <div class="brand">
-          <span class="brand-name">Orca Plugin Market</span>
-          <span class="brand-domain">orca.aiaaii.com · Any AI (AI-AAII)</span>
-        </div>
-        <div class="footer-row">
-          <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
-          </div>
-          <p>Not affiliated with Orca / Stably</p>
-        </div>
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
       </div>
     </footer>
     <script src="/theme.js" defer></script>

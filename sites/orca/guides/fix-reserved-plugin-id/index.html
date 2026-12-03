@@ -6,12 +6,13 @@
     <title>Reserved plugin id (stablyai / orca-) — Orca fix | Orca Plugin Market</title>
     <meta
       name="description"
-      content="Fix Orca reserved identity errors: community plugins cannot use stablyai publisher or orca- reserved ids. Rename publisher/id and republish."
+      content="Fix Orca reserved identity errors: community plugins cannot use stablyai publisher or orca- reserved ids. Rename publisher/id, refresh the marketplace source."
     />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/fix-reserved-plugin-id/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/fix-reserved-plugin-id/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -33,13 +34,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Orca Plugin Market</span><span class="brand-domain">orca.aiaaii.com</span></a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-              <a href="https://aiaaii.com/">Home</a>
               <a href="/items/">Plugins</a>
               <a href="/guides/">Guides</a>
               <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/fix-reserved-plugin-id/">中文</a>
             </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
@@ -55,56 +60,146 @@
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap prose guide-doc">
         <p>
-          Community marketplaces and plugins must not impersonate the host vendor.
-          If the UI or install log mentions a reserved
-          <span class="acronym">stablyai</span> publisher or an
-          <span class="acronym">orca-</span> id, rename the identity in the
-          manifest — do not try to “override” official packs.
+          This is an Orca-specific integrity rule — not an Amp PATH or CLI issue. Community
+          marketplaces and plugins must not impersonate Stably / Orca official identities. One bad
+          entry can refuse <strong>the whole index</strong>, not just that pack.
         </p>
+
+        <div class="guide-symptom">
+          <span class="label">Triggers</span>
+          <code>publisher: "stablyai" · id starting with "orca-" on a non-official source</code>
+          <code>source refresh · whole index refused · install blocked</code>
+          <p>
+            Install fails or every pack from the marketplace source becomes uninstallable after
+            refresh. One reserved entry can poison the whole community index — not only that card.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
         <ol class="steps">
           <li>
-            Open the failing pack’s <code>orca-plugin.json</code> (and any
-            <code>orca-marketplace.json</code> entry that points at it).
+            Open the failing pack’s <code>orca-plugin.json</code> and any
+            <code>orca-marketplace.json</code> entry that points at it. Note every
+            <code>publisher</code> / <code>id</code> pair the index ships.
           </li>
           <li>
-            Change <code>publisher</code> to your GitHub owner (or org), not
-            <code>stablyai</code>.
+            Set <code>publisher</code> to your GitHub owner or org — never
+            <code>stablyai</code> unless you are the official catalog.
           </li>
           <li>
-            Change <code>id</code> so it does not start with reserved
-            <code>orca-</code> prefixes used by the product. Prefer
-            <code>yourname.plugin-slug</code> style ids that match the listing.
+            Change <code>id</code> so it does not start with reserved <code>orca-</code> product
+            prefixes. Prefer <code>yourname.plugin-slug</code> and keep marketplace
+            <code>id</code> equal to that identity.
           </li>
           <li>
-            Commit, push, then <strong>refresh</strong> the marketplace source in
-            Orca (or bump the pin) so the new manifest is fetched.
+            Commit, tag if you pin by tag, push, then <strong>refresh</strong> the marketplace
+            source in Orca (or remove and re-add the source) so the new manifest is fetched —
+            <a href="/guides/how-to-update-orca-plugins/">update plugins</a>.
           </li>
           <li>
-            Retry install from <strong>All</strong>. If the old id was already
-            cached, remove the broken source and re-add it.
+            Retry install from All. Directory authors: also fix listings before
+            <a href="/submit/">Submit</a> — this market rejects impersonation too. If the source
+            row itself is red, also check
+            <a href="/guides/fix-marketplace-source-error/">source error</a>.
           </li>
         </ol>
+
         <h2>Why this exists</h2>
         <p>
-          Reserved identities keep official Stably / Orca packs distinguishable
-          from community indexes. Our directory also rejects impersonation on
-          <a href="/submit/">Submit</a>.
+          Official packs ship under Stably’s marketplace / catalog. Reserved publishers and
+          <code>orca-</code> ids keep those distinguishable from community indexes. Copying an
+          official id into your JSON will not “override” the product — it will get blocked. Treat
+          reserved identity the same way product namespaces work elsewhere: community publishers
+          use their own GitHub owner / org name.
         </p>
-        <h2>Related</h2>
-        <p>
-          <a href="/guides/how-to-publish-orca-marketplace/">Publish a marketplace</a>
-          · <a href="/guides/fix-add-an-explicit-ref/">Add an explicit #ref</a>
-          · <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Only renamed the plugin, not the marketplace entry</strong>
+            <p>
+              Marketplace <code>id</code> must still match the manifest. Mismatch fails install
+              after you thought you fixed reserved names.
+            </p>
+          </li>
+          <li>
+            <strong>Stale source pin</strong>
+            <p>
+              Orca may still hold the old snapshot. Refresh the source icon or re-add the Git URL —
+              see <a href="/guides/how-to-update-orca-plugins/">update plugins</a>.
+            </p>
+          </li>
+          <li>
+            <strong>You are not the index author</strong>
+            <p>
+              Switch to another community source (for example
+              <a href="/items/smwbev/orca-plugins/">smwbev/orca-plugins</a>) or install a single
+              plugin with an explicit <code>#ref</code> from a clean repo.
+            </p>
+          </li>
+          <li>
+            <strong>Confused with #ref errors</strong>
+            <p>
+              Pasting an index into Install plugin is a different failure —
+              <a href="/guides/fix-add-an-explicit-ref/">explicit #ref</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Source row red for other reasons</strong>
+            <p>
+              Bad Git URL / missing JSON without reserved ids →
+              <a href="/guides/fix-marketplace-source-error/">marketplace source error</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>No <code>stablyai</code> / reserved <code>orca-</code> identities on community packs.</li>
+          <li>Marketplace id matches <code>orca-plugin.json</code>.</li>
+          <li>After source refresh, install from All succeeds for a renamed pack.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-publish-orca-marketplace/">Publish a marketplace</a>
+            <span>Index shape without reserved ids</span>
+          </li>
+          <li>
+            <a href="/guides/fix-marketplace-source-error/">Marketplace source error</a>
+            <span>When the source row itself fails</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+            <span>Full error map</span>
+          </li>
+          <li>
+            <a href="/submit/">Submit</a>
+            <span>Directory listing rules</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Ship under your own publisher id, then list the pack here once install works in-app.</p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-11 · Not affiliated with Orca / Stably ·
+          <a href="/zh/guides/fix-reserved-plugin-id/">中文</a>
         </p>
-        <p class="source-line">Independent rewrite · Updated 2026-11-02 · Not affiliated with Orca / Stably</p>
         <p><a href="/guides/">← Guides</a> · <a href="/items/">Browse plugins</a></p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
-        <p>orca.aiaaii.com · Not affiliated with Orca / Stably · <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></p>
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
       </div>
     </footer>
     <script src="/theme.js" defer></script>

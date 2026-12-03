@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fix: /plugins install GitHub URL failed | Kimi Plugin Market</title>
-    <meta name="description" content="Fix failed Kimi /plugins install from GitHub: use HTTPS, pin a ref with /tree/<ref>, and confirm the Kimi manifest path." />
+    <meta
+      name="description"
+      content="Fix failed Kimi /plugins install from GitHub: use HTTPS, pin a ref with /tree/&lt;ref&gt;, confirm kimi.plugin.json, then /reload."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/fix-plugins-install-github-failed/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -55,32 +58,166 @@
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<p>Use a real HTTPS repository URL — not a clone path and not an SSH remote.</p>
-<ol class="steps">
-<li>Retry with HTTPS:<div class="install-block"><span class="label">Install</span><code>/plugins install https://github.com/OWNER/REPO</code></div></li>
-<li>If <code>main</code> is broken, pin a tag or commit:<div class="install-block"><span class="label">Pinned ref</span><code>/plugins install https://github.com/OWNER/REPO/tree/v1.0.0</code></div></li>
-<li>Confirm the tree contains a Kimi plugin manifest at the documented path.</li>
-<li>Private repos need credentials the CLI can use; prefer a public release for install tests.</li>
-<li>After a successful install, apply with <a href="/guides/how-to-reload-after-plugin-install/">/reload or /new</a>.</li>
-</ol>
-        <p class="source-line">Independent rewrite · Updated 2026-11-07 · Not affiliated with Moonshot AI / Kimi</p>
-        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a></p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this when
+          <code>/plugins install https://github.com/…</code> fails, hangs, or reports that the tree
+          is not a plugin — <em>before</em> the pack appears under Installed. If install already
+          succeeded and only skills are missing, leave this page and follow
+          <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing after install</a>.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Typical messages</span>
+          <code>/plugins install https://github.com/OWNER/REPO</code>
+          <code>error · failed to fetch · not a plugin · authentication required</code>
+          <p>
+            Exact wording varies by Kimi Code build. Treat any failed fetch, auth denial, or “not a
+            plugin” after clone as this guide — not as a reload problem.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            Retry with a real <strong>HTTPS</strong> repository URL — not SSH
+            (<code>git@github.com:…</code>, not a local path, not a gist raw blob alone:
+            <div class="install-block">
+              <span class="label">Install</span>
+              <code>/plugins install https://github.com/obra/superpowers</code>
+            </div>
+            Prefer the install string from a
+            <a href="/items/">directory listing</a> so the URL is known-good.
+          </li>
+          <li>
+            If <code>main</code> is broken or moving, pin a tag or commit with
+            <code>/tree/&lt;ref&gt;</code>:
+            <div class="install-block">
+              <span class="label">Pinned ref</span>
+              <code>/plugins install https://github.com/OWNER/REPO/tree/v1.0.0</code>
+            </div>
+          </li>
+          <li>
+            Open the same URL in a logged-out browser. Confirm the tree is public and contains a
+            Kimi plugin manifest: <code>kimi.plugin.json</code> or
+            <code>.kimi-plugin/plugin.json</code> —
+            <a href="/guides/what-is-a-kimi-plugin/">manifest paths</a>.
+          </li>
+          <li>
+            Private repos need credentials the CLI process can use. Prefer a public release for
+            first-time install tests; do not paste a personal access token into a shared chat.
+          </li>
+          <li>
+            After install completes without error, enable if needed and apply with
+            <a href="/guides/how-to-reload-after-plugin-install/">/reload or /new</a>, then confirm
+            with <code>/plugins list</code>.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>SSH or short clone URL</strong>
+            <p>
+              Kimi’s Git install path expects HTTPS GitHub URLs. Convert
+              <code>git@github.com:OWNER/REPO.git</code> to
+              <code>https://github.com/OWNER/REPO</code> and retry.
+            </p>
+          </li>
+          <li>
+            <strong>HEAD broken, pin works</strong>
+            <p>
+              Default branch may lack a manifest or point at a WIP tree. Directory listings that
+              document a tag or commit are safer — always prefer a release tag when the install
+              block includes one.
+            </p>
+          </li>
+          <li>
+            <strong>Fetched but not a Kimi plugin</strong>
+            <p>
+              Clone succeeds, then Kimi rejects the tree. Claude-only or Amp-only packs without a
+              Kimi manifest will not register. Confirm the manifest path before filing host bugs.
+            </p>
+          </li>
+          <li>
+            <strong>Auth / private</strong>
+            <p>
+              Fix Git credentials in the same environment the CLI uses, or switch to a public fork /
+              release. Corporate SSO clones that work in your IDE may still fail inside the TUI
+              process.
+            </p>
+          </li>
+          <li>
+            <strong>Network / proxy / TLS</strong>
+            <p>
+              If every GitHub install fails but Official/Curated tabs still load (or the reverse),
+              separate catalog fetch from Git clone —
+              <a href="/guides/fix-kimi-marketplace-empty/">empty marketplace</a> covers catalog
+              blanks; this page covers GitHub URL installs.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li><code>/plugins install …</code> completes without an error.</li>
+          <li>Pack appears under Installed in <code>/plugins</code>.</li>
+          <li>
+            After enable + <code>/reload</code> or <code>/new</code>, skills bind — or you know
+            enable is still required and continue on the
+            <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a> page.
+          </li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-install-kimi-plugin/">How to install</a>
+            <span>Official / Curated / GitHub</span>
+          </li>
+          <li>
+            <a href="/guides/fix-kimi-skills-missing-after-install/">Skills missing after install</a>
+            <span>Install OK, session empty</span>
+          </li>
+          <li>
+            <a href="/guides/fix-kimi-marketplace-empty/">Empty Official / Curated</a>
+            <span>Catalog tabs blank</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+            <span>Full map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Copy the install URL from a directory listing that already documents HTTPS + pin.</p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins" rel="noopener noreferrer"
+            >Kimi plugins docs</a
+          >
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Moonshot AI / Kimi
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+        </p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

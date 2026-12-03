@@ -3,12 +3,78 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kimi plugin guides | Kimi Plugin Market</title>
-    <meta name="description" content="How to install, add marketplaces, reload, and troubleshoot Kimi plugins." />
+    <title>How to install &amp; fix Kimi plugins | Kimi Plugin Market</title>
+    <meta
+      name="description"
+      content="Kimi plugin guides: skills missing, /plugins install GitHub failed, empty Official/Curated, reload, enable, marketplace JSON — then install."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Kimi plugin install guides",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Skills missing after install",
+            "url": "https://kimi.aiaaii.com/guides/fix-kimi-skills-missing-after-install/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "/plugins install GitHub failed",
+            "url": "https://kimi.aiaaii.com/guides/fix-plugins-install-github-failed/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Empty Official / Curated",
+            "url": "https://kimi.aiaaii.com/guides/fix-kimi-marketplace-empty/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "How to install a Kimi plugin",
+            "url": "https://kimi.aiaaii.com/guides/how-to-install-kimi-plugin/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Reload after install",
+            "url": "https://kimi.aiaaii.com/guides/how-to-reload-after-plugin-install/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Enable or disable a Kimi plugin",
+            "url": "https://kimi.aiaaii.com/guides/how-to-enable-disable-kimi-plugin/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "Add a custom marketplace",
+            "url": "https://kimi.aiaaii.com/guides/how-to-add-kimi-marketplace/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Troubleshoot Kimi plugins",
+            "url": "https://kimi.aiaaii.com/guides/how-to-troubleshoot-kimi-plugins/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "What is a Kimi plugin",
+            "url": "https://kimi.aiaaii.com/guides/what-is-a-kimi-plugin/"
+          }
+        ]
+      }
+    </script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +96,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/" aria-current="page">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -49,84 +115,84 @@
       </div>
       <header class="page-hero">
         <div class="wrap">
-          <h1>Guides</h1>
-          <p>Real /plugins commands for Kimi Code.</p>
+          <h1>Kimi plugin guides</h1>
+          <p>Errors and /plugins commands first — then reload, marketplace, and concepts.</p>
         </div>
       </header>
     </div>
     <main class="section">
       <div class="wrap">
-<div class="item-list">
-            <a class="item" href="/guides/what-is-a-kimi-plugin/">
-              <div class="item-body">
-                <h2 class="item-name">What is a Kimi plugin?</h2>
-                <p class="item-one">Skills, agents, MCP, and hooks in one installable package.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/how-to-install-kimi-plugin/">
-              <div class="item-body">
-                <h2 class="item-name">How to install a Kimi plugin</h2>
-                <p class="item-one">Install from Official, Curated, or a GitHub URL.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/how-to-add-kimi-marketplace/">
-              <div class="item-body">
-                <h2 class="item-name">How to add a custom Kimi marketplace</h2>
-                <p class="item-one">Point /plugins marketplace at a JSON catalog URL.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/how-to-reload-after-plugin-install/">
-              <div class="item-body">
-                <h2 class="item-name">Reload after install, enable, or remove</h2>
-                <p class="item-one">Plugin changes apply after /reload or a new session.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/fix-kimi-skills-missing-after-install/">
-              <div class="item-body">
-                <h2 class="item-name">Fix: skills missing after install</h2>
-                <p class="item-one">/reload, enable, then /new so skills bind.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/fix-plugins-install-github-failed/">
-              <div class="item-body">
-                <h2 class="item-name">Fix: /plugins install GitHub failed</h2>
-                <p class="item-one">HTTPS URL, pin /tree/ref, check Kimi manifest.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/fix-kimi-marketplace-empty/">
-              <div class="item-body">
-                <h2 class="item-name">Fix: empty Official / Curated</h2>
-                <p class="item-one">Network, marketplace config, custom JSON.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/how-to-enable-disable-kimi-plugin/">
-              <div class="item-body">
-                <h2 class="item-name">Enable or disable a Kimi plugin</h2>
-                <p class="item-one">Toggle Installed, then /reload or /new.</p>
-              </div>
-            </a>
-            <a class="item" href="/guides/how-to-troubleshoot-kimi-plugins/">
-              <div class="item-body">
-                <h2 class="item-name">Troubleshoot Kimi plugin installs</h2>
-                <p class="item-one">Missing skills, failed Git installs, and marketplace blanks.</p>
-              </div>
-            </a>
+        <section class="guide-list-group" aria-labelledby="g-fix">
+          <h2 id="g-fix">Errors &amp; install</h2>
+          <p>Long-tail fixes and the install path for Kimi Code.</p>
+          <div class="guide-list">
+            <a href="/guides/fix-kimi-skills-missing-after-install/"
+              >Skills missing after install<span>Enable → /reload → /new</span></a
+            >
+            <a href="/guides/fix-plugins-install-github-failed/"
+              >/plugins install GitHub failed<span>HTTPS · /tree/ref · Kimi manifest</span></a
+            >
+            <a href="/guides/fix-kimi-marketplace-empty/"
+              >Empty Official / Curated<span>Network · catalog JSON · env</span></a
+            >
+            <a href="/guides/how-to-install-kimi-plugin/"
+              >How to install a Kimi plugin<span>Official · Curated · GitHub URL</span></a
+            >
           </div>
+        </section>
+
+        <section class="guide-list-group" aria-labelledby="g-ops">
+          <h2 id="g-ops">Reload · enable · marketplace</h2>
+          <p>Session apply and catalog setup.</p>
+          <div class="guide-list">
+            <a href="/guides/how-to-reload-after-plugin-install/"
+              >Reload after install<span>/reload vs /new</span></a
+            >
+            <a href="/guides/how-to-enable-disable-kimi-plugin/"
+              >Enable or disable<span>Installed tab toggle</span></a
+            >
+            <a href="/guides/how-to-add-kimi-marketplace/"
+              >Add a custom marketplace<span>/plugins marketplace JSON URL</span></a
+            >
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/"
+              >Troubleshoot hub<span>Map every error to a guide</span></a
+            >
+          </div>
+        </section>
+
+        <section class="guide-list-group" aria-labelledby="g-concepts">
+          <h2 id="g-concepts">Concepts</h2>
+          <p>What a pack is and how catalogs differ.</p>
+          <div class="guide-list">
+            <a href="/guides/what-is-a-kimi-plugin/"
+              >What is a Kimi plugin<span>Manifest · skills · marketplace JSON</span></a
+            >
+          </div>
+        </section>
+
+        <p style="margin-top: 1.5rem; color: var(--ink-secondary); font-size: 15px">
+          Suggested order when stuck:
+          <a href="/guides/fix-plugins-install-github-failed/">GitHub failed</a>
+          →
+          <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a>
+          →
+          <a href="/guides/fix-kimi-marketplace-empty/">empty marketplace</a>
+          · Hub:
+          <a href="/guides/how-to-troubleshoot-kimi-plugins/">troubleshoot</a>.
+        </p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

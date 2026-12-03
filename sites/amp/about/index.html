@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About — Amp Plugin Market | amp.aiaaii.com</title>
-    <meta name="description" content="About the Amp Plugin Market on Any AI (AI-AAII). Community directory, not affiliated with Amp." />
+    <meta
+      name="description"
+      content="About the Amp Plugin Market on Any AI (AI-AAII). Community directory for Amp plugins — not affiliated with Amp."
+    />
     <link rel="canonical" href="https://amp.aiaaii.com/about/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,9 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Amp Plugin Market</span><span class="brand-domain">amp.aiaaii.com</span></a>
-                    <div class="header-end">
-            <nav class="nav"><a href="https://aiaaii.com/">Home</a><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a></nav>
+          <a class="brand" href="/"
+            ><span class="brand-name">Amp Plugin Market</span
+            ><span class="brand-domain">amp.aiaaii.com</span></a
+          >
+          <div class="header-end">
+            <nav class="nav" aria-label="Primary">
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -47,21 +58,29 @@
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-        <p>
+      <div class="wrap">
+        <p class="section-copy">
           <strong>amp.aiaaii.com</strong> indexes community Amp plugins so people can
           discover and install them with real commands. Amp builds the agent and
-          plugin API; this site is not Amp support.
+          plugin API; this site is not Amp support and is not affiliated with Amp.
         </p>
-        <p>
-          Data comes from public GitHub sources and submissions. Detail pages are
-          independent rewrites. Mall home:
+        <p class="section-copy">
+          Listings come from public sources and
+          <a href="/submit/">submissions</a>. Detail pages are independent rewrites —
+          not mirrored READMEs. Mall home:
           <a href="https://aiaaii.com/">aiaaii.com</a>.
         </p>
-        <p><a href="/">← Market</a></p>
+        <p><a href="/">← Market</a> · <a href="/items/">Browse plugins</a></p>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap-wide"><p>Not affiliated with Amp / Sourcegraph</p></div></footer>
-      <script src="/theme.js" defer></script>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <p>
+          amp.aiaaii.com · Not affiliated with Amp ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
+      </div>
+    </footer>
+    <script src="/theme.js" defer></script>
   </body>
 </html>

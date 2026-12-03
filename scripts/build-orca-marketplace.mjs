@@ -31,7 +31,8 @@ function normalizeGitUrl(url) {
 }
 
 function githubOwnerRepo(gitUrl) {
-  const m = gitUrl.match(/github\.com\/([^/]+)\/([^/.]+)/i);
+  // Allow dots in repo names (e.g. nirholas/three.ws); strip optional .git
+  const m = gitUrl.match(/github\.com\/([^/]+)\/([^/?#]+?)(?:\.git)?\/?(?:[?#]|$)/i);
   if (!m) return null;
   return { owner: m[1], repo: m[2] };
 }

@@ -6,8 +6,6 @@
     <title>mem0 (Kimi integration) — Kimi plugin install</title>
     <meta name="description" content="mem0 (Kimi integration): Memory layer integration packaged for Kimi Code. Install via host plugin commands. Community listing on kimi.aiaaii.com." />
     <link rel="canonical" href="https://kimi.aiaaii.com/items/mem0ai/mem0/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -51,13 +49,14 @@
         <div class="wrap">
           <h1>mem0 (Kimi integration)</h1>
           <p>Memory layer integration packaged for Kimi Code.</p>
+
         </div>
       </header>
     </div>
     <main class="section">
       <div class="wrap prose">
         <p>
-          <strong>mem0 (Kimi integration)</strong> — The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.
+          <strong>mem0 (Kimi integration)</strong> — Memory layer integration packaged for Kimi Code.
         </p>
 
         <div class="install-block">
@@ -68,25 +67,30 @@
           <span class="label">Then</span>
           <code>/reload</code>
         </div>
+        <div class="install-block">
+          <span class="label">Step 1</span>
+          <code>/plugins install https://github.com/mem0ai/mem0</code>
+        </div>
+        <div class="install-block">
+          <span class="label">Step 2</span>
+          <code>/reload</code>
+        </div>
 
         <dl class="meta-table">
           <dt>Author</dt>
           <dd>mem0ai</dd>
           <dt>Category</dt>
-          <dd><a href="/categories/data/">data</a></dd>
+          <dd><a href="/categories/data/">Data</a></dd>
           <dt>Status</dt>
           <dd>listed · community</dd>
           <dt>Source</dt>
-          <dd>
-            <a href="https://github.com/mem0ai/mem0" rel="noopener noreferrer"
-              >github.com/mem0ai/mem0</a
-            >
-          </dd>
+          <dd><a href="https://github.com/mem0ai/mem0" rel="noopener noreferrer">github.com/mem0ai/mem0</a></dd>
         </dl>
 
         <h2>What is mem0 (Kimi integration)?</h2>
         <p>
-          <strong>mem0 (Kimi integration) is a Kimi plugin that The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.</strong>
+          <strong>mem0 (Kimi integration) is a Kimi plugin.</strong>
+          Memory layer integration packaged for Kimi Code.
           Use this listing to copy a real install path and open the upstream source —
           not as a substitute for the repository README.
           (<a href="https://github.com/mem0ai/mem0" rel="noopener noreferrer">Source</a>)
@@ -113,6 +117,16 @@
             Expected: command succeeds without inventing alternate flags.
           </li>
           <li>
+            Step 1.
+            <div class="install-block"><span class="label">Step 3</span><code>/plugins install https://github.com/mem0ai/mem0</code></div>
+            Expected: plugin appears under Installed (confirm trust prompts).
+          </li>
+          <li>
+            Step 2.
+            <div class="install-block"><span class="label">Step 4</span><code>/reload</code></div>
+            Expected: command succeeds without inventing alternate flags.
+          </li>
+          <li>
             Open the upstream README if the host asks for a marketplace pin, plugin id,
             or extra enable step beyond the commands above.
           </li>
@@ -127,16 +141,16 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the command block above, then confirm the plugin appears in the
-            host’s installed / marketplace UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Installed under <code>/plugins</code>).
           </li>
           <li>
-            Exercise one documented skill, theme, or tool from the README — do not assume
-            undocumented slash commands.
+            Exercise one documented theme, editor, panel, skill, or command from the README —
+            do not assume undocumented slash commands.
           </li>
           <li>
-            If nothing loads, re-check scope, marketplace pin, trust prompts, or start a
-            fresh host session as the vendor docs require.
+            If nothing loads, re-check Access type, marketplace pin, trust prompts, or
+            Kimi version requirements.
           </li>
         </ol>
 
@@ -176,11 +190,12 @@
         </div>
 
         <h2>Related plugins</h2>
-        <p>More in <a href="/categories/data/">data</a>:</p>
+        <p>More in <a href="/categories/data/">Data</a>:</p>
         <ul>
-          <li><a href="/items/Asymptote-Labs/agent-beacon/">beacon (agent-beacon)</a> — Cross-harness memory from Beacon traces — recall reviewed lessons across agents.</li>
-          <li><a href="/items/neondatabase/agent-skills/">neon-postgres</a> — Neon serverless Postgres agent skills and MCP — Lakebase, auth, and backend ops.</li>
           <li><a href="/items/Goldziher/basemind/">basemind</a> — Full AI context and content layer for coding agents over one MCP server — tree-sitter code</li>
+          <li><a href="/items/DollarDill/beads-superpowers/">beads-superpowers</a> — Superpowers &amp;amp;amp; Beads task memory for AI coding agents - supports Claude Code, Codex</li>
+          <li><a href="/items/vshulcz/deja-vu/">deja (deja-vu)</a> — Cross-agent memory for Kimi — recall sessions written by Claude Code, Codex, Cursor, and m</li>
+          <li><a href="/items/volcengine/OpenViking/">openviking-memory</a> — Long-term semantic memory for Kimi Code CLI, powered by OpenViking.</li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -188,15 +203,14 @@
           <li><a href="/guides/how-to-add-kimi-marketplace/">How to add a custom Kimi marketplace</a></li>
           <li><a href="/guides/how-to-reload-after-plugin-install/">Reload after install</a></li>
         </ul>
-
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-07 · Not affiliated with Moonshot AI / Kimi ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Moonshot AI / Kimi ·
           <a href="https://github.com/mem0ai/mem0" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>
           <a href="/items/">← All plugins</a>
           ·
-          <a href="/categories/data/">data</a>
+          <a href="/categories/data/">Data</a>
         </p>
       </div>
     </main>

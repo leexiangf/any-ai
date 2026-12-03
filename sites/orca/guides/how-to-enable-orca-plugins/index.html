@@ -4,10 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How to enable Orca plugins | Orca Plugin Market</title>
+    <meta
+      name="description"
+      content="Turn on Orca’s experimental Plugins feature: Settings → Plugins → Plugin system, then Marketplace sources and All become available."
+    />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/how-to-enable-orca-plugins/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/how-to-enable-orca-plugins/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -29,32 +34,154 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Orca Plugin Market</span><span class="brand-domain">orca.aiaaii.com</span></a>
-                    <div class="header-end">
-            <nav class="nav"><a href="https://aiaaii.com/">Home</a><a href="/guides/">Guides</a></nav>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
+          <div class="header-end">
+            <nav class="nav" aria-label="Primary">
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/how-to-enable-orca-plugins/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
           </div>
         </div>
       </div>
-      <header class="page-hero"><div class="wrap"><h1>How to enable Orca plugins</h1><p>Turn on the experimental Plugins feature first.</p></div></header>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>How to enable Orca plugins</h1>
+          <p>Turn on the experimental Plugin system before any marketplace or install step.</p>
+        </div>
+      </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
+      <div class="wrap prose guide-doc">
+        <p>
+          Orca does not use an <code>amp plugins …</code> shell. The gate is in-app:
+          <strong>Settings → Plugins</strong>. Until the Plugin system toggle is on, Marketplace
+          sources, All (or Discover), and Install plugin stay unavailable or incomplete. Enable
+          first — every other install or #ref guide on this market assumes that gate is open.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">You need this when</span>
+          <code>No Plugins menu · toggle off · All (or Discover) / Marketplace sources missing</code>
+          <p>
+            Always enable before adding a community index or pinning a plugin
+            <code>#ref</code>. An empty All tab after enable is normal until a source is added.
+          </p>
+        </div>
+
+        <h2>Why this step exists</h2>
+        <p>
+          Plugins are still an experimental Orca surface. Builds ship with the feature off or
+          hidden until you opt in. Skipping enable is the usual reason “Add marketplace source”
+          never appears, even when you followed a correct Git URL from a listing.
+        </p>
+
+        <h2>Shortest success path</h2>
         <ol class="steps">
-          <li>Update Orca to a build that includes Plugins (experimental).</li>
-          <li>Open <strong>Settings → Plugins</strong> and enable the plugin system / feature toggle.</li>
-          <li>Confirm you see Installed / All (or Discover) and Marketplace sources.</li>
+          <li>
+            Update Orca to a build that includes the experimental Plugins feature for your OS.
+            Restart once after the update so Settings refreshes.
+          </li>
+          <li>
+            Open <strong>Settings → Plugins</strong> and enable
+            <strong>Plugin system</strong> (wording may be “Plugins” / feature toggle depending on
+            build).
+          </li>
+          <li>
+            Confirm you see <strong>Installed</strong>, <strong>All</strong> (or Discover), and
+            <strong>Marketplace sources</strong> / Manage sources. If any of those are missing,
+            stay on this page’s failure branches — do not paste Git URLs yet.
+          </li>
+          <li>
+            Next: <a href="/guides/how-to-add-marketplace-source/">add a marketplace source</a>,
+            then install from All —
+            <a href="/guides/how-to-install-orca-plugin/">install guide</a>.
+          </li>
         </ol>
-        <h2>Success</h2>
-        <p>Plugins UI is visible; official marketplace source is present or addable.</p>
-        <h2>If it fails</h2>
-        <p>No Plugins menu → older build. Feature greyed out → check release notes for your OS.</p>
-        <p class="source-line">Updated 2026-10-22 · <a href="/guides/how-to-add-marketplace-source/">Add source →</a></p>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>No Plugins menu at all</strong>
+            <p>
+              Older build without the experimental feature. Upgrade Orca; check release notes for
+              your platform. Desktop vs server builds can lag each other.
+            </p>
+          </li>
+          <li>
+            <strong>Toggle greyed out</strong>
+            <p>
+              Organization policy, incomplete update, or OS build lag. Restart Orca after update;
+              re-check Settings. If still grey, confirm you are on a build that documents Plugins.
+            </p>
+          </li>
+          <li>
+            <strong>Enabled but All empty</strong>
+            <p>
+              Expected until a source is added — not an enable failure. Continue with
+              <a href="/guides/how-to-add-marketplace-source/">marketplace source</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Enabled but Install plugin rejects indexes</strong>
+            <p>
+              That is the #ref / index mix-up, not enable —
+              <a href="/guides/fix-add-an-explicit-ref/">add an explicit #ref</a>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Plugin system is on.</li>
+          <li>Marketplace sources and All/Installed are visible.</li>
+          <li>You can proceed to add a source without another settings dead-end.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>
+            <span>Immediate next step</span>
+          </li>
+          <li>
+            <a href="/guides/what-is-an-orca-plugin/">What is an Orca plugin</a>
+            <span>Plugin vs marketplace index</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+            <span>When install fails after enable</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Once Plugins is on, pick a listed index or pack from the directory and install once end-to-end.</p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
+          <a href="/zh/guides/how-to-enable-orca-plugins/">中文</a>
+        </p>
+        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-add-marketplace-source/">Add source →</a></p>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap-wide"><p>experimental</p></div></footer>
-      <script src="/theme.js" defer></script>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
+      </div>
+    </footer>
+    <script src="/theme.js" defer></script>
   </body>
 </html>

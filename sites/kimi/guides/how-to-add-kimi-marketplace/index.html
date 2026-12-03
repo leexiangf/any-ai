@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How to add a custom Kimi marketplace | Kimi Plugin Market</title>
-    <meta name="description" content="Point /plugins marketplace at a JSON catalog URL." />
+    <meta
+      name="description"
+      content="Add a custom Kimi marketplace JSON URL via /plugins marketplace or KIMI_CODE_PLUGIN_MARKETPLACE_URL — then install from the catalog."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/how-to-add-kimi-marketplace/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,33 +53,159 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>How to add a custom Kimi marketplace</h1>
-          <p>Point /plugins marketplace at a JSON catalog URL.</p>
+          <p>Point /plugins marketplace at a JSON catalog URL — not a single plugin repo.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<p>Kimi accepts a custom marketplace JSON (<code>version</code> + <code>plugins[]</code> with <code>id</code> and <code>source</code>).</p>
-<div class="install-block"><span class="label">Browse custom catalog</span><code>/plugins marketplace https://example.com/marketplace.json</code></div>
-<p>Or set <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL</code> to override the default catalog for the process.</p>
-<p>Example community marketplace: <a href="/items/EveryInc/compound-engineering-plugin/">compound-engineering</a>.</p>
-        <p class="source-line">Updated 2026-11-02</p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Use this page when you need a whole <strong>JSON catalog</strong> of Kimi plugins — not a
+          single GitHub pack. A marketplace document is usually <code>version</code> plus
+          <code>plugins[]</code> entries with <code>id</code> and <code>source</code>. That is
+          different from <code>/plugins install https://github.com/…</code>, which installs one
+          pack. This directory’s listings are installable as packs; use a marketplace URL only when
+          you truly have a catalog endpoint.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Command</span>
+          <code>/plugins marketplace https://example.com/marketplace.json</code>
+          <p>
+            Wrong input: a plugin repo root, a marketplace <em>Git</em> index meant for Droid/Orca,
+            or an HTML page. Right input: HTTPS that returns marketplace JSON.
+          </p>
+        </div>
+
+        <h2>Catalog vs single-plugin install</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Need one community pack</strong>
+            <p>
+              Skip marketplace JSON. Copy the listing’s
+              <code>/plugins install …</code> block —
+              <a href="/guides/how-to-install-kimi-plugin/">install guide</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Need a browsable index inside Kimi</strong>
+            <p>
+              Host or obtain a public marketplace JSON URL, register it below, then install from the
+              TUI list.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Shortest success path</h2>
+        <ol class="steps">
+          <li>
+            Confirm the URL returns valid marketplace JSON in a browser or
+            <code>curl</code> (not a GitHub HTML page, not a single <code>kimi.plugin.json</code>).
+          </li>
+          <li>
+            Register / browse the custom catalog in Kimi:
+            <div class="install-block">
+              <span class="label">Marketplace</span>
+              <code>/plugins marketplace https://example.com/marketplace.json</code>
+            </div>
+          </li>
+          <li>
+            Or override the default catalog for the process:
+            <div class="install-block">
+              <span class="label">Env</span>
+              <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL=https://example.com/marketplace.json</code>
+            </div>
+            Restart the CLI after changing the env so the process picks it up.
+          </li>
+          <li>Open <code>/plugins</code> and confirm entries appear from that source.</li>
+          <li>
+            Install one pack, enable if needed, then
+            <a href="/guides/how-to-reload-after-plugin-install/">/reload or /new</a>.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Empty tabs after add</strong>
+            <p>
+              Bad JSON, HTTP error, or unreachable URL —
+              <a href="/guides/fix-kimi-marketplace-empty/">empty marketplace</a>. Fall back to
+              direct GitHub install while you fix the catalog.
+            </p>
+          </li>
+          <li>
+            <strong>Passed a plugin repo as marketplace</strong>
+            <p>
+              Marketplace expects a catalog JSON. Single plugins use
+              <code>/plugins install https://github.com/…</code>.
+            </p>
+          </li>
+          <li>
+            <strong>Env stuck on old URL</strong>
+            <p>
+              Unset <code>KIMI_CODE_PLUGIN_MARKETPLACE_URL</code>, reopen the CLI, and re-check
+              Official / Curated.
+            </p>
+          </li>
+          <li>
+            <strong>Confused with Droid marketplace add</strong>
+            <p>
+              Droid’s <code>droid plugin marketplace add owner/repo</code> is a different host and
+              manifest. Do not paste Droid Git marketplace URLs into Kimi’s marketplace command.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Custom catalog lists plugins in <code>/plugins</code>.</li>
+          <li>At least one install from that catalog completes.</li>
+          <li>After reload/new, that pack’s skills bind in the session.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/fix-kimi-marketplace-empty/">Empty Official / Curated</a>
+            <span>When defaults are blank</span>
+          </li>
+          <li>
+            <a href="/items/EveryInc/compound-engineering-plugin/">Example listing</a>
+            <span>Community pack context</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+            <span>Error map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Prefer directory GitHub installs when you only need one pack — marketplace JSON is for catalogs.</p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins" rel="noopener noreferrer"
+            >Kimi plugins docs</a
+          >
+          · Independent rewrite · Updated 2026-11-20 · Not affiliated with Moonshot AI / Kimi
+        </p>
         <p><a href="/guides/">← Guides</a></p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

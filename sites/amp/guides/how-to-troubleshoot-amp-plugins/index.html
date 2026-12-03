@@ -39,10 +39,10 @@
           >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-              <a href="https://aiaaii.com/">Home</a>
               <a href="/items/">Plugins</a>
               <a href="/guides/">Guides</a>
               <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
@@ -116,24 +116,32 @@
           </li>
         </ul>
 
-        <h2>Generic isolation (only after the map)</h2>
+        <h2>Suggested order when stuck</h2>
         <ol class="steps">
           <li>
-            Confirm scope: project <code>.amp/plugins/</code>, system config plugins dir, or
-            personal/workspace repository import.
+            Does the shell find <code>amp</code>? If no →
+            <a href="/guides/fix-amp-command-not-found/">command not found</a>.
           </li>
           <li>
-            Run <span class="acronym">amp plugins list</span> and note precedence
+            Does <span class="acronym">amp plugins add</span> exit with an error? →
+            <a href="/guides/fix-amp-plugins-add-failed/">add failed</a>.
+          </li>
+          <li>
+            Does <span class="acronym">amp plugins list</span> show the pack but the UI/tools are
+            empty? →
+            <a href="/guides/fix-amp-plugin-not-showing/">installed but not showing</a> +
+            <a href="/guides/amp-plugins-reload/">plugins: reload</a>.
+          </li>
+          <li>
+            Confirm scope: project <code>.amp/plugins/</code>, system config plugins dir, or
+            personal/workspace repository import — then re-run
+            <span class="acronym">amp plugins list</span> and note precedence
             (project → system → personal → workspace).
           </li>
           <li>
-            Run <span class="acronym">plugins: reload</span>; restart Amp once if needed.
-          </li>
-          <li>Temporarily move other same-named plugins aside to rule out collisions.</li>
-          <li>
-            Re-read the listing / author docs for Amp version needs, env vars, or “new thread
-            required” notes. Prefer a known package from
-            <a href="/items/">the directory</a> when bisecting.
+            Bisect with a known package from
+            <a href="/items/">the directory</a> (for example
+            <a href="/items/ampcode/finder/">@amp/finder</a>) before debugging a custom Share URL.
           </li>
         </ol>
 
@@ -199,7 +207,7 @@
           <a href="https://ampcode.com/docs/customize/plugins" rel="noopener noreferrer"
             >Amp Docs — Plugins</a
           >
-          · Independent rewrite · Updated 2026-11-08 · Not affiliated with Amp
+          · Independent rewrite · Updated 2026-11-11 · Not affiliated with Amp
         </p>
         <p><a href="/guides/">← Guides</a> · <a href="/items/">Plugins</a></p>
       </div>

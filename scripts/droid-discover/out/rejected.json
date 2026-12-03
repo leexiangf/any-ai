@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-08T01:29:34.153Z",
+  "generatedAt": "2026-12-03T04:55:06.775Z",
   "rejected": [
     {
       "slug": "SonarSource/sonarqube-agent-plugins",
       "owner": "SonarSource",
       "repo": "sonarqube-agent-plugins",
       "html_url": "https://github.com/SonarSource/sonarqube-agent-plugins",
-      "stars": 114,
+      "stars": 118,
       "description": "AI Agent Plugins by Sonar",
       "default_branch": "master",
       "marketplaceKind": "factory",
@@ -94,7 +94,7 @@
       "owner": "salemalem",
       "repo": "npmscan-mcp-plugin",
       "html_url": "https://github.com/salemalem/npmscan-mcp-plugin",
-      "stars": 503,
+      "stars": 151,
       "description": "NPMScan: npm package and vulnerability lookups (search, maintainer/provenance/install-script inspection, license compliance, PR diffs, CI merge gates, SBOMs, OSV.dev + GitHub Security Advisories + NIST NVD/CVE) for Claude Code.",
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -138,7 +138,7 @@
       "owner": "rohitg00",
       "repo": "agentmemory",
       "html_url": "https://github.com/rohitg00/agentmemory",
-      "stars": 30191,
+      "stars": 30746,
       "description": null,
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -182,7 +182,7 @@
       "owner": "dodopayments",
       "repo": "dodo-agent-plugin",
       "html_url": "https://github.com/dodopayments/dodo-agent-plugin",
-      "stars": 7,
+      "stars": 10,
       "description": "Dodo Payments plugin marketplace for Claude Code.",
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -193,7 +193,7 @@
       "plugins": [
         {
           "name": "dodopayments",
-          "description": "Dodo Payments tools for Claude Code, including integration agent skills and the Dodo Payments API and docs MCP servers.",
+          "description": "Dodo Payments tools for Claude Code: the dodo-payments integration skill and the Dodo Payments MCP server.",
           "category": null
         }
       ],
@@ -283,7 +283,7 @@
       "slug": "hashgraph-online/hol-guard",
       "reason": "no_marketplace_json",
       "default_branch": "main",
-      "stars": 1077,
+      "stars": 1138,
       "description": "Open-source antivirus and firewall for AI agents: block risky tools, secret access, prompt injection, malicious packages, MCP servers, plugins, and skills at runtime.",
       "sources": [
         {
@@ -303,7 +303,7 @@
       "slug": "AtomicBot-ai/Atomic-Chat",
       "reason": "no_marketplace_json",
       "default_branch": "main",
-      "stars": 1956,
+      "stars": 2176,
       "description": "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. Join our Discord: https://discord.com/invite/8wGSsvmg4V",
       "sources": [
         {
@@ -324,7 +324,7 @@
       "owner": "LambdaTest",
       "repo": "mcp-server-guide",
       "html_url": "https://github.com/LambdaTest/mcp-server-guide",
-      "stars": 0,
+      "stars": 2,
       "description": "TestMu AI (formerly LambdaTest) plugins for Claude Code: Kane CLI for browser and mobile testing, Rook for testing AI agents, and the TestMu AI MCP server",
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -465,7 +465,7 @@
       "owner": "cursor",
       "repo": "plugins",
       "html_url": "https://github.com/cursor/plugins",
-      "stars": 15666,
+      "stars": 21166,
       "description": null,
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -623,10 +623,34 @@
     },
     {
       "slug": "EasyGerber/easygerber-agent-plugin",
-      "reason": "no_marketplace_json",
+      "owner": "EasyGerber",
+      "repo": "easygerber-agent-plugin",
+      "html_url": "https://github.com/EasyGerber/easygerber-agent-plugin",
+      "stars": 11,
+      "description": "EasyGerber integrations for AI PCB design, layout, and routing",
       "default_branch": "main",
-      "stars": 1,
-      "description": "EasyGerber agent skill, hosted MCP connection, and Codex setup installer.",
+      "marketplaceKind": "factory",
+      "marketplacePath": ".factory-plugin/marketplace.json",
+      "marketplaceRef": "main",
+      "marketplaceName": "easygerber-agent-plugin",
+      "pluginCount": 1,
+      "plugins": [
+        {
+          "name": "easygerber",
+          "description": "AI PCB design, layout, and routing",
+          "category": null
+        }
+      ],
+      "install": {
+        "add": "droid plugin marketplace add https://github.com/EasyGerber/easygerber-agent-plugin",
+        "install": "droid plugin install easygerber@easygerber-agent-plugin --scope user",
+        "note": "Native .factory-plugin/marketplace.json"
+      },
+      "alreadyListed": true,
+      "suggestedListingPaths": [
+        "/items/EasyGerber/easygerber-agent-plugin/",
+        "/items/EasyGerber/easygerber/"
+      ],
       "sources": [
         {
           "type": "seed",
@@ -639,14 +663,14 @@
           "url": "https://github.com/Factory-AI/factory-plugins/pull/63"
         }
       ],
-      "error": null
+      "reason": "already_listed"
     },
     {
       "slug": "ilyautov/humanizer-ru",
       "owner": "ilyautov",
       "repo": "humanizer-ru",
       "html_url": "https://github.com/ilyautov/humanizer-ru",
-      "stars": 535,
+      "stars": 635,
       "description": "Plugins by Ilya Utov: humanizer-ru, a Russian text quality editor | Плагины Ильи Утова: humanizer-ru, редактура русского текста",
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -690,7 +714,7 @@
       "reason": "no_marketplace_json",
       "default_branch": "main",
       "stars": 0,
-      "description": "Contextual nofollow link exchanges for sites you control, handled with your coding agent and your approval.",
+      "description": "Agent Skill and MCP setup for LinkBunny backlink exchanges in Claude Code, Codex and Cursor: your coding agent proposes relevant nofollow link placements and you approve each one.",
       "sources": [
         {
           "type": "factory-plugins-pr",
@@ -745,7 +769,7 @@
       "slug": "webmachinelearning/webmcp",
       "reason": "no_marketplace_json",
       "default_branch": "main",
-      "stars": 4910,
+      "stars": 5091,
       "description": "🤖 WebMCP",
       "sources": [
         {
@@ -761,7 +785,7 @@
       "slug": "SonarSource/sonarqube-cli",
       "reason": "no_marketplace_json",
       "default_branch": "master",
-      "stars": 302,
+      "stars": 306,
       "description": "Command-line interface for SonarQube with AI agent integration. Scan for secrets and get fast feedback on code quality and security from your terminal.",
       "sources": [
         {
@@ -794,7 +818,7 @@
       "owner": "pbakaus",
       "repo": "impeccable",
       "html_url": "https://github.com/pbakaus/impeccable",
-      "stars": 105562,
+      "stars": 121062,
       "description": "Design fluency for AI harnesses. 1 skill, 24 commands, and curated anti-patterns for impeccable frontend design.",
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -834,7 +858,7 @@
       "owner": "anthropics",
       "repo": "skills",
       "html_url": "https://github.com/anthropics/skills",
-      "stars": 188810,
+      "stars": 203724,
       "description": "Anthropic example skills",
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -893,7 +917,7 @@
       "slug": "unjs/fontaine",
       "reason": "no_marketplace_json",
       "default_branch": "main",
-      "stars": 2004,
+      "stars": 2027,
       "description": "Automatic font fallback based on font metrics",
       "sources": [
         {

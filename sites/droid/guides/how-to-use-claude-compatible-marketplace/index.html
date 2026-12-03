@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>How to use Claude-compatible marketplaces | Droid Plugin Market</title>
-<meta name="description" content="Droid reads .claude-plugin/marketplace.json when .factory-plugin is missing." />
-<link rel="canonical" href="https://droid.aiaaii.com/guides/how-to-use-claude-compatible-marketplace/" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to use Claude-compatible marketplaces | Droid Plugin Market</title>
+    <meta
+      name="description"
+      content="Factory Droid reads .factory-plugin/marketplace.json first, then falls back to .claude-plugin/marketplace.json for Claude Code–compatible community packs."
+    />
+    <link
+      rel="canonical"
+      href="https://droid.aiaaii.com/guides/how-to-use-claude-compatible-marketplace/"
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -22,32 +30,210 @@
         } catch (e) {}
       })();
     </script>
-<link rel="stylesheet" href="/styles.css" /></head>
-<body>
-<div class="page-shell"><div class="wrap-wide">        <div class="site-header">
-          <a class="brand" href="/"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI</span></a>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="wrap-wide">
+        <div class="site-header">
+          <a class="brand" href="/"
+            ><span class="brand-name">Droid Plugin Market</span
+            ><span class="brand-domain">droid.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+            <button
+              type="button"
+              class="theme-toggle"
+              data-theme-toggle
+              aria-label="Switch color theme"
+              title="Theme"
+            >
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
           </div>
-        </div></div>
-<header class="page-hero"><div class="wrap"><h1>How to use Claude-compatible marketplaces</h1><p>Droid falls back to .claude-plugin/marketplace.json.</p></div></header></div>
-<main class="section"><div class="wrap prose">
-<p>Factory documents that a marketplace is read as <code>.factory-plugin/marketplace.json</code> first, then <code>.claude-plugin/marketplace.json</code> for Claude Code compatibility. Many community packs only ship the Claude path today.</p>
-<ol class="steps">
-<li>Confirm the Git repo has either manifest at the root (or under the documented path).</li>
-<li><div class="install-block"><span class="label">Add</span><code>droid plugin marketplace add https://github.com/owner/repo</code></div></li>
-<li>Install with the marketplace id from the manifest <code>name</code> field:
-<div class="install-block"><span class="label">Example</span><code>droid plugin install npmscan@npmscan --scope user</code></div></li>
-<li>If install fails, check <code>droid plugin marketplace list</code> for the registered id (sometimes derived from the repo slug) and retry.</li>
-</ol>
-<p>Examples on this directory: <a href="/items/LambdaTest/mcp-server-guide/">TestMu AI (<code>testmu-ai</code>)</a> and <a href="/items/cursor/plugins/">Cursor plugins (<code>cursor-plugins</code>)</a>.</p>
-<p>Listings on this site marked <em>Claude-compatible</em> were verified to have a Claude marketplace manifest. They are not official Factory plugins — review source and permissions before install.</p>
-<p class="source-line">Source: <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer">docs.factory.ai/harness/plugins</a> · Updated 2026-11-02</p>
-<p><a href="/guides/">← Guides</a></p>
-</div></main>
-    <footer class="site-footer"><div class="wrap-wide"><div class="brand"><span class="brand-name">Droid Plugin Market</span><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span></div><div class="footer-row"><div><a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a><a href="/about/">About</a><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a></div><p>Not affiliated with Factory / Droid</p></div></div></footer>
+        </div>
+      </div>
+      <header class="page-hero">
+        <div class="wrap">
+          <h1>How to use Claude-compatible marketplaces</h1>
+          <p>Factory reads .factory-plugin first, then falls back to .claude-plugin/marketplace.json.</p>
+        </div>
+      </header>
+    </div>
+    <main class="section">
+      <div class="wrap prose guide-doc">
+        <p>
+          Factory documents that a marketplace is read as
+          <code>.factory-plugin/marketplace.json</code> first, then
+          <code>.claude-plugin/marketplace.json</code> for Claude Code compatibility. Many community
+          packs only ship the Claude path today — Droid can still register them when the fallback
+          is present. Listings on this site marked <em>Claude-compatible</em> were verified to have
+          a Claude marketplace manifest; they are not official Factory plugins.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Manifest order</span>
+          <code>.factory-plugin/marketplace.json</code>
+          <code>.claude-plugin/marketplace.json</code>
+          <p>
+            Source:
+            <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+              >docs.factory.ai/harness/plugins</a
+            >.
+          </p>
+        </div>
+
+        <h2>Shortest success path</h2>
+        <ol class="steps">
+          <li>
+            Confirm the Git repo has either manifest at the marketplace root (native Factory path
+            preferred; Claude path is the documented fallback).
+          </li>
+          <li>
+            Add the marketplace the same way as any other source:
+            <div class="install-block">
+              <span class="label">Add</span
+              ><code>droid plugin marketplace add https://github.com/OWNER/REPO</code>
+            </div>
+          </li>
+          <li>
+            Copy the marketplace id from <code>marketplace list</code> (often the JSON
+            <code>name</code>, sometimes a slug):
+            <div class="install-block">
+              <span class="label">List</span><code>droid plugin marketplace list</code>
+            </div>
+          </li>
+          <li>
+            Install with that id and an explicit scope:
+            <div class="install-block">
+              <span class="label">Example</span
+              ><code>droid plugin install PLUGIN@MARKETPLACE --scope user</code>
+            </div>
+          </li>
+          <li>
+            Directory examples:
+            <a href="/items/LambdaTest/mcp-server-guide/">LambdaTest / mcp-server-guide</a>
+            (TestMu AI / related packs) and
+            <a href="/items/cursor/plugins/">cursor/plugins</a>
+            when you want a known Claude-compat listing to bisect with.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Neither manifest present</strong>
+            <p>
+              Clone succeeds but Droid rejects the tree →
+              <a href="/guides/fix-invalid-marketplace/">not a valid marketplace</a>. A README-only
+              or single-plugin repo without a marketplace JSON is not enough.
+            </p>
+          </li>
+          <li>
+            <strong>Auth / private Claude pack</strong>
+            <p>
+              Fallback manifests do not bypass Git credentials. Fix clone first:
+              <a href="/guides/fix-private-or-auth-marketplace/">private / auth</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Wrong id after a successful add</strong>
+            <p>
+              Community Claude packs often use a JSON <code>name</code> that differs from the GitHub
+              org. Install against <code>marketplace list</code>, then
+              <a href="/guides/fix-still-not-found-after-marketplace-update/"
+                >still not found after update</a
+              >
+              if needed.
+            </p>
+          </li>
+          <li>
+            <strong>Assuming Claude UI steps apply</strong>
+            <p>
+              This market documents Droid / Factory CLI only. Do not invent Amp- or Orca-style
+              Settings panels for Droid — use
+              <span class="acronym">droid plugin marketplace add|list|update</span> and
+              <span class="acronym">droid plugin install|list|update</span>.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>
+            The remote exposes <code>.factory-plugin/marketplace.json</code> and/or
+            <code>.claude-plugin/marketplace.json</code>.
+          </li>
+          <li><code>droid plugin marketplace list</code> shows the registered id.</li>
+          <li>
+            <code>droid plugin install PLUGIN@MARKETPLACE --scope …</code> resolves and list shows
+            the plugin in that scope.
+          </li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-add-marketplace-source/">Add a marketplace source</a>
+            <span>Happy-path add + pins</span>
+          </li>
+          <li>
+            <a href="/guides/fix-invalid-marketplace/">Not a valid marketplace</a>
+            <span>Missing marketplace JSON</span>
+          </li>
+          <li>
+            <a href="/guides/fix-droid-plugin-not-found/">Plugin not found</a>
+            <span>Id does not resolve</span>
+          </li>
+          <li>
+            <a href="/items/LambdaTest/mcp-server-guide/">LambdaTest mcp-server-guide</a>
+            <span>Example Claude-compat listing</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            Prefer directory listings marked Claude-compatible so you start from a verified
+            fallback manifest.
+          </p>
+          <a href="/items/">Browse Droid plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Source:
+          <a href="https://docs.factory.ai/harness/plugins" rel="noopener noreferrer"
+            >docs.factory.ai/harness/plugins</a
+          >
+          · Independent rewrite · Updated 2026-11-08 · Not affiliated with Factory / Droid
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-droid-plugins/">Troubleshoot hub</a>
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div class="brand">
+          <span class="brand-name">Droid Plugin Market</span
+          ><span class="brand-domain">droid.aiaaii.com · Any AI (AI-AAII)</span>
+        </div>
+        <div class="footer-row">
+          <div>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a
+            ><a href="/submit/">Submit</a><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+          </div>
+          <p>Not affiliated with Factory / Droid</p>
+        </div>
+      </div>
+    </footer>
     <script src="/theme.js" defer></script>
-</body></html>
+  </body>
+</html>

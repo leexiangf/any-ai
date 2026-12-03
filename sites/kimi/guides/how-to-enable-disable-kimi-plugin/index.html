@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How to enable or disable a Kimi plugin | Kimi Plugin Market</title>
-    <meta name="description" content="Enable or disable Kimi plugins from /plugins Installed, then /reload or /new so skills apply." />
+    <meta
+      name="description"
+      content="Enable or disable Kimi plugins from /plugins Installed without uninstalling — then /reload or /new so skills apply."
+    />
     <link rel="canonical" href="https://kimi.aiaaii.com/guides/how-to-enable-disable-kimi-plugin/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +33,17 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Kimi Plugin Market</span>
-            <span class="brand-domain">kimi.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Kimi Plugin Market</span
+            ><span class="brand-domain">kimi.aiaaii.com · Any AI</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,36 +53,151 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Enable or disable a Kimi plugin</h1>
-          <p>Toggle Installed plugins without uninstalling.</p>
+          <p>Toggle Installed plugins without uninstalling — then reload the session.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<ol class="steps">
-<li>Open <code>/plugins</code> and switch to the <strong>Installed</strong> tab.</li>
-<li>Select the plugin and toggle enable / disable (wording follows the current TUI).</li>
-<li>Apply the change:<div class="install-block"><span class="label">Reload</span><code>/reload</code></div>or start <code>/new</code>.</li>
-<li>Confirm skills appear (enabled) or disappear (disabled) in the new session.</li>
-<li>To remove entirely, uninstall from the same manager, then reload — see <a href="/guides/how-to-reload-after-plugin-install/">reload guide</a>.</li>
-</ol>
-        <p class="source-line">Independent rewrite · Updated 2026-11-07 · Not affiliated with Moonshot AI / Kimi</p>
-        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a></p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Enable/disable is a <strong>session contribution</strong> switch on an already installed
+          Kimi pack. The files stay on disk; skills, agents, and MCP from that pack stop loading
+          until you enable again and apply with <code>/reload</code> or <code>/new</code>. Use this
+          when you want to A/B a pack, quiet a noisy skill set, or recover from “Installed but
+          empty session” without re-cloning GitHub.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Where</span>
+          <code>/plugins → Installed → enable / disable toggle</code>
+          <p>
+            Not the same as uninstall. Disable keeps the pack listed so you can flip it back without
+            another <code>/plugins install</code>.
+          </p>
+        </div>
+
+        <h2>Enable vs disable vs uninstall</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Enable</strong>
+            <p>Loads the pack’s contributions into the next applied session.</p>
+          </li>
+          <li>
+            <strong>Disable</strong>
+            <p>
+              Leaves the install in place but stops skills/agents/MCP from binding. Best for
+              temporary isolation.
+            </p>
+          </li>
+          <li>
+            <strong>Uninstall</strong>
+            <p>
+              Removes the pack from Installed. Then apply with
+              <a href="/guides/how-to-reload-after-plugin-install/">/reload or /new</a> so the
+              session drops leftover contributions.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Shortest success path</h2>
+        <ol class="steps">
+          <li>
+            Open the manager and switch to <strong>Installed</strong>:
+            <div class="install-block"><span class="label">TUI</span><code>/plugins</code></div>
+          </li>
+          <li>
+            Select the plugin and toggle enable / disable (exact label follows the current TUI).
+            Confirm the row state matches what you want before leaving the panel.
+          </li>
+          <li>
+            Apply the change in the running session:
+            <div class="install-block"><span class="label">Reload</span><code>/reload</code></div>
+            Prefer <code>/new</code> when skills stay sticky after disable or stay missing after
+            enable.
+          </li>
+          <li>
+            Confirm the session matches the toggle: skills appear when enabled, disappear when
+            disabled. Cross-check with
+            <div class="install-block"><span class="label">List</span><code>/plugins list</code></div>
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Toggle without reload</strong>
+            <p>
+              UI shows disabled/enabled but the chat still has the old skill set — run
+              <code>/reload</code> or <code>/new</code> before debugging the pack itself.
+            </p>
+          </li>
+          <li>
+            <strong>Not in Installed</strong>
+            <p>
+              There is nothing to toggle. Install first —
+              <a href="/guides/how-to-install-kimi-plugin/">install guide</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Enabled but still no skills</strong>
+            <p>
+              Manifest missing, wrong host tree, or session bind issue —
+              <a href="/guides/fix-kimi-skills-missing-after-install/">skills missing</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Want it gone permanently</strong>
+            <p>
+              Uninstall from the same manager, then reload. Disable alone is not removal.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>Installed tab matches the intended enable state.</li>
+          <li>Session skills match that state after reload/new.</li>
+          <li>Disable did not require a second GitHub install to come back.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/how-to-reload-after-plugin-install/">Reload after install</a>
+            <span>/reload vs /new</span>
+          </li>
+          <li>
+            <a href="/guides/fix-kimi-skills-missing-after-install/">Skills missing</a>
+            <span>Installed but empty session</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-troubleshoot-kimi-plugins/">Troubleshoot hub</a>
+            <span>Error map</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>Use disable to A/B a pack without losing the install — then re-enable and <code>/new</code>.</p>
+          <a href="/items/">Browse Kimi plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Moonshot AI / Kimi
+        </p>
+        <p><a href="/guides/">← Guides</a></p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
         <div class="brand">
-          <span class="brand-name">Kimi Plugin Market</span>
-          <span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
+          <span class="brand-name">Kimi Plugin Market</span
+          ><span class="brand-domain">kimi.aiaaii.com · Any AI (AI-AAII)</span>
         </div>
         <div class="footer-row">
           <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+            <a href="/items/">Plugins</a><a href="/guides/">Guides</a><a href="/submit/">Submit</a
+            ><a href="/about/">About</a
+            ><a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
           </div>
           <p>Not affiliated with Moonshot AI / Kimi</p>
         </div>

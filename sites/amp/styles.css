@@ -621,8 +621,33 @@ h2.section-center {
 }
 
 .page-hero {
-  padding: 4rem 0 2.5rem;
-  text-align: center;
+  padding: 3.5rem 0 2.25rem;
+  text-align: left;
+}
+
+.page-hero .wrap > p {
+  margin-inline: 0;
+  max-width: 40rem;
+}
+
+/* Item/detail reading column: same left rail as .wrap, measure on copy */
+main.section > .wrap.prose:not(.guide-doc) {
+  max-width: var(--max);
+  width: min(100% - 2.5rem, var(--max));
+  margin-inline: auto;
+}
+
+main.section > .wrap.prose:not(.guide-doc) > p,
+main.section > .wrap.prose:not(.guide-doc) > ul,
+main.section > .wrap.prose:not(.guide-doc) > ol:not(.steps) {
+  max-width: 40rem;
+}
+
+/* Guides: same left rail as page-hero/.wrap; measure lives on children */
+main.section > .wrap.prose.guide-doc {
+  max-width: var(--max);
+  width: min(100% - 2.5rem, var(--max));
+  margin-inline: auto;
 }
 
 .page-hero h1 {
@@ -1136,7 +1161,16 @@ h2.section-center {
 }
 
 /* Guide reading surface — scoped to .guide-doc; safe for item pages */
-.prose.guide-doc {
+.prose.guide-doc > h2,
+.prose.guide-doc > h3,
+.prose.guide-doc > p,
+.prose.guide-doc > ul,
+.prose.guide-doc > .guide-symptom,
+.prose.guide-doc > .guide-branches,
+.prose.guide-doc > .guide-related,
+.prose.guide-doc > .guide-cta,
+.prose.guide-doc > .steps,
+.prose.guide-doc > .source-line {
   max-width: 40rem;
 }
 

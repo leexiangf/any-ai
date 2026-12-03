@@ -6,8 +6,6 @@
     <title>Notes · installable — Orca plugin install | Orca Plugin Market</title>
     <meta name="description" content="Notes is an Orca plugin. Notion-style Markdown notes for each worktree, in the right sidebar. Install via host plugin commands." />
     <link rel="canonical" href="https://orca.aiaaii.com/items/eliasjnior/orca-worktree-notes/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.svg" />
         <script>
       (function () {
         try {
@@ -56,7 +54,7 @@
           <span class="plugin-badge">Community</span>
           <span class="plugin-badge">Runs plugin code</span>
           <span class="plugin-badge">Commands &amp; panels</span>
-          <span class="plugin-badge">v1.2.0</span>
+          <span class="plugin-badge">v1.3.0</span>
         </p>
         </div>
       </header>
@@ -72,16 +70,8 @@
         </aside>
 
         <div class="install-block">
-          <span class="label">In Orca (catalog search)</span>
-          <code>Settings → Plugins → search “Notes” → Install</code>
-        </div>
-        <div class="install-block">
           <span class="label">Plugin id</span>
           <code>eliasjnior.worktree-notes</code>
-        </div>
-        <div class="install-block">
-          <span class="label">Official catalog page</span>
-          <code>https://www.onorca.dev/plugins/eliasjnior/eliasjnior/worktree-notes</code>
         </div>
         <div class="install-block">
           <span class="label">Marketplace source</span>
@@ -96,17 +86,15 @@
           <dt>Plugin id</dt>
           <dd><code>eliasjnior.worktree-notes</code></dd>
           <dt>Version</dt>
-          <dd>1.2.0</dd>
+          <dd>1.3.0</dd>
           <dt>Requires</dt>
-          <dd>Orca &gt;=1.4.246</dd>
+          <dd>Orca &gt;=1.4.259</dd>
           <dt>Access</dt>
           <dd>Runs plugin code</dd>
           <dt>License</dt>
           <dd>MIT</dd>
           <dt>Catalog</dt>
           <dd>Community</dd>
-          <dt>Official page</dt>
-          <dd><a href="https://www.onorca.dev/plugins/eliasjnior/eliasjnior/worktree-notes" rel="noopener noreferrer">onorca.dev listing</a></dd>
           
           <dt>Installable</dt>
           <dd>verified (repo + orca-plugin.json; not runtime/security)</dd>
@@ -116,6 +104,17 @@
           <dd><a href="https://github.com/eliasjnior/orca-worktree-notes" rel="noopener noreferrer">github.com/eliasjnior/orca-worktree-notes</a></dd>
         </dl>
 
+        <h2>Screenshots</h2>
+        <div class="plugin-gallery">
+          <figure class="plugin-shot plugin-shot-cover">
+            <img src="https://raw.githubusercontent.com/eliasjnior/orca-worktree-notes/main/assets/cover.png" alt="The Notes panel in Orca's right sidebar, showing a release checklist with headings, tasks, a quote and code." loading="lazy" decoding="async" />
+            <figcaption>Cover</figcaption>
+          </figure>
+          <figure class="plugin-shot">
+            <img src="https://raw.githubusercontent.com/eliasjnior/orca-worktree-notes/main/assets/screenshot-1.png" alt="The Notes panel with Markdown styled as you type: a heading, checked and open tasks, a quote and a code block." loading="lazy" decoding="async" />
+            <figcaption>Markdown takes shape as you type, and each worktree keeps its own notes.</figcaption>
+          </figure>
+        </div>
         <h2>Access</h2>
         <p><strong>Runs plugin code</strong> — May add panels, commands, or other runtime behavior. Review the GitHub source before enabling.</p>
         <h2>What it adds</h2>
@@ -142,23 +141,13 @@
         <h2>How to install and enable Notes</h2>
         <ol>
           <li>
-            In Orca (catalog search).
-            <div class="install-block"><span class="label">Step 1</span><code>Settings → Plugins → search “Notes” → Install</code></div>
-            Expected: the plugin appears under Installed after one-click install.
-          </li>
-          <li>
             Plugin id.
-            <div class="install-block"><span class="label">Step 2</span><code>eliasjnior.worktree-notes</code></div>
+            <div class="install-block"><span class="label">Step 1</span><code>eliasjnior.worktree-notes</code></div>
             Expected: use this id when the host or docs ask for publisher.plugin-id.
           </li>
           <li>
-            Official catalog page.
-            <div class="install-block"><span class="label">Step 3</span><code>https://www.onorca.dev/plugins/eliasjnior/eliasjnior/worktree-notes</code></div>
-            Expected: command succeeds without inventing alternate flags.
-          </li>
-          <li>
             Marketplace source.
-            <div class="install-block"><span class="label">Step 4</span><code>Settings → Plugins → Marketplace sources → add https://github.com/eliasjnior/orca-worktree-notes</code></div>
+            <div class="install-block"><span class="label">Step 2</span><code>Settings → Plugins → Marketplace sources → add https://github.com/eliasjnior/orca-worktree-notes</code></div>
             Expected: source is added; pin a tag/commit if Orca asks for an explicit ref.
           </li>
           <li>
@@ -176,11 +165,11 @@
         <h2>Typical usage</h2>
         <ol>
           <li>
-            Install with the path above, then confirm the plugin appears in Orca’s
-            Plugins / installed UI.
+            Install with the path above, then confirm the plugin appears where this host
+            lists installed packs (Orca Installed / All).
           </li>
           <li>
-            Exercise one documented theme, editor, panel, or command from the README —
+            Exercise one documented theme, editor, panel, skill, or command from the README —
             do not assume undocumented slash commands.
           </li>
           <li>
@@ -228,9 +217,9 @@
         <p>More in <a href="/categories/commands-panels/">Commands &amp; panels</a>:</p>
         <ul>
           <li><a href="/items/eliasjnior/orca-script-runner/">Scripts</a> — Run your worktree's orca.yaml scripts from the right sidebar.</li>
-          <li><a href="/items/JoDaC/orca-git-controls/">Git Controls</a> — IDE-style Git controls for Orca: a branches panel and Git menu to switch, create, merge, r</li>
-          <li><a href="/items/stablyai/orca-navigation-shortcuts/">Orca Navigation Shortcuts</a> — Command aliases and optional shortcuts for frequent Orca views.</li>
-          <li><a href="/items/stablyai/orca-workflow-skills/">Orca Workflow Skills</a> — Practical skills for planning, reviewing, and handing off repository work.</li>
+          <li><a href="/items/JoDaC/orca-git-controls/">Git Controls · installable</a> — IDE-style Git controls for Orca: a branches panel and Git menu to switch, create, merge, r</li>
+          <li><a href="/items/stablyai/orca-navigation-shortcuts/">Orca Navigation Shortcuts · installable</a> — Command aliases and optional shortcuts for frequent Orca views.</li>
+          <li><a href="/items/stablyai/orca-workflow-skills/">Orca Workflow Skills · installable</a> — Practical skills for planning, reviewing, and handing off repository work.</li>
         </ul>
         <h2>Related guides</h2>
         <ul>
@@ -239,7 +228,7 @@
           <li><a href="/guides/fix-add-an-explicit-ref/">Fix: add an explicit #ref</a></li>
         </ul>
         <p class="source-line">
-          Independent rewrite · Updated 2026-11-08 · Not affiliated with Orca / Stably ·
+          Independent rewrite · Updated 2026-11-20 · Not affiliated with Orca / Stably ·
           <a href="https://github.com/eliasjnior/orca-worktree-notes" rel="noopener noreferrer">Source repository</a>
         </p>
         <p>

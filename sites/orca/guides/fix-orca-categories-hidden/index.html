@@ -4,11 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fix: Orca themes or skills missing from All | Orca Plugin Market</title>
-    <meta name="description" content="Fix Orca builds that hide theme or skill categories from All: refresh sources, check pack types, and confirm experimental Plugins is on." />
+    <meta
+      name="description"
+      content="Fix Orca builds that hide themes, icons, terminal themes, or skills from All even when the marketplace lists them. Appearance settings vs All category filters."
+    />
     <link rel="canonical" href="https://orca.aiaaii.com/guides/fix-orca-categories-hidden/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.svg" />
-        <script>
+    <link rel="alternate" hreflang="zh-CN" href="https://orca.aiaaii.com/zh/guides/fix-orca-categories-hidden/" />
+    <script>
       (function () {
         try {
           var k = "aiaaii-theme";
@@ -30,17 +34,18 @@
     <div class="page-shell">
       <div class="wrap-wide">
         <div class="site-header">
-          <a class="brand" href="/">
-            <span class="brand-name">Orca Plugin Market</span>
-            <span class="brand-domain">orca.aiaaii.com · Any AI</span>
-          </a>
+          <a class="brand" href="/"
+            ><span class="brand-name">Orca Plugin Market</span
+            ><span class="brand-domain">orca.aiaaii.com</span></a
+          >
           <div class="header-end">
             <nav class="nav" aria-label="Primary">
-            <a href="/items/">Plugins</a>
-            <a href="/guides/" aria-current="page">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-          </nav>
+              <a href="/items/">Plugins</a>
+              <a href="/guides/">Guides</a>
+              <a href="/submit/">Submit</a>
+              <a href="/about/">About</a>
+              <a href="/zh/guides/fix-orca-categories-hidden/">中文</a>
+            </nav>
             <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Theme">
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -50,40 +55,152 @@
       <header class="page-hero">
         <div class="wrap">
           <h1>Themes / skills missing from All</h1>
-          <p>Marketplace lists packs, but theme or skill categories look empty.</p>
+          <p>The marketplace lists the pack — All (or Discover) still looks empty for themes or skills.</p>
         </div>
       </header>
     </div>
     <main class="section">
-      <div class="wrap prose">
-<p>Some Orca builds filter theme, icon, or skill categories in Discover/All even when the marketplace JSON lists them.</p>
-<ol class="steps">
-<li>Confirm <a href="/guides/how-to-enable-orca-plugins/">Plugins is enabled</a>.</li>
-<li>Refresh the marketplace source; open a pack and verify its declared type matches themes/skills/languages.</li>
-<li>Install from the pack detail when category chips are hidden — search by pack name if the UI allows.</li>
-<li>Upgrade Orca if your build notes mention experimental category filters.</li>
-<li>Community indexes must not use reserved ids — <a href="/guides/fix-reserved-plugin-id/">reserved plugin id</a>.</li>
-</ol>
-        <p class="source-line">Independent rewrite · Updated 2026-11-07 · Not affiliated with Orca / Stably</p>
-        <p><a href="/guides/">← Guides</a> · <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a></p>
+      <div class="wrap prose guide-doc">
+        <p>
+          Unlike Amp’s CLI list/reload loop, Orca’s common “missing” case is a
+          <strong>UI category filter</strong>. Some builds hide marketplace cards categorized as
+          themes, icons, icon-themes, terminal-themes, or skills because installing them from All
+          can dead-end in that build. Languages and many tool packs still show.
+        </p>
+
+        <div class="guide-symptom">
+          <span class="label">Typical situation</span>
+          <code>Source pin OK · pack in orca-marketplace.json · All has no theme/skill card</code>
+          <code>languages pack visible · theme pack absent in All</code>
+          <p>
+            Or: you installed a theme and cannot find it under All — look under appearance /
+            theme pickers instead. If every category is empty, this is not a filter —
+            <a href="/guides/fix-orca-plugin-not-showing/">plugin not showing</a>.
+          </p>
+        </div>
+
+        <h2>Shortest path that usually works</h2>
+        <ol class="steps">
+          <li>
+            Confirm <a href="/guides/how-to-enable-orca-plugins/">Plugins is enabled</a> and the
+            marketplace source is healthy (no red badge).
+          </li>
+          <li>
+            Open the pack’s marketplace entry and read <code>categories</code>. If it is
+            <code>themes</code>, <code>icons</code>, <code>icon-themes</code>,
+            <code>terminal-themes</code>, or <code>skills</code>, expect All to hide it on filtered
+            builds.
+          </li>
+          <li>
+            Install from the pack detail when the UI still exposes the card (search by name), or pin
+            the plugin repo with <code>#ref</code> via Install plugin when the author documents a
+            direct URL —
+            <a href="/guides/how-to-install-orca-plugin/">how to install</a>.
+          </li>
+          <li>
+            After install, open <strong>appearance / theme</strong> (or the skill surface) — not
+            only All — to select what you installed. Enable alone may not activate the theme.
+          </li>
+          <li>
+            For a visibility bisect, install a <em>languages</em> or tools pack from
+            <a href="/items/">the directory</a> (for example
+            <a href="/items/smwbev/orca-russian/">Русский</a>). If that shows and themes do not, you
+            are on a category filter — not a broken source.
+          </li>
+        </ol>
+
+        <h2>Failure branches</h2>
+        <ul class="guide-branches">
+          <li>
+            <strong>Source never loaded</strong>
+            <p>
+              If languages packs are also missing, this is not a category filter — follow
+              <a href="/guides/fix-orca-plugin-not-showing/">plugin not showing</a> and
+              <a href="/guides/fix-marketplace-source-error/">source error</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Reserved id poisoned the index</strong>
+            <p>
+              Whole community source refused —
+              <a href="/guides/fix-reserved-plugin-id/">reserved plugin id</a>.
+            </p>
+          </li>
+          <li>
+            <strong>Installed but not selected</strong>
+            <p>
+              Themes live in appearance settings after Enable. Installing alone may not switch the
+              active theme.
+            </p>
+          </li>
+          <li>
+            <strong>Older Orca build</strong>
+            <p>
+              Category filters and marketplace UI change across experimental builds. Upgrade Orca
+              when release notes mention Plugins / All (Discover) changes.
+            </p>
+          </li>
+          <li>
+            <strong>Directory still lists the theme</strong>
+            <p>
+              This site indexes theme packs for discovery even when All hides them —
+              <a href="/categories/themes/">themes category</a>. Use the listing’s install path,
+              then select the theme under appearance.
+            </p>
+          </li>
+        </ul>
+
+        <h2>Success criteria</h2>
+        <ul>
+          <li>You know whether the pack’s category is filtered in All on your build.</li>
+          <li>Installed lists the pack, or appearance/skills UI exposes it after Enable.</li>
+          <li>A non-filtered category pack from the same source still appears in All.</li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <ul class="guide-related">
+          <li>
+            <a href="/guides/fix-orca-plugin-not-showing/">Plugin not showing</a>
+            <span>When every category is empty</span>
+          </li>
+          <li>
+            <a href="/guides/how-to-install-orca-plugin/">How to install</a>
+            <span>All vs direct #ref</span>
+          </li>
+          <li>
+            <a href="/guides/what-is-an-orca-plugin/">What is an Orca plugin</a>
+            <span>Pack types and marketplaces</span>
+          </li>
+          <li>
+            <a href="/categories/themes/">Themes on this directory</a>
+            <span>Listings still indexed here even if All hides them</span>
+          </li>
+        </ul>
+
+        <div class="guide-cta">
+          <p>
+            This directory still lists theme packs for discovery — install path may be appearance
+            settings after a successful Enable, not an All chip.
+          </p>
+          <a href="/items/">Browse Orca plugins →</a>
+        </div>
+
+        <p class="source-line">
+          Independent rewrite · Updated 2026-11-11 · Not affiliated with Orca / Stably ·
+          <a href="/zh/guides/fix-orca-categories-hidden/">中文</a>
+        </p>
+        <p>
+          <a href="/guides/">← Guides</a> ·
+          <a href="/guides/how-to-troubleshoot-orca-plugins/">Troubleshoot hub</a>
+        </p>
       </div>
     </main>
     <footer class="site-footer">
       <div class="wrap-wide">
-        <div class="brand">
-          <span class="brand-name">Orca Plugin Market</span>
-          <span class="brand-domain">orca.aiaaii.com · Any AI (AI-AAII)</span>
-        </div>
-        <div class="footer-row">
-          <div>
-            <a href="/items/">Plugins</a>
-            <a href="/guides/">Guides</a>
-            <a href="/submit/">Submit</a>
-            <a href="/about/">About</a>
-            <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
-          </div>
-          <p>Not affiliated with Orca / Stably</p>
-        </div>
+        <p>
+          orca.aiaaii.com · Not affiliated with Orca / Stably ·
+          <a class="mall-link" href="https://aiaaii.com/">Any AI mall</a>
+        </p>
       </div>
     </footer>
     <script src="/theme.js" defer></script>
