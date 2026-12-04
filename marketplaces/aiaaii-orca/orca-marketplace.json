@@ -2223,6 +2223,18 @@
       ]
     },
     {
+      "id": "JimLiu.open-artifact",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/JimLiu/open-artifact-orca.git",
+        "ref": "main"
+      },
+      "description": "Live, editable, commentable artifacts (slides, designs, whiteboards, docs, dashboards) from the agents in your Orca terminals: pages open in Orca's browser, and comments reach the agent that made them.",
+      "categories": [
+        "editors"
+      ]
+    },
+    {
       "id": "jimmarkunas.concord-room",
       "source": {
         "kind": "git",

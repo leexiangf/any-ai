@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-03T04:55:06.775Z",
+  "generatedAt": "2026-12-04T02:22:05.032Z",
   "rejected": [
     {
       "slug": "SonarSource/sonarqube-agent-plugins",
       "owner": "SonarSource",
       "repo": "sonarqube-agent-plugins",
       "html_url": "https://github.com/SonarSource/sonarqube-agent-plugins",
-      "stars": 118,
+      "stars": 119,
       "description": "AI Agent Plugins by Sonar",
       "default_branch": "master",
       "marketplaceKind": "factory",
@@ -35,12 +35,6 @@
         {
           "type": "seed",
           "note": "known listed — regression seed"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 58,
-          "title": "Add SonarQube plugin (external url source)",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/58"
         }
       ],
       "reason": "already_listed"
@@ -79,12 +73,6 @@
         {
           "type": "seed",
           "note": "known listed — regression seed"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 62,
-          "title": "feat: add Apify plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/62"
         }
       ],
       "reason": "already_listed"
@@ -123,12 +111,6 @@
         {
           "type": "seed",
           "note": null
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 60,
-          "title": "Add npmscan plugin (external url source)",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/60"
         }
       ],
       "reason": "already_listed"
@@ -138,7 +120,7 @@
       "owner": "rohitg00",
       "repo": "agentmemory",
       "html_url": "https://github.com/rohitg00/agentmemory",
-      "stars": 30746,
+      "stars": 30755,
       "description": null,
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -167,12 +149,6 @@
         {
           "type": "seed",
           "note": null
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 67,
-          "title": "Add AgentMemory plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/67"
         }
       ],
       "reason": "already_listed"
@@ -211,12 +187,6 @@
         {
           "type": "seed",
           "note": null
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 54,
-          "title": "Add Dodo Payments plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/54"
         }
       ],
       "reason": "already_listed"
@@ -255,12 +225,6 @@
         {
           "type": "seed",
           "note": null
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 57,
-          "title": "Add looot plugin (external git-subdir source)",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/57"
         }
       ],
       "reason": "already_listed"
@@ -289,12 +253,6 @@
         {
           "type": "seed",
           "note": "PR-linked; may lack marketplace.json"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 41,
-          "title": "feat: add HOL Guard security plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/41"
         }
       ],
       "error": null
@@ -303,18 +261,12 @@
       "slug": "AtomicBot-ai/Atomic-Chat",
       "reason": "no_marketplace_json",
       "default_branch": "main",
-      "stars": 2176,
+      "stars": 2179,
       "description": "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. Join our Discord: https://discord.com/invite/8wGSsvmg4V",
       "sources": [
         {
           "type": "seed",
           "note": "PR-linked atomic-chat"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 29,
-          "title": "feat(atomic-chat): add Factory plugin for local Atomic Chat LLM",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/29"
         }
       ],
       "error": null
@@ -377,12 +329,6 @@
         {
           "type": "seed",
           "note": null
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 38,
-          "title": "feat: add Local YDB Toolkit plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/38"
         }
       ],
       "error": null
@@ -465,7 +411,7 @@
       "owner": "cursor",
       "repo": "plugins",
       "html_url": "https://github.com/cursor/plugins",
-      "stars": 21166,
+      "stars": 21394,
       "description": null,
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -499,60 +445,6 @@
         {
           "type": "seed",
           "note": "claude-compat marketplace (origin-apps, pstack)"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 76,
-          "title": "feat(maintain-verification-skill): add maintain-verification-skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/76"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 75,
-          "title": "feat(create-verification-skill): add create-verification-skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/75"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 74,
-          "title": "feat(show-me-your-work): add show-me-your-work skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/74"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 73,
-          "title": "feat(interrogate): add interrogate adversarial-review skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/73"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 72,
-          "title": "feat(correct): add correct guardrail skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/72"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 71,
-          "title": "feat(subtract-before-you-add): add subtract-before-you-add skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/71"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 70,
-          "title": "feat(fix-root-causes): add fix-root-causes guardrail skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/70"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 69,
-          "title": "feat(blast-radius): add blast-radius guardrail skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/69"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 68,
-          "title": "feat(prove-it-works): add prove-it-works guardrail skill plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/68"
         }
       ],
       "reason": "already_listed"
@@ -591,12 +483,6 @@
         {
           "type": "seed",
           "note": "linked from factory-plugins PR #52"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 52,
-          "title": "Add Shipvela website publishing plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/52"
         }
       ],
       "reason": "already_listed"
@@ -611,12 +497,6 @@
         {
           "type": "seed",
           "note": "PR-linked; may lack marketplace.json"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 65,
-          "title": "feat: add complete UX3 product design harness plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/65"
         }
       ],
       "error": null
@@ -655,12 +535,6 @@
         {
           "type": "seed",
           "note": "PR-linked; may lack marketplace.json"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 63,
-          "title": "feat: add EasyGerber plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/63"
         }
       ],
       "reason": "already_listed"
@@ -670,7 +544,7 @@
       "owner": "ilyautov",
       "repo": "humanizer-ru",
       "html_url": "https://github.com/ilyautov/humanizer-ru",
-      "stars": 635,
+      "stars": 640,
       "description": "Plugins by Ilya Utov: humanizer-ru, a Russian text quality editor | Плагины Ильи Утова: humanizer-ru, редактура русского текста",
       "default_branch": "main",
       "marketplaceKind": "claude-compat",
@@ -699,235 +573,9 @@
         {
           "type": "seed",
           "note": "linked from factory-plugins PR #48"
-        },
-        {
-          "type": "factory-plugins-pr",
-          "pr": 48,
-          "title": "feat: add humanizer-ru plugin (remove AI-generation markers from Russian text)",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/48"
         }
       ],
       "reason": "already_listed"
-    },
-    {
-      "slug": "hboon/linkbunny-agent-skill",
-      "reason": "no_marketplace_json",
-      "default_branch": "main",
-      "stars": 0,
-      "description": "Agent Skill and MCP setup for LinkBunny backlink exchanges in Claude Code, Codex and Cursor: your coding agent proposes relevant nofollow link placements and you approve each one.",
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 80,
-          "title": "Add LinkBunny exchange Skill",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/80"
-        }
-      ],
-      "error": null
-    },
-    {
-      "slug": "superfly/fly-droid-plugin",
-      "owner": "superfly",
-      "repo": "fly-droid-plugin",
-      "html_url": "https://github.com/superfly/fly-droid-plugin",
-      "stars": 0,
-      "description": "Fly.io tools and shared skills for Factory Droid",
-      "default_branch": "main",
-      "marketplaceKind": "factory",
-      "marketplacePath": ".factory-plugin/marketplace.json",
-      "marketplaceRef": "main",
-      "marketplaceName": "fly-droid-plugin",
-      "pluginCount": 1,
-      "plugins": [
-        {
-          "name": "fly",
-          "description": "Deploy and operate Fly.io apps, Machines, volumes, and Managed Postgres; run development workloads in persistent Sprites.",
-          "category": "deployment"
-        }
-      ],
-      "install": {
-        "add": "droid plugin marketplace add https://github.com/superfly/fly-droid-plugin",
-        "install": "droid plugin install fly@fly-droid-plugin --scope user",
-        "note": "Native .factory-plugin/marketplace.json"
-      },
-      "alreadyListed": true,
-      "suggestedListingPaths": [
-        "/items/superfly/fly-droid-plugin/",
-        "/items/superfly/fly/"
-      ],
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 79,
-          "title": "feat: add Fly.io plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/79"
-        }
-      ],
-      "reason": "already_listed"
-    },
-    {
-      "slug": "webmachinelearning/webmcp",
-      "reason": "no_marketplace_json",
-      "default_branch": "main",
-      "stars": 5091,
-      "description": "🤖 WebMCP",
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 79,
-          "title": "feat: add Fly.io plugin",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/79"
-        }
-      ],
-      "error": null
-    },
-    {
-      "slug": "SonarSource/sonarqube-cli",
-      "reason": "no_marketplace_json",
-      "default_branch": "master",
-      "stars": 306,
-      "description": "Command-line interface for SonarQube with AI agent integration. Scan for secrets and get fast feedback on code quality and security from your terminal.",
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 58,
-          "title": "Add SonarQube plugin (external url source)",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/58"
-        }
-      ],
-      "error": null
-    },
-    {
-      "slug": "cashton-coleman/orchards-agent-skill",
-      "reason": "no_marketplace_json",
-      "default_branch": "main",
-      "stars": 1,
-      "description": "Public Orchards agent skill: free social participation, member distributions, and optional certificate commerce.",
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 51,
-          "title": "Add Orchards REST API skill",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/51"
-        }
-      ],
-      "error": null
-    },
-    {
-      "slug": "pbakaus/impeccable",
-      "owner": "pbakaus",
-      "repo": "impeccable",
-      "html_url": "https://github.com/pbakaus/impeccable",
-      "stars": 121062,
-      "description": "Design fluency for AI harnesses. 1 skill, 24 commands, and curated anti-patterns for impeccable frontend design.",
-      "default_branch": "main",
-      "marketplaceKind": "claude-compat",
-      "marketplacePath": ".claude-plugin/marketplace.json",
-      "marketplaceRef": "main",
-      "marketplaceName": "impeccable",
-      "pluginCount": 1,
-      "plugins": [
-        {
-          "name": "impeccable",
-          "description": "Design fluency for frontend development. 1 skill with 24 commands (/impeccable polish, /impeccable audit, /impeccable critique, etc.) and curated anti-pattern detection.",
-          "category": "design"
-        }
-      ],
-      "install": {
-        "add": "droid plugin marketplace add https://github.com/pbakaus/impeccable",
-        "install": "droid plugin install impeccable@impeccable --scope user",
-        "note": "Uses .claude-plugin/marketplace.json — Droid falls back when .factory-plugin is absent."
-      },
-      "alreadyListed": true,
-      "suggestedListingPaths": [
-        "/items/pbakaus/impeccable/",
-        "/items/pbakaus/impeccable/"
-      ],
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 17,
-          "title": "Add pixel-perfect plugin: browser-native visual QA for frontend design",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/17"
-        }
-      ],
-      "reason": "already_listed"
-    },
-    {
-      "slug": "anthropics/skills",
-      "owner": "anthropics",
-      "repo": "skills",
-      "html_url": "https://github.com/anthropics/skills",
-      "stars": 203724,
-      "description": "Anthropic example skills",
-      "default_branch": "main",
-      "marketplaceKind": "claude-compat",
-      "marketplacePath": ".claude-plugin/marketplace.json",
-      "marketplaceRef": "main",
-      "marketplaceName": "anthropic-agent-skills",
-      "pluginCount": 5,
-      "plugins": [
-        {
-          "name": "document-skills",
-          "description": "Collection of document processing suite including Excel, Word, PowerPoint, and PDF capabilities",
-          "category": null
-        },
-        {
-          "name": "example-skills",
-          "description": "Collection of example skills demonstrating various capabilities including skill creation, MCP building, visual design, algorithmic art, internal communications, web testing, artifact building, Slack GIFs, and theme styling",
-          "category": null
-        },
-        {
-          "name": "claude-api",
-          "description": "Claude API and SDK documentation skill for building LLM-powered applications",
-          "category": null
-        },
-        {
-          "name": "academy-guide",
-          "description": "Recommends relevant Claude Academy courses, tutorials, and use cases when users ask how to use Claude",
-          "category": null
-        },
-        {
-          "name": "discernment-nudge",
-          "description": "Appends two or three short follow-up questions after a substantive answer to help users check key facts, probe the reasoning, and notice missing context",
-          "category": null
-        }
-      ],
-      "install": {
-        "add": "droid plugin marketplace add https://github.com/anthropics/skills",
-        "install": "droid plugin install document-skills@anthropic-agent-skills --scope user",
-        "note": "Uses .claude-plugin/marketplace.json — Droid falls back when .factory-plugin is absent."
-      },
-      "alreadyListed": true,
-      "suggestedListingPaths": [
-        "/items/anthropics/skills/",
-        "/items/anthropics/document-skills/"
-      ],
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 17,
-          "title": "Add pixel-perfect plugin: browser-native visual QA for frontend design",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/17"
-        }
-      ],
-      "reason": "already_listed"
-    },
-    {
-      "slug": "unjs/fontaine",
-      "reason": "no_marketplace_json",
-      "default_branch": "main",
-      "stars": 2027,
-      "description": "Automatic font fallback based on font metrics",
-      "sources": [
-        {
-          "type": "factory-plugins-pr",
-          "pr": 17,
-          "title": "Add pixel-perfect plugin: browser-native visual QA for frontend design",
-          "url": "https://github.com/Factory-AI/factory-plugins/pull/17"
-        }
-      ],
-      "error": null
     }
   ]
 }

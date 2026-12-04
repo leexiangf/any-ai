@@ -1,0 +1,93 @@
+[
+  {
+    "host": "kimi",
+    "repo": "mocasus/unprompted",
+    "name": "unprompted",
+    "hero": "Seven anti-slop skills for AI coding agents: design direction, UI composition, copywriting, accessibility, mobile reflow and code cleanup, with a delivery gate the agent must pass before shipping.",
+    "category": "web",
+    "stars": 607,
+    "manifestPath": ".kimi-plugin/plugin.json",
+    "pluginName": "unprompted",
+    "installs": [
+      {
+        "label": "Install",
+        "code": "/plugins install https://github.com/mocasus/unprompted"
+      },
+      {
+        "label": "Via skills.sh",
+        "code": "npx skills add mocasus/unprompted"
+      },
+      {
+        "label": "Fresh session",
+        "code": "/new"
+      }
+    ]
+  },
+  {
+    "host": "droid",
+    "repo": "agenticnotetaking/eidos",
+    "name": "eidos",
+    "hero": "Spec-driven development for coding agents: markdown specs become the source of truth, and implementation stays downstream of the spec instead of drifting from it.",
+    "category": "productivity",
+    "stars": 59,
+    "manifestPath": ".claude-plugin/marketplace.json",
+    "pluginName": "eidos",
+    "marketplaceName": "eidos",
+    "installs": [
+      {
+        "label": "Add marketplace",
+        "code": "droid plugin marketplace add agenticnotetaking/eidos"
+      },
+      {
+        "label": "Then install",
+        "code": "droid plugin install eidos@eidos --scope user"
+      }
+    ]
+  },
+  {
+    "host": "droid",
+    "repo": "dieter-medium/bidi2pdf",
+    "name": "bidi2pdf",
+    "hero": "Skills for rendering web pages to PDF and screenshots through the bidi2pdf Ruby gem, so an agent can produce print-ready documents without inventing its own browser pipeline.",
+    "category": "automation",
+    "stars": 58,
+    "manifestPath": ".claude-plugin/marketplace.json",
+    "pluginName": "bidi2pdf",
+    "marketplaceName": "bidi2pdf",
+    "installs": [
+      {
+        "label": "Prerequisite",
+        "code": "gem install bidi2pdf"
+      },
+      {
+        "label": "Add marketplace",
+        "code": "droid plugin marketplace add dieter-medium/bidi2pdf"
+      },
+      {
+        "label": "Then install",
+        "code": "droid plugin install bidi2pdf@bidi2pdf --scope user"
+      }
+    ]
+  },
+  {
+    "host": "orca",
+    "repo": "Roflochinsky/beads-orca",
+    "owner": "Roflochinsky",
+    "slug": "beads-orca",
+    "name": "Beads Board",
+    "hero": "Beads task board inside Orca: board and table views, dependencies, documents, handoff previews and personal history, driven by the local bd CLI over local or explicitly mapped SSH workspaces.",
+    "category": "commands-panels",
+    "stars": 36,
+    "manifestPath": "orca-plugin.json",
+    "installs": [
+      {
+        "label": "In Orca",
+        "code": "Settings → Plugins → Add plugin → From Git URL → https://github.com/Roflochinsky/beads-orca#v0.2.4"
+      },
+      {
+        "label": "Requires",
+        "code": "Orca 1.4.250+ · Node 24+ · bd 1.3.2 with an initialized Beads project"
+      }
+    ]
+  }
+]

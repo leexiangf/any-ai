@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:03:05.536Z",
+  "generatedAt": "2026-12-04T02:28:32.377Z",
   "scope": {
     "checks": [
       "GitHub repository exists",
@@ -14,9 +14,9 @@
     ]
   },
   "summary": {
-    "checkedAt": "2026-12-03T05:03:05.536Z",
-    "checked": 20,
-    "passed": 0,
+    "checkedAt": "2026-12-04T02:28:32.377Z",
+    "checked": 21,
+    "passed": 1,
     "failed": 20,
     "scope": "Checks: GitHub repo exists (not archived) and a parseable orca-plugin.json is reachable. Does not guarantee in-app listing, runtime behavior, or security review."
   },
@@ -100,6 +100,20 @@
       "defaultBranch": "main"
     },
     {
+      "ok": true,
+      "reason": "repo+orca-plugin.json",
+      "repo": "JimLiu/open-artifact-orca",
+      "id": "JimLiu.open-artifact",
+      "owner": "JimLiu",
+      "slug": "open-artifact",
+      "ref": "main",
+      "manifestPath": "orca-plugin.json",
+      "pluginId": "open-artifact",
+      "pluginName": "Open Artifact",
+      "defaultBranch": "main",
+      "stars": 2
+    },
+    {
       "ok": false,
       "reason": "no-manifest",
       "repo": "mathiscapart/claude-config",
@@ -181,12 +195,10 @@
     },
     {
       "ok": false,
-      "reason": "no-manifest",
-      "repo": "vizuh/sabi",
+      "reason": "error:fetch failed",
       "id": "vizuh/sabi",
       "owner": "vizuh",
-      "slug": "sabi",
-      "defaultBranch": "main"
+      "slug": "sabi"
     },
     {
       "ok": false,

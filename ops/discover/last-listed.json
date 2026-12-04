@@ -1,103 +1,99 @@
 {
-  "at": "2026-12-03T05:01:08.681Z",
+  "at": "2026-12-04T02:26:35.684Z",
   "count": 4,
   "skipped": [],
   "items": [
     {
-      "host": "droid",
-      "owner": "opentrace",
-      "slug": "opentrace",
-      "name": "opentrace-oss",
-      "hero": "Knowledge graph platform that maps system architecture, code structure, and service relationships into a visual, queryable map. Ships a Claude-compatible market",
-      "category": "research",
-      "status": "listed · Claude-compatible marketplace",
-      "source": "https://github.com/opentrace/opentrace",
-      "installs": [
-        {
-          "label": "Add marketplace",
-          "code": "droid plugin marketplace add https://github.com/opentrace/opentrace"
-        },
-        {
-          "label": "Or shorthand",
-          "code": "droid plugin marketplace add opentrace/opentrace"
-        },
-        {
-          "label": "Then install",
-          "code": "droid plugin install opentrace-oss@opentrace-oss --scope user"
-        }
-      ],
-      "stars": 111
-    },
-    {
-      "host": "orca",
-      "owner": "JimLiu",
-      "slug": "open-artifact",
-      "name": "open-artifact",
-      "hero": "Brings Open Artifact into Orca: agent-made slides, designs, whiteboards, sheets, dashboards, docs, and motion open as tabs in Orca's browser, with a sidebar pan",
-      "category": "editors",
+      "host": "kimi",
+      "owner": "mocasus",
+      "slug": "unprompted",
+      "name": "unprompted",
+      "hero": "Seven anti-slop skills for AI coding agents: design direction, UI composition, copywriting, accessibility, mobile reflow and code cleanup, with a delivery gate ",
+      "category": "web",
       "status": "listed · community",
-      "source": "https://github.com/JimLiu/open-artifact-orca",
-      "installs": [
-        {
-          "label": "In Orca",
-          "code": "Settings → Plugins → add JimLiu/open-artifact-orca → approve"
-        },
-        {
-          "label": "Or CLI",
-          "code": "orca plugin install JimLiu/open-artifact-orca"
-        },
-        {
-          "label": "Then approve",
-          "code": "orca plugin install JimLiu/open-artifact-orca --approve <fingerprint>"
-        }
-      ],
-      "stars": 913
-    },
-    {
-      "host": "amp",
-      "owner": "hamr0",
-      "slug": "liteagents",
-      "name": "liteagents",
-      "hero": "Nine specialist agents plus 12 commands and skills, installed into Amp as skills under ~/.config/amp.",
-      "category": "bundles",
-      "status": "listed · community",
-      "source": "https://github.com/hamr0/liteagents",
+      "source": "https://github.com/mocasus/unprompted",
       "installs": [
         {
           "label": "Install",
-          "code": "npx liteagents"
+          "code": "/plugins install https://github.com/mocasus/unprompted"
         },
         {
-          "label": "Then select",
-          "code": "Ampcode → ~/.config/amp"
+          "label": "Via skills.sh",
+          "code": "npx skills add mocasus/unprompted"
         },
         {
-          "label": "Alternative",
-          "code": "npm i -g liteagents && liteagents"
+          "label": "Fresh session",
+          "code": "/new"
         }
       ],
-      "stars": 28
+      "stars": 607
     },
     {
-      "host": "amp",
-      "owner": "hamr0",
-      "slug": "agentic-toolkit",
-      "name": "agentic-toolkit",
-      "hero": "Agent kits for Claude, Opencode, Amp, and Droid — specialist agents, commands, and skills, plus a Linux terminal dev setup.",
-      "category": "tools",
-      "status": "listed · community",
-      "source": "https://github.com/hamr0/agentic-toolkit",
+      "host": "droid",
+      "owner": "agenticnotetaking",
+      "slug": "eidos",
+      "name": "eidos",
+      "hero": "Spec-driven development for coding agents: markdown specs become the source of truth, and implementation stays downstream of the spec instead of drifting from i",
+      "category": "productivity",
+      "status": "listed · Claude-compatible marketplace",
+      "source": "https://github.com/agenticnotetaking/eidos",
       "installs": [
         {
-          "label": "Amp (manual copy)",
-          "code": "cp -rv ai/subagentic/ampcode/* ~/.config/amp/"
+          "label": "Add marketplace",
+          "code": "droid plugin marketplace add agenticnotetaking/eidos"
         },
         {
-          "label": "Git source",
-          "code": "https://github.com/hamr0/agentic-toolkit"
+          "label": "Then install",
+          "code": "droid plugin install eidos@eidos --scope user"
         }
       ],
-      "stars": 23
+      "stars": 59
+    },
+    {
+      "host": "droid",
+      "owner": "dieter-medium",
+      "slug": "bidi2pdf",
+      "name": "bidi2pdf",
+      "hero": "Skills for rendering web pages to PDF and screenshots through the bidi2pdf Ruby gem, so an agent can produce print-ready documents without inventing its own bro",
+      "category": "automation",
+      "status": "listed · Claude-compatible marketplace",
+      "source": "https://github.com/dieter-medium/bidi2pdf",
+      "installs": [
+        {
+          "label": "Prerequisite",
+          "code": "gem install bidi2pdf"
+        },
+        {
+          "label": "Add marketplace",
+          "code": "droid plugin marketplace add dieter-medium/bidi2pdf"
+        },
+        {
+          "label": "Then install",
+          "code": "droid plugin install bidi2pdf@bidi2pdf --scope user"
+        }
+      ],
+      "stars": 58
+    },
+    {
+      "host": "orca",
+      "owner": "Roflochinsky",
+      "slug": "beads-orca",
+      "name": "Beads Board",
+      "hero": "Beads task board inside Orca: board and table views, dependencies, documents, handoff previews and personal history, driven by the local bd CLI over local or ex",
+      "category": "commands-panels",
+      "status": "listed · community",
+      "source": "https://github.com/Roflochinsky/beads-orca",
+      "installs": [
+        {
+          "label": "In Orca",
+          "code": "Settings → Plugins → Add plugin → From Git URL → https://github.com/Roflochinsky/beads-orca#v0.2.4"
+        },
+        {
+          "label": "Requires",
+          "code": "Orca 1.4.250+ · Node 24+ · bd 1.3.2 with an initialized Beads project"
+        }
+      ],
+      "stars": 36
     }
   ]
 }

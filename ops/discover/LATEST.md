@@ -1,8 +1,8 @@
 # Discover digest
 
-Generated: 2026-12-03T04:55:06.782Z
+Generated: 2026-12-04T02:22:05.043Z
 
-Listed: kimi=113 · orca=476 · amp=38 · droid=157
+Listed: kimi=113 · orca=477 · amp=40 · droid=158
 
 ## How to use
 
@@ -12,19 +12,22 @@ Listed: kimi=113 · orca=476 · amp=38 · droid=157
 
 ## droid
 
-Searched≈100 · fresh after filters=3 · errors=0
+Searched≈100 · fresh after filters=6 · errors=0
 
 ### P0
 
 | repo | ★ | score | manifest | note |
 | --- | ---: | ---: | --- | --- |
-| `opentrace/opentrace` | 111 | 77.6 | .claude-plugin/marketplace.json | OpenTrace is a knowledge graph platform that maps system architecture, c |
+| `dieter-medium/bidi2pdf` | 58 | 79.3 | .claude-plugin/marketplace.json | Convert an url to pdf using ruby & chrome / chromedriver / chromium |
+| `OfficialSpicrawl/agent-plugins` | 0 | 73 | .factory-plugin/marketplace.json | Web scraping plugins for AI coding agents (Claude Code, Cursor, Codex, G |
+| `agenticnotetaking/eidos` | 59 | 71.3 | .claude-plugin/marketplace.json | Spec Driven Development - claude code plugin - Sync between intent and i |
 
 ### P1
 
 | repo | ★ | score | manifest | note |
 | --- | ---: | ---: | --- | --- |
 | `DNYoussef/context-cascade` | 34 | 68.5 | .claude-plugin/marketplace.json.archived | Context Cascade - Nested Plugin Architecture for Claude Code Official Cl |
+| `MauroProto/mstack` | 3 | 65.2 | .claude-plugin/marketplace.json | Nine packs of skills for coding agents in one plugin: engineering base,  |
 | `stbenjam/claude-marketplace-template` | 7 | 52.8 | .claude-plugin/marketplace.json.template | Makes it easy to deploy a new marketplace |
 
 ## kimi
@@ -35,31 +38,32 @@ Searched≈135 · fresh after filters=34 · errors=0
 
 | repo | ★ | score | manifest | note |
 | --- | ---: | ---: | --- | --- |
-| `GoogleChrome/modern-web-guidance-src` | 12436 | 95 | src/cli/template/kimi.plugin.json | Keep your coding agent up to date with the latest web best practices |
-| `MoonshotAI/kimi-code` | 8348 | 95 | examples/managed-policy/plugins/org-standards/kimi.plugin.json | Kimi Code CLI  —  The Starting Point for Next-Gen Agents |
+| `mocasus/unprompted` | 607 | 96.4 | .kimi-plugin/plugin.json | Art-directed web design engine & anti-slop filter for AI coding agents:  |
+| `GoogleChrome/modern-web-guidance-src` | 12523 | 95 | src/cli/template/kimi.plugin.json | Keep your coding agent up to date with the latest web best practices |
+| `MoonshotAI/kimi-code` | 8357 | 95 | examples/managed-policy/plugins/org-standards/kimi.plugin.json | Kimi Code CLI  —  The Starting Point for Next-Gen Agents |
 
 ### P2 (sample)
 
 | repo | ★ | score | manifest | note |
 | --- | ---: | ---: | --- | --- |
-| `vllm-project/vllm` | 98072 | 48 | — | A high-throughput and memory-efficient inference and serving engine for  |
-| `Ebony-Vinyl/dsh-our-free-model` | 93107 | 48 | — | 在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的 |
-| `cheaper-inference/OmniRoute` | 91885 | 48 | — | OmniRoute is a free, open-source (MIT) AI gateway: one OpenAI-compatible |
-| `yetone/magpie` | 45022 | 48 | — | Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, |
-| `happier-dev/happier` | 2363 | 48 | — | Web, Desktop & Mobile client and orchestrator for Codex, Claude Code, Op |
-| `hashgraph-online/awesome-ai-plugins` | 1115 | 44.6 | — | A curated list of the best awesome AI plugins for AI assistants includin |
-| `RapidAI/MaClaw` | 159 | 34.4 | — | 下一代企业级自主进化智能体平台（GUI/TUI/Service/SDK) 。全世界唯一全博士团队开发的开源企业级免费智能体平台。 |
-| `pwrdrvr/PwrSnap` | 6 | 18.1 | — | Screenshots and recording for macOS and Windows. Snap, annotate, blur, s |
+| `ollama/ollama` | 189025 | 48 | — | Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss,  |
+| `vllm-project/vllm` | 98145 | 48 | — | A high-throughput and memory-efficient inference and serving engine for  |
+| `cheaper-inference/OmniRoute` | 92080 | 48 | — | OmniRoute is a free, open-source (MIT) AI gateway: one OpenAI-compatible |
+| `yetone/magpie` | 45379 | 48 | — | Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, |
+| `happier-dev/happier` | 2434 | 48 | — | Web, Desktop & Mobile client and orchestrator for Codex, Claude Code, Op |
+| `SemiAnalysisAI/InferenceX` | 2148 | 48 | — | Open Source AI Accelerator Research Platform Standard / 开源推理研究平台 |
+| `lightseekorg/tokenspeed` | 2987 | 48 | — | TokenSpeed is a speed-of-light LLM inference engine. |
+| `liyupi/awesome-vibe-coding-websites` | 437 | 39.7 | — | Vibe coding website templates: 370+ original websites and 750+ live demo |
 
 ## orca
 
-Searched≈216 · fresh after filters=34 · errors=1
+Searched≈215 · fresh after filters=34 · errors=1
 
 ### P0
 
 | repo | ★ | score | manifest | note |
 | --- | ---: | ---: | --- | --- |
-| `JimLiu/open-artifact` | 913 | 93.5 | plugins/orca/orca-plugin.json | Open, agent- and model-agnostic artifacts, all saved locally as plain fi |
+| `Roflochinsky/beads-orca` | 36 | 76.8 | orca-plugin.json | Your Beads board. Inside Orca. Native task board, dependencies and issue |
 
 ### P1
 
@@ -71,10 +75,10 @@ Searched≈216 · fresh after filters=34 · errors=1
 | `OliWoods-Org/mama-marketplace` | 0 | 58 | orca-marketplace.json |  |
 | `karimmila/Revio` | 0 | 58 | resources/plugins/launch/orca-marketplace.json | Run coding agents in parallel, each in its own workspace, on your Mac or |
 | `hadinhkms/_ORCA` | 0 | 58 | resources/plugins/launch/orca-marketplace.json |  |
-| `arookieofc/orca-unit-gate` | 0 | 58 | resources/plugins/launch/orca-marketplace.json | Ephemeral CI runner for the unit-gate hardening branch |
-| `syntonomy/pegolotti-ade` | 0 | 58 | resources/plugins/launch/orca-marketplace.json | Pegolotti ADE desktop source code and Mac migration backup. |
+| `syntonomy/pegolotti-ade` | 0 | 58 | resources/plugins/launch/orca-marketplace.json | Pegolotti ADE — achats, fournisseurs et assistants du restaurant |
 | `H1gor1/orcabrains` | 0 | 58 | resources/plugins/launch/orca-marketplace.json |  |
 | `unempyd/odin` | 0 | 58 | resources/plugins/launch/orca-marketplace.json | Surgical derivative of Orca. Same product surface. Residual orchestratio |
+| `hoon25/orca-pixel-office` | 0 | 58 | orca-plugin.json | Orca plugin: 2D pixel-art office showing each bot's live status |
 | `T7NCKE/Cubito` | 1 | 56.6 | resources/plugins/launch/orca-marketplace.json | Spatial 3D frontend for ORCA's agent orchestration engine: parallel codi |
 | `M4NT/ripperos-ade` | 1 | 56.6 | resources/plugins/launch/orca-marketplace.json | RipperOS ADE - agent development environment (fork of Orca) |
 | `hyb654197815/coding-container` | 1 | 53.6 | resources/plugins/launch/orca-marketplace.json |  |
@@ -92,24 +96,17 @@ Searched≈216 · fresh after filters=34 · errors=1
 | repo | ★ | score | manifest | note |
 | --- | ---: | ---: | --- | --- |
 | `automagik-si/genie` | 352 | 38.6 | — | Wishes in, PRs out. CLI agent that interviews you, plans the work, dispa |
-| `bloodf/orca-ui-foundation` | 1 | 11.6 | — | Shared Vue 3 + PrimeVue 5 UI foundation for the Orca plugins |
-| `TiagoDanin/orca-solarized-plus` | 1 | 11.6 | — | Solarized Light for Orca with softer borders and higher-contrast text, i |
-| `Mike666wq/orca-alma` | 0 | 8 | — | Orca plugin + optional MCP bridge that bring Alma's agents, projects and |
-| `hohiroad/orca-plugins` | 0 | 8 | — |  |
-| `hajubal/orca-json-editor` | 0 | 8 | — | Orca plugin: view and edit .json and .jsonl files pretty-printed. |
-| `williamscohen/orca-feishu-plugin` | 0 | 8 | — | Unofficial Orca plugin: bridge Feishu (Lark) text messages to an Orca Bo |
-| `dayinji/orca-claude-balancer` | 0 | 8 | — | Orca plugin: balance quota across multiple Claude accounts, with auto-sw |
+| `williamscohen/orca-feishu-plugin` | 1 | 11.6 | — | Unofficial Orca plugin: bridge Feishu (Lark) text messages to an Orca Bo |
+| `lazy9sascha/p-999k` | 1 | 11.6 | — | Connect the agents you use outside the terminal to Orca. Ask Dot, Muse,  |
+| `ykawase1011/my-orca-auto-bot-plugins` | 0 | 8 | — | Plugins for autonomous Orca bots |
+| `xclas721/orca-java-plugin` | 0 | 8 | — | Java for Orca's coding agents and the people who check their work, on Ec |
+| `byoungholee0821/orca-bot-projects` | 0 | 8 | — | Browse every project linked to your Orca Bot in per-project collapsible  |
+| `DavidSeptimus/cookbook-orca-plugin` | 0 | 8 | — | Cookbook for Orca: open Cooklang, schema.org Recipe JSON and Paprika rec |
+| `ab2webco/orca-sonar` | 0 | 8 | — | Orca plugin: fast file and symbol lookup for agents with fewer tokens |
 
 ## amp
 
-Searched≈35 · fresh after filters=12 · errors=0
-
-### P0
-
-| repo | ★ | score | manifest | note |
-| --- | ---: | ---: | --- | --- |
-| `hamr0/liteagents` | 28 | 75.5 | package.json | Skills toolkit for AI coding assistants: specialist agents and commands  |
-| `hamr0/agentic-toolkit` | 23 | 74.6 | package.json | Agent kits (specialist agents, commands, skills) for Claude, Opencode, A |
+Searched≈35 · fresh after filters=10 · errors=0
 
 ### P1
 
@@ -119,11 +116,11 @@ Searched≈35 · fresh after filters=12 · errors=0
 
 ## Suggested next 8 (cross-host)
 
-- **kimi** `GoogleChrome/modern-web-guidance-src` · 12436★ · P0 · modern-web-guidance
-- **kimi** `MoonshotAI/kimi-code` · 8348★ · P0 · org-standards
-- **orca** `JimLiu/open-artifact` · 913★ · P0 · open-artifact
-- **droid** `opentrace/opentrace` · 111★ · P0 · opentrace-oss
-- **amp** `hamr0/liteagents` · 28★ · P0 · liteagents
-- **amp** `hamr0/agentic-toolkit` · 23★ · P0 · agentic-toolkit
+- **kimi** `mocasus/unprompted` · 607★ · P0 · unprompted
+- **kimi** `GoogleChrome/modern-web-guidance-src` · 12523★ · P0 · modern-web-guidance
+- **kimi** `MoonshotAI/kimi-code` · 8357★ · P0 · org-standards
+- **droid** `dieter-medium/bidi2pdf` · 58★ · P0 · bidi2pdf
+- **orca** `Roflochinsky/beads-orca` · 36★ · P0 · beads
+- **droid** `OfficialSpicrawl/agent-plugins` · 0★ · P0 · spicrawl
+- **droid** `agenticnotetaking/eidos` · 59★ · P0 · eidos
 - **droid** `DNYoussef/context-cascade` · 34★ · P1 · 12-Factor Agents - Core
-- **orca** `nwparker/orca-mirror` · 5★ · P1 · stablyai.orca-multipass-recipes

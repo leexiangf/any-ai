@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-03T05:04:37.492Z",
+  "generatedAt": "2026-12-04T02:38:14.798Z",
   "host": "orca",
   "domain": "orca.aiaaii.com",
-  "count": 477,
+  "count": 478,
   "guides": {
     "troubleshoot": "https://orca.aiaaii.com/guides/how-to-troubleshoot-orca-plugins/",
     "addSource": "https://orca.aiaaii.com/guides/how-to-add-marketplace-source/",
@@ -781,7 +781,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -1004,7 +1004,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -1152,7 +1152,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "repo-404"
     },
     {
@@ -2150,7 +2150,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -3573,7 +3573,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -4021,7 +4021,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "repo-404"
     },
     {
@@ -4169,7 +4169,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -4392,7 +4392,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "repo-404"
     },
     {
@@ -4765,7 +4765,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -4947,7 +4947,7 @@
       "id": "JimLiu.open-artifact",
       "owner": "JimLiu",
       "slug": "open-artifact",
-      "name": "Open Artifact",
+      "name": "Open Artifact · installable",
       "description": "Live, editable, commentable artifacts (slides, designs, whiteboards, docs, dashboards) from the agents in your Orca terminals: pages open in Orca's browser, and comments reach the agent that made them.",
       "category": "editors",
       "gitUrl": "https://github.com/JimLiu/open-artifact-orca",
@@ -4961,7 +4961,12 @@
       "installSteps": [
         "Prefer catalog search if listed on onorca.dev",
         "Else Marketplace sources or plugin git URL#ref"
-      ]
+      ],
+      "installVerified": true,
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
+      "installVerifiedReason": "repo+orca-plugin.json",
+      "installVerifiedRef": "main",
+      "manifestPath": "orca-plugin.json"
     },
     {
       "id": "jimmarkunas.concord-room",
@@ -6183,7 +6188,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -6581,7 +6586,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -6604,7 +6609,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -6627,7 +6632,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -6650,7 +6655,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -8073,7 +8078,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -8100,6 +8105,26 @@
       "installVerifiedReason": "repo+orca-plugin.json",
       "installVerifiedRef": "master",
       "manifestPath": "editors/orca/orca-plugin.json"
+    },
+    {
+      "id": "Roflochinsky.beads",
+      "owner": "Roflochinsky",
+      "slug": "beads-orca",
+      "name": "Beads Board",
+      "description": "Beads board, handoff previews, documents and personal history for local and explicitly mapped SSH workspaces.",
+      "category": "commands-panels",
+      "gitUrl": "https://github.com/Roflochinsky/beads-orca",
+      "url": "https://orca.aiaaii.com/items/Roflochinsky/beads-orca/",
+      "visibility": "unknown",
+      "review": "unreviewed",
+      "install": "unknown",
+      "recommendedPin": null,
+      "verifiedOrca": null,
+      "hiddenInUiHint": false,
+      "installSteps": [
+        "Prefer catalog search if listed on onorca.dev",
+        "Else Marketplace sources or plugin git URL#ref"
+      ]
     },
     {
       "id": "rohitg00.agentmemory",
@@ -8971,7 +8996,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "archived"
     },
     {
@@ -9243,7 +9268,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -10260,7 +10285,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "no-manifest"
     },
     {
@@ -11283,8 +11308,8 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
-      "installVerifiedReason": "no-manifest"
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
+      "installVerifiedReason": "error:fetch failed"
     },
     {
       "id": "vrwolf1004.obsidian-for-orca",
@@ -11706,7 +11731,7 @@
         "Else Marketplace sources or plugin git URL#ref"
       ],
       "installVerified": false,
-      "installVerifiedAt": "2026-12-03T05:03:05.536Z",
+      "installVerifiedAt": "2026-12-04T02:28:32.377Z",
       "installVerifiedReason": "archived"
     },
     {

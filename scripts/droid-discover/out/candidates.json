@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T04:55:06.775Z",
+  "generatedAt": "2026-12-04T02:22:05.032Z",
   "host": "droid",
   "mode": "prs+seeds",
   "counts": {
     "candidates": 0,
-    "rejected": 25,
-    "scanned": 25
+    "rejected": 17,
+    "scanned": 17
   },
   "candidates": []
 }

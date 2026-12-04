@@ -1706,5 +1706,9 @@
   "zb4608656/orca-session-enhance": {
     "ref": "main",
     "source": "default"
+  },
+  "JimLiu/open-artifact-orca": {
+    "ref": "main",
+    "source": "default"
   }
 }
